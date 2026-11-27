@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#06050a">
+<meta name="theme-color" content="#07060a">
 <meta name="description" content="출범 15주년 글로벌리더학부의 밤 | 2026.12.23(수) 19:00 · 600주년기념관 5층 조병두홀">
 
 <!-- 링크 미리보기(카카오톡·문자·SNS 썸네일) 설정 -->
@@ -29,25 +29,26 @@
 
 <style>
 /* =========================================================
-   디자인 토큰 (색상/폰트는 기존과 동일)
+   토큰 : 블랙 + 골드 기본, 보라는 포인트로만
    ========================================================= */
 :root{
-  --black:#06050a;
-  --deep-purple:#1a1030;
-  --purple-mid:#2a1a4a;
+  --black:#07060a;
+  --ink:#0c0a10;
   --ivory:#f1ebe1;
   --gold:#d2ae62;
   --gold-light:#f0d891;
   --gold-dark:#9a7a35;
-  --gold-soft:rgba(210,174,98,.4);
+  --gold-soft:rgba(210,174,98,.42);
+  --violet:#3a2463;
+  --violet-glow:rgba(94,62,150,.15);
   --text:#e4deee;
   --text-dim:#c6bfd6;
   --title:'Cinzel','Noto Serif KR',serif;
   --serif:'Cormorant Garamond','Noto Serif KR',serif;
   --sans:'Pretendard Variable','Pretendard','Noto Sans KR','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;
   --ease:cubic-bezier(.22,.8,.24,1);
-  /* 아래 값은 JS가 화면 크기에 맞춰 덮어씁니다 */
-  --pw:620px; --h2:46px; --fs:16px; --tw:600px;
+  /* 화면 크기에 맞춰 JS가 덮어씁니다 */
+  --pw:600px; --h2:46px; --fs:16px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -61,27 +62,30 @@ body{
 p{color:var(--text-dim)}
 a{color:inherit}
 
-/* 상단 스크롤 진행 바 */
+/* 상단 진행 바 */
 .progress{
-  position:fixed;top:0;left:0;height:3px;width:100%;
+  position:fixed;top:0;left:0;height:2px;width:100%;
   background:linear-gradient(90deg,var(--gold-dark),var(--gold-light));
-  transform-origin:0 50%;transform:scaleX(0);z-index:50;
+  transform-origin:0 50%;transform:scaleX(0);z-index:50;opacity:.8;
 }
-.curtain{position:fixed;inset:0;background:#000;z-index:40;pointer-events:none;opacity:1;transition:opacity 2.2s ease}
+.curtain{position:fixed;inset:0;background:#000;z-index:40;pointer-events:none;opacity:1;transition:opacity 1.6s ease}
 .curtain.off{opacity:0}
 .vignette{
   position:fixed;inset:0;z-index:10;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 48%,transparent 42%,rgba(0,0,0,.72) 100%);
+  background:radial-gradient(ellipse at 50% 46%,transparent 54%,rgba(0,0,0,.62) 100%);
 }
 #dust{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
 
 /* =========================================================
-   3D 전시장
+   3D 무대 : 벽·복도·액자 없이, 어둠 속에 떠 있는 패널
    ========================================================= */
 .spacer{height:0}
 .js .viewport{
   position:fixed;inset:0;z-index:1;overflow:hidden;
-  background:radial-gradient(ellipse at 50% 40%,#140d26,#06050a 75%);
+  background:
+    radial-gradient(ellipse 58% 44% at 50% -6%,var(--violet-glow),transparent 70%),
+    radial-gradient(ellipse 80% 60% at 50% 108%,rgba(210,174,98,.11),transparent 72%),
+    var(--black);
 }
 .js .camera{position:absolute;inset:0;perspective:900px;perspective-origin:50% 50%}
 .js .world{
@@ -89,71 +93,38 @@ a{color:inherit}
   transform-style:preserve-3d;will-change:transform;
 }
 
-/* 벽 */
-.wall{
-  background:
-    radial-gradient(ellipse 50% 60% at 50% 0,rgba(255,232,180,.20),rgba(255,232,180,.06) 55%,transparent 80%) 0 0/520px 100% repeat-x,
-    linear-gradient(180deg,#09070f 0%,#140d26 50%,#1a1030 100%);
+/* 패널 무대 */
+.stage{max-width:640px;margin:0 auto;padding:80px 24px}
+.js .stage{
+  position:absolute;left:0;top:0;width:0;height:0;
+  max-width:none;margin:0;padding:0;transform-style:preserve-3d;
 }
-.js .wall{position:absolute;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.js .wall::before{ /* 천장 쪽 금빛 라인 */
-  content:"";position:absolute;left:0;right:0;top:0;height:3px;z-index:1;
-  background:linear-gradient(90deg,transparent,rgba(240,216,145,.6) 10%,rgba(240,216,145,.6) 90%,transparent);
-  box-shadow:0 0 14px rgba(240,216,145,.35);
-}
-.js .wall::after{ /* 걸레받이 */
-  content:"";position:absolute;left:0;right:0;bottom:0;height:34px;z-index:1;
-  background:linear-gradient(180deg,#0d0a16,#05040a);
-  border-top:1px solid rgba(210,174,98,.45);
-}
-.panelwall,.hero-wall{
-  background:
-    radial-gradient(ellipse 60% 62% at 50% 58%,rgba(210,174,98,.16),transparent 72%),
-    radial-gradient(ellipse 50% 60% at 50% 0,rgba(255,232,180,.30),rgba(255,232,180,.06) 60%,transparent 82%),
-    linear-gradient(180deg,#09070f 0%,#140d26 50%,#1a1030 100%);
-}
+.js .stage .card{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:var(--pw)}
 
-/* 바닥 / 천장 */
-.plane{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.floor{
-  background:
-    radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,232,180,.17),rgba(255,232,180,.05) 55%,transparent 72%) 0 0/520px 520px,
-    repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 160px),
-    repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 160px),
-    linear-gradient(180deg,#0b0813,#07050c);
-  box-shadow:inset 0 0 160px rgba(0,0,0,.85);
+.card{
+  position:relative;padding:54px 46px 48px;
+  background:linear-gradient(180deg,rgba(19,17,24,.95),rgba(8,7,12,.97));
+  border:1px solid rgba(210,174,98,.24);
+  box-shadow:inset 0 1px 0 rgba(255,240,200,.05),0 36px 110px rgba(0,0,0,.78),0 0 90px rgba(210,174,98,.05);
 }
-.ceil{
-  background:
-    radial-gradient(circle at 50% 50%,#fff7e0 0 4px,rgba(255,240,200,.35) 5px 14px,transparent 34px) 0 0/520px 520px,
-    linear-gradient(180deg,#05040a,#0a0714);
-  box-shadow:inset 0 0 140px rgba(0,0,0,.8);
+.card::before{
+  content:"";position:absolute;left:50%;top:-1px;width:64px;height:1px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,var(--gold-light),transparent);
 }
-
-/* 액자 */
-.frame{
-  position:absolute;
-  border:1px solid rgba(210,174,98,.55);
-  box-shadow:0 0 0 7px #07050c,0 0 0 8px rgba(210,174,98,.5),0 18px 40px rgba(0,0,0,.6);
-}
-.frame::before{content:"";position:absolute;inset:12px;border:1px solid rgba(210,174,98,.28)}
-.frame::after{content:"";position:absolute;left:50%;bottom:-30px;width:46px;height:5px;transform:translateX(-50%);background:rgba(210,174,98,.5)}
-.f0{background:linear-gradient(160deg,#3d2574,#1a1030)}
-.f1{background:linear-gradient(160deg,#1c1925,#050407)}
-.f2{background:radial-gradient(circle at 50% 40%,rgba(240,216,145,.35),transparent 60%),linear-gradient(160deg,#2a1a4a,#0a0714)}
+.card-hero{background:none;border:0;box-shadow:none;padding:0}
+.card-hero::before{display:none}
 
 /* =========================================================
-   입구 (첫 화면)
+   입구
    ========================================================= */
 .hero-block{text-align:center}
-.js .hero-block{position:absolute;left:50%;bottom:180px;transform:translateX(-50%);width:var(--tw)}
 .hero-block h1{margin:0;line-height:0}
 .hero-title{
   display:block;margin:0 auto;width:min(74vw,600px);height:auto;max-height:300px;object-fit:contain;
-  filter:drop-shadow(0 0 28px rgba(235,230,255,.22));
+  filter:drop-shadow(0 0 34px rgba(240,216,145,.26));
 }
-.js .hero-title{width:100%}
-.hero-line{width:1px;height:55px;margin:28px auto 18px;background:linear-gradient(180deg,var(--gold),transparent)}
+.js .hero-title{width:100%;max-height:none}
+.hero-line{width:1px;height:55px;margin:26px auto 18px;background:linear-gradient(180deg,var(--gold),transparent)}
 .hero-sub{font-size:21px;font-weight:500;letter-spacing:.06em;color:var(--text)}
 .hero-top{
   font-family:var(--serif);font-weight:600;font-size:14px;letter-spacing:.4em;
@@ -169,24 +140,18 @@ a{color:inherit}
 .scroll-hint::after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(180deg,var(--gold),transparent)}
 
 /* =========================================================
-   벽면 패널 (섹션 내용)
+   패널 (섹션 내용)
    ========================================================= */
-.panel{width:100%;max-width:640px;margin:0 auto;padding:90px 24px;font-size:var(--fs)}
-.js .panel{
-  position:absolute;left:50%;bottom:70px;width:var(--pw);max-width:none;
-  margin:0;padding:0;transform:translateX(-50%);
-}
-.panel p{font-size:var(--fs);max-width:none;line-height:1.9}
-
 .label,.ch-label,.plan-item .k{
   font-family:var(--title);font-weight:500;font-size:12px;letter-spacing:.28em;color:var(--gold);
 }
-.label{margin-bottom:18px;display:block}
+.label{margin-bottom:16px;display:block}
 .panel h2{
   font-family:var(--serif);font-weight:600;font-size:var(--h2);
-  color:var(--ivory);line-height:1.15;margin-bottom:20px;
+  color:var(--ivory);line-height:1.15;margin-bottom:18px;
 }
-.draw{display:block;height:1px;background:var(--gold);width:56px;margin:0 0 26px}
+.draw{display:block;height:1px;background:var(--gold);width:56px;margin:0 0 24px}
+.panel p{font-size:var(--fs);line-height:1.9}
 
 /* The Invitation */
 #beginning .invite-tag{font-size:clamp(20px,2.6vw,25px);font-weight:500;line-height:1.5;color:var(--ivory);margin-bottom:6px}
@@ -195,8 +160,8 @@ a{color:inherit}
 .invite-body p:last-child{margin-bottom:0}
 
 /* The Program */
-.chapter{padding:20px 0;border-top:1px solid rgba(210,174,98,.25)}
-.chapter:last-of-type{border-bottom:1px solid rgba(210,174,98,.25)}
+.chapter{padding:20px 0;border-top:1px solid rgba(210,174,98,.22)}
+.chapter:last-of-type{border-bottom:1px solid rgba(210,174,98,.22)}
 .ch-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:6px}
 .ch-time{font-family:var(--title);font-weight:500;font-size:14px;letter-spacing:.12em;color:var(--gold-light)}
 .chapter h3{font-weight:500;font-size:18px;color:var(--ivory);margin-bottom:4px}
@@ -205,18 +170,18 @@ a{color:inherit}
 
 /* Dress Code */
 .swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:30px 0 12px}
-.swatch{height:170px;border:1px solid rgba(210,174,98,.55);box-shadow:0 10px 30px rgba(0,0,0,.45)}
-.sw-black{background:linear-gradient(160deg,#1c1925,#050407)}
-.sw-purple{background:linear-gradient(160deg,#3d2574,#241347)}
+.swatch{height:170px;border:1px solid rgba(210,174,98,.45);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.sw-black{background:linear-gradient(160deg,#1b1a1f,#050407)}
+.sw-purple{background:linear-gradient(160deg,#2a1a45,#150c26)}
 .swatch-names{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;font-size:12px;color:var(--text-dim);letter-spacing:.1em}
 
 /* The Details */
-.plan-item{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:14px 0;border-top:1px solid rgba(210,174,98,.25)}
-.plan-item:last-child{border-bottom:1px solid rgba(210,174,98,.25)}
+.plan-item{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:14px 0;border-top:1px solid rgba(210,174,98,.22)}
+.plan-item:last-child{border-bottom:1px solid rgba(210,174,98,.22)}
 .plan-item .v{color:var(--ivory);font-size:15px;line-height:1.7}
 .plan-item .v a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-soft)}
 .plan-item .v small{display:block;margin-top:4px;font-size:13px;font-weight:400;color:var(--text-dim)}
-.map-wrap{position:relative;margin-top:12px;border:1px solid rgba(210,174,98,.4);overflow:hidden;background:#111;max-width:100%}
+.map-wrap{position:relative;margin-top:12px;border:1px solid rgba(210,174,98,.35);overflow:hidden;background:#0b0910;max-width:100%}
 .map-wrap .root_daum_roughmap{max-width:100%}
 .map-wrap .cont{display:none!important}
 .map-guard{position:absolute;inset:0;z-index:2;cursor:pointer}
@@ -229,17 +194,17 @@ a{color:inherit}
   position:relative;z-index:0;display:inline-block;overflow:hidden;cursor:pointer;
   width:180px;height:46px;line-height:44px;padding:0;text-align:center;
   border:1px solid rgba(240,216,145,.55);
-  background:linear-gradient(180deg,rgba(240,216,145,.26),rgba(210,174,98,.10));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -12px 20px rgba(0,0,0,.28),0 10px 26px rgba(0,0,0,.5),0 0 28px rgba(210,174,98,.16);
+  background:linear-gradient(180deg,rgba(240,216,145,.24),rgba(210,174,98,.08));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -12px 20px rgba(0,0,0,.26),0 10px 26px rgba(0,0,0,.5);
   color:var(--gold-light);text-decoration:none;text-shadow:0 1px 8px rgba(0,0,0,.6);
   font-family:var(--sans);font-weight:500;font-size:15px;letter-spacing:.06em;
   transition:color .5s var(--ease),transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease);
 }
 .btn::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#f6e3a8,#d2ae62);transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1}
-.btn::after{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,.16),transparent);pointer-events:none}
+.btn::after{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent);pointer-events:none}
 .btn:hover,.btn:focus-visible{
   color:var(--black);text-shadow:none;outline:none;transform:translateY(-2px);border-color:var(--gold-light);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 32px rgba(0,0,0,.55),0 0 36px rgba(210,174,98,.38);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 32px rgba(0,0,0,.55),0 0 32px rgba(210,174,98,.3);
 }
 .btn:hover::before,.btn:focus-visible::before{transform:none}
 .btn:active{transform:translateY(0)}
@@ -255,6 +220,7 @@ a{color:inherit}
 .insta-link:hover,.insta-link:focus-visible{color:var(--gold-light);border-bottom-color:var(--gold-light);outline:none}
 
 @media (max-width:559px){
+  .card{padding:38px 26px 34px}
   .plan-item{grid-template-columns:1fr;gap:4px}
   .hero-top{font-size:min(10px,2.7vw);letter-spacing:.16em}
   .btn{width:min(180px,100%)}
@@ -266,6 +232,7 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .curtain{transition:none}
+  .btn{transition:none}
 }
 </style>
 </head>
@@ -282,158 +249,172 @@ a{color:inherit}
 <div class="scroll-hint" id="scrollHint">SCROLL</div>
 
 <!-- =========================================================
-     3D 전시장 (벽의 위치·크기는 JS가 계산해서 배치합니다)
+     3D 무대 (패널 위치·거리는 JS가 계산합니다)
      ========================================================= -->
 <div class="viewport" id="viewport">
   <div class="camera" id="camera">
     <div class="world" id="world">
 
-      <!-- 입구 정면 벽 : 전시 제목 -->
-      <div class="wall hero-wall" id="wHero">
-        <div class="hero-block" id="heroBlock">
-          <h1><img class="hero-title" src="gld-title.png" alt="GLD Annual Night"></h1>
-          <div class="hero-line"></div>
-          <div class="hero-sub">출범 15주년 글로벌리더학부의 밤 안내</div>
-        </div>
-      </div>
-
-      <!-- 복도 1 끝 벽 : The Invitation -->
-      <div class="wall panelwall" id="w1">
-        <div class="panel" id="beginning">
-          <h2>The Invitation</h2>
-          <span class="draw"></span>
-          <p class="invite-tag">출범 15주년 글로벌리더학부의 밤</p>
-          <p class="sub">졸업생과 재학생이 만나는 시간</p>
-          <div class="invite-body">
-            <p>안녕하십니까, 성균관대학교 글로벌리더학부 제15대 학생회 끌림입니다.</p>
-            <p>어느덧 우리 성균관대학교 글로벌리더학부가 출범 15주년을 맞이하게 되었습니다. 그간 사회의 각 분야에서 학부의 위상을 높여주신 졸업생 선배님들과, 그 뒤를 잇기 위해 정진하는 재학생들이 한 자리에 모이는 연말 행사 &lt;글리의 밤&gt;에 여러분들을 모시고자 합니다.</p>
-            <p>이번 15주년 글리의 밤에서는 단순한 송년회, 안부 인사가 아닌 동문 상호 간, 동문과 재학생 간 교류와 네트워킹을 다지는 장으로 구성될 예정입니다.</p>
-            <p>각자의 자리에서 쌓아 온 이야기를 나누고, 서로의 오늘을 만나는 시간. 보다 특별해진 글로벌리더학부의 밤에 여러분을 초대합니다.</p>
+      <!-- 입구 -->
+      <section class="stage is-hero" id="stageHero">
+        <div class="card card-hero">
+          <div class="hero-block" id="heroBlock">
+            <h1><img class="hero-title" src="gld-title.png" alt="GLD Annual Night"></h1>
+            <div class="hero-line"></div>
+            <div class="hero-sub">출범 15주년 글로벌리더학부의 밤 안내</div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- 복도 2 끝 벽 : The Program -->
-      <div class="wall panelwall" id="w2">
-        <div class="panel" id="chapters">
-          <h2>The Program</h2>
-          <p style="margin-bottom:22px">성균관대학교 글로벌리더학부 동문 행사</p>
-
-          <div class="chapter">
-            <div class="ch-head"><span class="ch-label">CHAPTER 01</span><span class="ch-time">19:00 – 19:40</span></div>
-            <h3>공식 행사</h3>
-            <p>개회사 및 교수님 축사를 시작으로, 올해 학생회 주요 사업 보고 및 동문회 출범 안내, 학부의 발자취를 담은 아카이브 영상 상영 순으로 진행. 1부 행사의 마지막 순서로 럭키드로우(경품 추첨) 진행</p>
-          </div>
-          <div class="chapter">
-            <div class="ch-head"><span class="ch-label">CHAPTER 02</span><span class="ch-time">19:50 – 20:30</span></div>
-            <h3>케이터링 리셉션</h3>
-            <p>풍성한 식사와 함께 자유롭게 소통하는 네트워킹 시간</p>
-          </div>
-          <div class="chapter">
-            <div class="ch-head"><span class="ch-label">CHAPTER 03</span><span class="ch-time">20:40 – 22:00</span></div>
-            <h3>교류 행사</h3>
-            <p>선후배 간의 활발한 교류와 소통을 위한 참여형 네트워킹 시간. 두 번째 럭키드로우 및 학생회장단 퇴임사 취임사</p>
-          </div>
-
-          <p class="chapters-note">당일 진행 상황에 따라 행사 종료 시간이 변동될 수 있습니다.</p>
-        </div>
-      </div>
-
-      <!-- 복도 3 끝 벽 : Dress Code -->
-      <div class="wall panelwall" id="w3">
-        <div class="panel" id="dresscode">
-          <h2>Dress Code</h2>
-          <p>Black &amp; Deep Purple</p>
-          <div class="swatches">
-            <div class="swatch sw-black"></div>
-            <div class="swatch sw-purple"></div>
-          </div>
-          <div class="swatch-names">
-            <span>BLACK</span>
-            <span>DEEP PURPLE</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 복도 4 끝 벽 : The Details -->
-      <div class="wall panelwall" id="w4">
-        <div class="panel" id="plan">
-          <h2>The Details</h2>
-
-          <div class="plan-item">
-            <span class="k">DATE</span>
-            <span class="v">2026년 12월 23일 수요일</span>
-          </div>
-          <div class="plan-item">
-            <span class="k">TIME</span>
-            <span class="v">19:00 - 22:00</span>
-          </div>
-          <div class="plan-item">
-            <span class="k">VENUE</span>
-            <div class="v">성균관대학교 인문사회과학캠퍼스 600주년기념관 5층 조병두홀 (<a href="https://place.map.kakao.com/24633581" target="_blank" rel="noopener noreferrer">지도 보기</a>)
-              <!-- 카카오맵 약도. 아래 key 값은 바꾸지 마세요 -->
-              <div class="map-wrap" id="mapWrap">
-                <div id="daumRoughmapContainer1794376952224" class="root_daum_roughmap root_daum_roughmap_landing"></div>
-                <script charset="UTF-8" class="daum_roughmap_loader_script" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
-                <script charset="UTF-8">
-                  (function(){
-                    try{
-                      var vw = window.innerWidth;
-                      var w = vw < 1000 ? 380 : 460;
-                      var h = vw < 560 ? 220 : (vw < 1000 ? 240 : 260);
-                      var box = document.getElementById('daumRoughmapContainer1794376952224').parentNode;
-                      box.style.width = (w + 2) + 'px';
-                      box.style.height = (h + 2) + 'px';
-                      new daum.roughmap.Lander({
-                        "timestamp" : "1794376952224",
-                        "key" : "4tm4fypvzvv",
-                        "mapWidth" : String(w),
-                        "mapHeight" : String(h)
-                      }).render();
-                    }catch(e){}
-                  })();
-                </script>
-                <div class="map-guard" id="mapGuard"></div>
-              </div>
+      <!-- The Invitation -->
+      <section class="stage">
+        <div class="card">
+          <div class="panel" id="beginning">
+            <h2>The Invitation</h2>
+            <span class="draw"></span>
+            <p class="invite-tag">출범 15주년 글로벌리더학부의 밤</p>
+            <p class="sub">졸업생과 재학생이 만나는 시간</p>
+            <div class="invite-body">
+              <p>안녕하십니까, 성균관대학교 글로벌리더학부 제15대 학생회 끌림입니다.</p>
+              <p>어느덧 우리 성균관대학교 글로벌리더학부가 출범 15주년을 맞이하게 되었습니다. 그간 사회의 각 분야에서 학부의 위상을 높여주신 졸업생 선배님들과, 그 뒤를 잇기 위해 정진하는 재학생들이 한 자리에 모이는 연말 행사 &lt;글리의 밤&gt;에 여러분들을 모시고자 합니다.</p>
+              <p>이번 15주년 글리의 밤에서는 단순한 송년회, 안부 인사가 아닌 동문 상호 간, 동문과 재학생 간 교류와 네트워킹을 다지는 장으로 구성될 예정입니다.</p>
+              <p>각자의 자리에서 쌓아 온 이야기를 나누고, 서로의 오늘을 만나는 시간. 보다 특별해진 글로벌리더학부의 밤에 여러분을 초대합니다.</p>
             </div>
           </div>
-          <div class="plan-item">
-            <span class="k">PARKING</span>
-            <span class="v">600주년기념관 지하주차장 이용
-              <small>주차권이 제공됩니다.</small>
-            </span>
-          </div>
-          <div class="plan-item">
-            <span class="k">DRESS CODE</span>
-            <span class="v">Black &amp; Deep Purple</span>
-          </div>
-          <div class="plan-item">
-            <span class="k">AFTER PARTY</span>
-            <span class="v">느린마을 양조장 대학로점 (<a href="https://map.kakao.com/link/search/%EB%8A%90%EB%A6%B0%EB%A7%88%EC%9D%84%20%EC%96%91%EC%A1%B0%EC%9E%A5%20%EB%8C%80%ED%95%99%EB%A1%9C%EC%A0%90" target="_blank" rel="noopener noreferrer">지도 보기</a>)
-              <small>회식은 자율 참석입니다. 부담 없이 편하게 결정해 주세요.</small>
-            </span>
+        </div>
+      </section>
+
+      <!-- The Program -->
+      <section class="stage">
+        <div class="card">
+          <div class="panel" id="chapters">
+            <h2>The Program</h2>
+            <p style="margin-bottom:22px">성균관대학교 글로벌리더학부 동문 행사</p>
+
+            <div class="chapter">
+              <div class="ch-head"><span class="ch-label">CHAPTER 01</span><span class="ch-time">19:00 – 19:40</span></div>
+              <h3>공식 행사</h3>
+              <p>개회사 및 교수님 축사를 시작으로, 올해 학생회 주요 사업 보고 및 동문회 출범 안내, 학부의 발자취를 담은 아카이브 영상 상영 순으로 진행. 1부 행사의 마지막 순서로 럭키드로우(경품 추첨) 진행</p>
+            </div>
+            <div class="chapter">
+              <div class="ch-head"><span class="ch-label">CHAPTER 02</span><span class="ch-time">19:50 – 20:30</span></div>
+              <h3>케이터링 리셉션</h3>
+              <p>풍성한 식사와 함께 자유롭게 소통하는 네트워킹 시간</p>
+            </div>
+            <div class="chapter">
+              <div class="ch-head"><span class="ch-label">CHAPTER 03</span><span class="ch-time">20:40 – 22:00</span></div>
+              <h3>교류 행사</h3>
+              <p>선후배 간의 활발한 교류와 소통을 위한 참여형 네트워킹 시간. 두 번째 럭키드로우 및 학생회장단 퇴임사 취임사</p>
+            </div>
+
+            <p class="chapters-note">당일 진행 상황에 따라 행사 종료 시간이 변동될 수 있습니다.</p>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- 마지막 공간 정면 벽 : RSVP -->
-      <div class="wall panelwall" id="w5">
-        <div class="panel cta" id="join">
-          <span class="label">RSVP</span>
-          <h2>GLD 15th Anniversary</h2>
-          <p>12월 23일 글로벌리더학부의 밤에서 만나요.</p>
-          <div>
-            <a class="btn" href="https://forms.gle/gJevdEoDQZoAzVLM9" target="_blank" rel="noopener noreferrer">참석하기</a>
-          </div>
-          <p class="note">졸업생과 재학생의 신청폼이 동일합니다.</p>
-
-          <div class="foot">
-            <img class="footer-logo" src="gld-logo.png" alt="School of Global Leader 로고" onerror="this.style.display='none'">
-            <div class="small">SUNGKYUNKWAN UNIVERSITY · GLOBALLEADER</div>
-            <a class="insta-link" href="https://www.instagram.com/globalleader_skku?obrf=MXcybmk4ZDhyczRlZQ%3D%3D&utm_source=qr">Visit our Instagram</a>
+      <!-- Dress Code -->
+      <section class="stage">
+        <div class="card">
+          <div class="panel" id="dresscode">
+            <h2>Dress Code</h2>
+            <p>Black &amp; Deep Purple</p>
+            <div class="swatches">
+              <div class="swatch sw-black"></div>
+              <div class="swatch sw-purple"></div>
+            </div>
+            <div class="swatch-names">
+              <span>BLACK</span>
+              <span>DEEP PURPLE</span>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
+
+      <!-- The Details -->
+      <section class="stage">
+        <div class="card">
+          <div class="panel" id="plan">
+            <h2>The Details</h2>
+
+            <div class="plan-item">
+              <span class="k">DATE</span>
+              <span class="v">2026년 12월 23일 수요일</span>
+            </div>
+            <div class="plan-item">
+              <span class="k">TIME</span>
+              <span class="v">19:00 - 22:00</span>
+            </div>
+            <div class="plan-item">
+              <span class="k">VENUE</span>
+              <div class="v">성균관대학교 인문사회과학캠퍼스 600주년기념관 5층 조병두홀 (<a href="https://place.map.kakao.com/24633581" target="_blank" rel="noopener noreferrer">지도 보기</a>)
+                <!-- 카카오맵 약도. 아래 key 값은 바꾸지 마세요 -->
+                <div class="map-wrap" id="mapWrap">
+                  <div id="daumRoughmapContainer1794376952224" class="root_daum_roughmap root_daum_roughmap_landing"></div>
+                  <script charset="UTF-8" class="daum_roughmap_loader_script" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
+                  <script charset="UTF-8">
+                    (function(){
+                      try{
+                        var vw0 = window.innerWidth;
+                        var PW0 = vw0 < 560 ? 358 : (vw0 < 1000 ? 470 : 600);
+                        var pad0 = vw0 < 560 ? 26 : 46;
+                        var w = Math.max(230, Math.min(420, PW0 - pad0 * 2));
+                        var h = vw0 < 560 ? 190 : 240;
+                        var box = document.getElementById('daumRoughmapContainer1794376952224').parentNode;
+                        box.style.width = (w + 2) + 'px';
+                        box.style.height = (h + 2) + 'px';
+                        new daum.roughmap.Lander({
+                          "timestamp" : "1794376952224",
+                          "key" : "4tm4fypvzvv",
+                          "mapWidth" : String(w),
+                          "mapHeight" : String(h)
+                        }).render();
+                      }catch(e){}
+                    })();
+                  </script>
+                  <div class="map-guard" id="mapGuard"></div>
+                </div>
+              </div>
+            </div>
+            <div class="plan-item">
+              <span class="k">PARKING</span>
+              <span class="v">600주년기념관 지하주차장 이용
+                <small>주차권이 제공됩니다.</small>
+              </span>
+            </div>
+            <div class="plan-item">
+              <span class="k">DRESS CODE</span>
+              <span class="v">Black &amp; Deep Purple</span>
+            </div>
+            <div class="plan-item">
+              <span class="k">AFTER PARTY</span>
+              <span class="v">느린마을 양조장 대학로점 (<a href="https://map.kakao.com/link/search/%EB%8A%90%EB%A6%B0%EB%A7%88%EC%9D%84%20%EC%96%91%EC%A1%B0%EC%9E%A5%20%EB%8C%80%ED%95%99%EB%A1%9C%EC%A0%90" target="_blank" rel="noopener noreferrer">지도 보기</a>)
+                <small>회식은 자율 참석입니다. 부담 없이 편하게 결정해 주세요.</small>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RSVP -->
+      <section class="stage">
+        <div class="card">
+          <div class="panel cta" id="join">
+            <span class="label">RSVP</span>
+            <h2>GLD 15th Anniversary</h2>
+            <p>12월 23일 글로벌리더학부의 밤에서 만나요.</p>
+            <div>
+              <a class="btn" href="https://forms.gle/gJevdEoDQZoAzVLM9" target="_blank" rel="noopener noreferrer">참석하기</a>
+            </div>
+            <p class="note">졸업생과 재학생의 신청폼이 동일합니다.</p>
+
+            <div class="foot">
+              <img class="footer-logo" src="gld-logo.png" alt="School of Global Leader 로고" onerror="this.style.display='none'">
+              <div class="small">SUNGKYUNKWAN UNIVERSITY · GLOBALLEADER</div>
+              <a class="insta-link" href="https://www.instagram.com/globalleader_skku?obrf=MXcybmk4ZDhyczRlZQ%3D%3D&utm_source=qr">Visit our Instagram</a>
+            </div>
+          </div>
+        </div>
+      </section>
 
     </div>
   </div>
@@ -448,232 +429,122 @@ a{color:inherit}
   function $(id){ return document.getElementById(id); }
   function f2(n){ return n.toFixed(2); }
   function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+  function ss(t){ return t*t*(3-2*t); }
 
   var world=$('world'), cam=$('camera'), spacer=$('spacer'), bar=$('progress'),
       curtain=$('curtain'), hTop=$('heroTop'), hCta=$('heroCta'), hint=$('scrollHint');
-  var statics = { hero:$('wHero'), 1:$('w1'), 2:$('w2'), 3:$('w3'), 4:$('w4'), 5:$('w5') };
-  var pans = { 1:$('beginning'), 2:$('chapters'), 3:$('dresscode'), 4:$('plan'), 5:$('join') };
 
-  var FL = 330;               /* 바닥 높이 (눈높이 0 기준) */
-  var vw, vh, P, H;
-  var nodes=[], cum=[], totalW=1, fo=[];
-  var target=0, cur=0, mx=0, my=0, smx=0, smy=0;
-  var lastW=0, lastH=0;
+  var P=840, vw=0, vh=0, GAP=640;
+  var nodes=[], cum=[], totalW=1, cards=[];
+  var target=0, cur=0, lastW=0, lastH=0;
 
-  /* ---------- 벽 / 바닥 / 천장 배치 ---------- */
-  function place(e,A,B){
-    var dx=B[0]-A[0], dz=B[1]-A[1];
-    var len=Math.hypot(dx,dz)+2;
-    var ang=Math.atan2(-dz,dx)*57.29578;
-    var cx=(A[0]+B[0])/2, cz=(A[1]+B[1])/2;
-    e.style.width=f2(len)+'px';
-    e.style.height=H+'px';
-    e.style.left=f2(-len/2)+'px';
-    e.style.top=f2(-H/2)+'px';
-    e.style.transform='translate3d('+f2(cx)+'px,'+f2(FL-H/2)+'px,'+f2(cz)+'px) rotateY('+f2(ang)+'deg)';
-    return {len:len,cx:cx,cz:cz};
-  }
-  function frames(e,len){
-    var eye=H-FL, V=[[250,330],[360,240],[210,210]], n=0;
-    for(var x=330; x<len-300; x+=540){
-      var v=V[n%3]; n++;
-      var fr=document.createElement('div');
-      fr.className='frame f'+(n%3);
-      fr.style.width=v[0]+'px'; fr.style.height=v[1]+'px';
-      fr.style.left=f2(x-v[0]/2)+'px'; fr.style.top=f2(eye-30-v[1]/2)+'px';
-      e.appendChild(fr);
-    }
-  }
-  function gw(A,B,deco){
-    var e=document.createElement('div');
-    e.className='wall gen side';
-    world.appendChild(e);
-    var r=place(e,A,B);
-    if(deco) frames(e,r.len);
-  }
-  function plane(r,up){
-    var x1=Math.min(r[0],r[2])-1, x2=Math.max(r[0],r[2])+1;
-    var za=Math.min(r[1],r[3])-1, zb2=Math.max(r[1],r[3])+1;
-    var w=x2-x1, d=zb2-za;
-    var e=document.createElement('div');
-    e.className='plane gen '+(up?'floor':'ceil');
-    e.style.width=f2(w)+'px'; e.style.height=f2(d)+'px';
-    e.style.left=f2(-w/2)+'px'; e.style.top=f2(-d/2)+'px';
-    e.style.transform='translate3d('+f2((x1+x2)/2)+'px,'+(up?FL:FL-H)+'px,'+f2((za+zb2)/2)+'px) rotateX('+(up?90:-90)+'deg)';
-    world.appendChild(e);
-  }
-
-  /* ---------- 전체 구성 ---------- */
+  /* ---------- 무대 구성 ---------- */
   function build(){
     vw=window.innerWidth; vh=window.innerHeight; lastW=vw; lastH=vh;
-    P=Math.max(300,Math.min(vh*0.9,vw*0.85));
-    var PW = vw<560?400:(vw<1000?520:620);
+
+    var PW = vw<560?358:(vw<1000?470:600);
     root.style.setProperty('--pw',PW+'px');
     root.style.setProperty('--h2',(vw<560?34:(vw<1000?40:46))+'px');
     root.style.setProperty('--fs',(vw<560?15:16)+'px');
-    root.style.setProperty('--tw',(Math.min(vw*0.74,600)/0.8)+'px');
+
+    P=Math.round(clamp(Math.min(vw*0.95,vh*1.05),420,980));
     cam.style.perspective=P+'px';
 
-    var olds=world.querySelectorAll('.gen');
-    for(var i=0;i<olds.length;i++) olds[i].parentNode.removeChild(olds[i]);
+    var stages=[].slice.call(world.querySelectorAll('.stage'));
+    var metas=[], i, k;
 
-    /* 패널 높이 측정 */
-    var hp={}, maxHp=0, k;
-    for(k=1;k<=5;k++){ hp[k]=pans[k].offsetHeight||500; if(hp[k]>maxHp) maxHp=hp[k]; }
-    H=Math.max(720,maxHp+220);
-
-    var Wc=PW+(vw<560?150:140), a=Wc/2;
-    var D0=1.25*P, zf=-D0, z1=zf+a;
-    var hw=Math.max(760,Wc*1.05), zb=520;
-    var Lc=1500;                               /* 복도 길이 */
-    var X1=-hw-Lc, z2=z1-Lc, X3=X1-Lc, z4=z2-Lc;
-    var X5=X3-a-900, Rh=Math.max(720,Wc);
-
-    /* 각 벽 앞에서 멈출 거리/높이 계산 */
-    function fit(Hp){
-      var sW=vw*0.92/PW, sH=vh*0.84/Hp, sMin=vw<700?0.84:0.95;
-      var s=Math.min(sW,Math.max(sH,sMin),1.55,P/(1.05*a));
-      var D=P/s, visH=vh/s, top=260-Hp, bot=260, y0, y1;
-      if(Hp+70<=visH){ y0=y1=(top+bot)/2; }
-      else { y0=top+visH/2-34; y1=bot+34-visH/2; }
-      return {s:s,D:D,y0:y0,y1:y1,pan:Math.abs(y1-y0)*s};
+    for(i=0;i<stages.length;i++){
+      var st=stages[i], card=st.querySelector('.card');
+      card.style.opacity='0';
+      var isHero=st.classList.contains('is-hero');
+      var w=card.offsetWidth||PW, h=card.offsetHeight||400, s;
+      if(isHero) s=Math.min(0.88*vw/w,0.92*vh/h,1.14);
+      else s=Math.min(0.90*vw/w,1.18,Math.max(0.80,0.70*vh/h));
+      s=clamp(s,0.5,1.35);
+      metas.push({st:st,card:card,w:w,h:h,s:s,D:P/s,hero:isHero});
     }
-    var F={};
-    for(k=1;k<=5;k++) F[k]=fit(hp[k]);
-    var Rl=F[5].D+700, Xw=X5-Rl;
 
-    /* 벽 (방 안쪽이 진행 방향의 오른쪽) */
-    var rec={};
-    rec.hero=place(statics.hero,[-hw,zf],[hw,zf]);
-    gw([hw,zf],[hw,zb],true);
-    gw([hw,zb],[-hw,zb],true);
-    gw([-hw,zb],[-hw,z1+a],true);
-    /* 복도 1 */
-    gw([X1+a,zf],[-hw,zf],true);
-    gw([-hw,z1+a],[X1-a,z1+a],true);
-    rec[1]=place(statics[1],[X1-a,z1+a],[X1-a,z1-a]);
-    /* 복도 2 */
-    gw([X1+a,z2-a],[X1+a,zf],true);
-    gw([X1-a,zf],[X1-a,z2+a],true);
-    rec[2]=place(statics[2],[X1-a,z2-a],[X1+a,z2-a]);
-    /* 복도 3 */
-    gw([X3+a,z2-a],[X1-a,z2-a],true);
-    gw([X1-a,z2+a],[X3-a,z2+a],true);
-    rec[3]=place(statics[3],[X3-a,z2+a],[X3-a,z2-a]);
-    /* 복도 4 */
-    gw([X3+a,z4-a],[X3+a,z2-a],true);
-    gw([X3-a,z2-a],[X3-a,z4+a],true);
-    rec[4]=place(statics[4],[X3-a,z4-a],[X3+a,z4-a]);
-    /* 복도 5 */
-    gw([X5,z4-a],[X3-a,z4-a],true);
-    gw([X3-a,z4+a],[X5,z4+a],true);
-    /* 마지막 공간 */
-    gw([Xw,z4-Rh],[X5,z4-Rh],true);
-    gw([X5,z4-Rh],[X5,z4-a],false);
-    gw([X5,z4+a],[X5,z4+Rh],false);
-    gw([X5,z4+Rh],[Xw,z4+Rh],true);
-    rec[5]=place(statics[5],[Xw,z4+Rh],[Xw,z4-Rh]);
+    var XO = Math.min((metas[1]?metas[1].w:300)*0.52, vw*0.14);
+    var stop=0;
+    metas[0].x=0; metas[0].z=-metas[0].D;
 
-    /* 바닥 / 천장 */
-    var R=[
-      [-hw,zf,hw,zb],
-      [X1+a,zf,-hw,z1+a],
-      [X1-a,zf,X1+a,z1+a],
-      [X1-a,z2+a,X1+a,zf],
-      [X1-a,z2-a,X1+a,z2+a],
-      [X3+a,z2-a,X1-a,z2+a],
-      [X3-a,z2-a,X3+a,z2+a],
-      [X3-a,z4+a,X3+a,z2-a],
-      [X3-a,z4-a,X3+a,z4+a],
-      [X5,z4-a,X3-a,z4+a],
-      [Xw,z4-Rh,X5,z4+Rh]
-    ];
-    for(i=0;i<R.length;i++){ plane(R[i],true); plane(R[i],false); }
+    nodes=[{x:0,y:0,z:0,w:0,stop:true}];
 
-    /* 멀리 있는 패널은 어둠 속에 있다가 가까이 가면 드러남 */
-    fo=[];
-    for(k=1;k<=5;k++) fo.push({el:pans[k],cx:rec[k].cx,cz:rec[k].cz,D:F[k].D});
+    for(k=1;k<metas.length;k++){
+      var m=metas[k];
+      stop=stop-GAP-metas[k-1].D;
+      m.z=stop-m.D;
+      m.x=(k%2?-1:1)*XO;
 
-    /* 카메라 경로 */
-    nodes=[];
-    function N(x,z,yaw,y,stop,w){ nodes.push({x:x,z:z,yaw:yaw,y:y,stop:!!stop,w:w||0}); }
-    function hold(f){ return 0.55+f.pan/(vh*0.6); }
-    var f1=F[1],f2_=F[2],f3=F[3],f4=F[4],f5=F[5];
-    N(0,0,0,0,true,0);
-    N(-hw*0.42,z1*0.5,38,0,false,0.7);
-    N(-hw-60,z1,90,f1.y0*0.5,false,0.7);
-    N(X1-a+f1.D,z1,90,f1.y0,true,1.7);
-    N(X1-a+f1.D,z1,90,f1.y1,true,hold(f1));
-    N(X1,z1,45,(f1.y1+f2_.y0)/2,false,0.8);
-    N(X1,z1-a*0.9,0,f2_.y0,false,0.5);
-    N(X1,z2-a+f2_.D,0,f2_.y0,true,1.5);
-    N(X1,z2-a+f2_.D,0,f2_.y1,true,hold(f2_));
-    N(X1,z2,45,(f2_.y1+f3.y0)/2,false,0.8);
-    N(X1-a*0.9,z2,90,f3.y0,false,0.5);
-    N(X3-a+f3.D,z2,90,f3.y0,true,1.5);
-    N(X3-a+f3.D,z2,90,f3.y1,true,hold(f3));
-    N(X3,z2,45,(f3.y1+f4.y0)/2,false,0.8);
-    N(X3,z2-a*0.9,0,f4.y0,false,0.5);
-    N(X3,z4-a+f4.D,0,f4.y0,true,1.5);
-    N(X3,z4-a+f4.D,0,f4.y1,true,hold(f4));
-    N(X3,z4,45,(f4.y1+f5.y0)/2,false,0.8);
-    N(X3-a*0.9,z4,90,f5.y0,false,0.5);
-    N(Xw+f5.D,z4,90,f5.y0,true,1.9);
-    N(Xw+f5.D,z4,90,f5.y1,true,hold(f5));
+      var A=vh*0.5-Math.min(78,vh*0.10);
+      var y0=-m.h/2+A/m.s, y1=m.h/2-A/m.s;
+      if(y1<=y0){ y0=0; y1=0; }
 
-    var n=nodes.length, comps=['x','y','z','yaw'];
+      nodes.push({x:m.x,y:y0,z:stop,w:0.9,stop:true});
+      nodes.push({x:m.x,y:y1,z:stop,w:Math.max(0.5,0.55+(m.h*m.s-2*A)/(vh*0.62)),stop:true});
+    }
+
+    var n=nodes.length;
     cum=[0];
-    for(i=1;i<n;i++) cum[i]=cum[i-1]+nodes[i].w;
+    for(i=1;i<n;i++) cum[i]=cum[i-1]+Math.max(nodes[i].w,0.001);
     totalW=cum[n-1];
-    for(i=0;i<n;i++){
-      var nd=nodes[i]; nd.m={};
-      for(var c=0;c<4;c++){
-        var key=comps[c];
-        nd.m[key]=(nd.stop||i===0||i===n-1)?0:0.5*(nodes[i+1][key]-nodes[i-1][key]);
-      }
+
+    function fr(idx){ return cum[clamp(idx,0,n-1)]/totalW; }
+
+    cards=[];
+    var f1=fr(1);
+    cards.push({el:metas[0].card, inA:-1, inB:-1, outA:f1*0.03, outB:f1*0.22});
+
+    for(k=1;k<metas.length;k++){
+      var hs=fr(2*k-1), he=fr(2*k);
+      var pEnd=(k===1)?0:fr(2*k-3);
+      var nStart=(k===metas.length-1)?1:fr(2*k+1);
+      cards.push({
+        el:metas[k].card,
+        inA:hs-0.62*(hs-pEnd), inB:hs-0.10*(hs-pEnd),
+        outA:he, outB:(k===metas.length-1)?2:he+0.15*(nStart-he)
+      });
     }
 
-    spacer.style.height=Math.round(totalW*vh*0.6+vh)+'px';
+    spacer.style.height=Math.round(totalW*vh*0.62+vh)+'px';
 
-    /* 첫 화면 버튼 위치 (제목 벽 바로 아래) */
-    hCta.style.top=(vh/2+175)+'px';
+    var heroH=metas[0].h*metas[0].s;
+    hCta.style.top=Math.round(Math.min(vh-96, vh/2+heroH/2+52))+'px';
   }
 
-  /* ---------- 카메라 샘플링 ---------- */
-  function hz(a,b,ma,mb,t){
-    var t2=t*t, t3=t2*t;
-    return (2*t3-3*t2+1)*a+(t3-2*t2+t)*ma+(-2*t3+3*t2)*b+(t3-t2)*mb;
-  }
-  function samp(p){
-    var u=clamp(p,0,1)*totalW, i=1, n=nodes.length;
+  /* ---------- 위치 샘플링 (회전 없음) ---------- */
+  function sample(pr){
+    var u=clamp(pr,0,1)*totalW, i=1, n=nodes.length;
     while(i<n-1 && cum[i]<u) i++;
-    var w=nodes[i].w||1;
-    var t=clamp((u-cum[i-1])/w,0,1);
-    var A=nodes[i-1], B=nodes[i];
+    var A=nodes[i-1], B=nodes[i], w=B.w||1;
+    var t=ss(clamp((u-cum[i-1])/Math.max(w,0.001),0,1));
     return {
-      x:hz(A.x,B.x,A.m.x,B.m.x,t),
-      y:hz(A.y,B.y,A.m.y,B.m.y,t),
-      z:hz(A.z,B.z,A.m.z,B.m.z,t),
-      yaw:hz(A.yaw,B.yaw,A.m.yaw,B.m.yaw,t)
+      x:A.x+(B.x-A.x)*t,
+      y:A.y+(B.y-A.y)*t,
+      z:A.z+(B.z-A.z)*t
     };
   }
 
   /* ---------- 화면 갱신 ---------- */
-  function render(p){
-    var s=samp(p);
-    var yawA=s.yaw-smx*2.0, pitch=-smy*1.2;
-    world.style.transform=
-      'translateZ('+f2(P)+'px) rotateX('+f2(pitch)+'deg) rotateY('+f2(-yawA)+'deg) translate3d('+f2(-s.x)+'px,'+f2(-s.y)+'px,'+f2(-s.z)+'px)';
-    bar.style.transform='scaleX('+p+')';
+  function render(pr){
+    var s=sample(pr), i, c, o, fin, fout;
 
-    for(var i=0;i<fo.length;i++){
-      var o=fo[i], d=Math.hypot(s.x-o.cx,s.z-o.cz);
-      o.el.style.opacity=clamp((o.D*3.2-d)/(o.D*1.5),0,1).toFixed(3);
+    world.style.transform='translateZ('+P+'px) translate3d('+f2(-s.x)+'px,'+f2(-s.y)+'px,'+f2(-s.z)+'px)';
+    bar.style.transform='scaleX('+pr.toFixed(4)+')';
+
+    for(i=0;i<cards.length;i++){
+      c=cards[i];
+      fin=(c.inB>c.inA)?ss(clamp((pr-c.inA)/(c.inB-c.inA),0,1)):(pr>=c.inB?1:0);
+      fout=(c.outB>c.outA)?ss(clamp((pr-c.outA)/(c.outB-c.outA),0,1)):(pr>=c.outA?1:0);
+      o=fin*(1-fout);
+      c.el.style.opacity=o<0.005?'0':o.toFixed(3);
+      c.el.style.pointerEvents=o>0.6?'auto':'none';
     }
+
     var y=window.scrollY||0;
-    var h=clamp(1-y/(vh*0.28),0,1);
-    hTop.style.opacity=h; hint.style.opacity=h; hCta.style.opacity=h;
-    hCta.style.pointerEvents=h<0.1?'none':'auto';
+    var hh=clamp(1-y/(vh*0.30),0,1);
+    hTop.style.opacity=hh; hint.style.opacity=hh; hCta.style.opacity=hh;
+    hCta.style.pointerEvents=hh<0.1?'none':'auto';
   }
 
   function onScroll(){
@@ -681,23 +552,29 @@ a{color:inherit}
     target=h>0?clamp((window.scrollY||0)/h,0,1):0;
   }
 
-  /* ---------- 먼지 입자 ---------- */
+  /* ---------- 먼지 입자 (최소) ---------- */
   var cv=$('dust'), ctx=cv.getContext('2d'), dots=[], DW=0, DH=0;
   function dsize(){ DW=cv.width=window.innerWidth; DH=cv.height=window.innerHeight; }
   dsize();
-  for(var di=0;di<60;di++){
-    dots.push({x:Math.random(),y:Math.random(),r:Math.random()*1.3+.3,vy:Math.random()*.00018+.00005,vx:(Math.random()-.5)*.0001,a:Math.random()*.4+.15});
+  for(var di=0;di<26;di++){
+    dots.push({
+      x:Math.random(),y:Math.random(),
+      r:Math.random()*1.1+.35,
+      vy:-(Math.random()*.00014+.00004),
+      vx:(Math.random()-.5)*.00008,
+      a:Math.random()*.26+.08
+    });
   }
   function drawDust(){
     ctx.clearRect(0,0,DW,DH);
     for(var i=0;i<dots.length;i++){
       var d=dots[i];
       d.y+=d.vy; d.x+=d.vx;
-      if(d.y>1){ d.y=0; d.x=Math.random(); }
+      if(d.y<0){ d.y=1; d.x=Math.random(); }
       if(d.x<0) d.x=1; if(d.x>1) d.x=0;
       ctx.beginPath();
       ctx.arc(d.x*DW,d.y*DH,d.r,0,6.283);
-      ctx.fillStyle='rgba(255,240,205,'+d.a+')';
+      ctx.fillStyle='rgba(240,216,145,'+d.a+')';
       ctx.fill();
     }
   }
@@ -706,7 +583,6 @@ a{color:inherit}
   function frame(){
     cur+=(target-cur)*(reduce?1:0.085);
     if(Math.abs(target-cur)<0.00005) cur=target;
-    smx+=(mx-smx)*0.05; smy+=(my-smy)*0.05;
     render(cur);
     if(!reduce) drawDust();
     requestAnimationFrame(frame);
@@ -714,10 +590,6 @@ a{color:inherit}
 
   /* ---------- 이벤트 ---------- */
   window.addEventListener('scroll',onScroll,{passive:true});
-  window.addEventListener('mousemove',function(e){
-    mx=e.clientX/window.innerWidth*2-1;
-    my=e.clientY/window.innerHeight*2-1;
-  },{passive:true});
 
   function rebuild(force){
     var w=window.innerWidth, h=window.innerHeight;
@@ -731,7 +603,7 @@ a{color:inherit}
   var rt;
   window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ rebuild(false); },160); });
 
-  /* 첫 화면 '참석하기' → 맨 아래 RSVP 공간까지 이동 */
+  /* 첫 화면 '참석하기' → 마지막 RSVP로 이동 */
   $('heroBtn').addEventListener('click',function(e){
     e.preventDefault();
     window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'});
