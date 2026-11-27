@@ -87,10 +87,10 @@ h2{
 }
 p{color:var(--text-dim);font-size:15px}
 
-/* 상단 진행 바 */
+/* 상단 진행 바 (단일 골드 색상으로 통일) */
 .progress{
   position:fixed;top:0;left:0;height:3px;width:100%;
-  background:linear-gradient(90deg,var(--purple-mid),var(--gold),var(--gold-light));
+  background:var(--gold);
   transform-origin:0 50%;transform:scaleX(0);
   z-index:60;
 }
@@ -317,11 +317,8 @@ p{color:var(--text-dim);font-size:15px}
   width:min(74vw,580px);height:auto;max-height:36vh;object-fit:contain;
   filter:drop-shadow(0 0 28px rgba(155,115,245,.22)) drop-shadow(0 0 18px rgba(210,174,98,.18));
 }
-.hero-line{
-  width:1px;height:40px;margin:20px auto 14px;
-  background:linear-gradient(180deg,var(--gold),rgba(145,105,235,.5),transparent);
-}
-.hero-sub{font-size:17px;font-weight:500;letter-spacing:.06em;color:var(--text)}
+/* 선 제거 후 기존 간격(선 높이 40px + 위여백 20px + 아래여백 14px = 74px) 그대로 유지 */
+.hero-sub{margin-top:74px;font-size:17px;font-weight:500;letter-spacing:.06em;color:var(--text)}
 .hero-cta{margin-top:28px}
 .scroll-hint{
   position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
@@ -566,6 +563,77 @@ p{color:var(--text-dim);font-size:15px}
   background:rgba(210,174,98,.24);
 }
 
+/* =========================================================
+   첫 진입 시 순차 등장 애니메이션 (제목 먼저 서서히 드러난 후 나머지 요소 등장)
+   ========================================================= */
+@keyframes heroTitleReveal{
+  0%{
+    opacity:0;
+    transform:translateY(14px) scale(0.985);
+    filter:blur(6px) drop-shadow(0 0 0 rgba(210,174,98,0));
+  }
+  100%{
+    opacity:1;
+    transform:translateY(0) scale(1);
+    filter:blur(0) drop-shadow(0 0 28px rgba(155,115,245,.22)) drop-shadow(0 0 18px rgba(210,174,98,.18));
+  }
+}
+@keyframes heroRestReveal{
+  0%{
+    opacity:0;
+    transform:translateY(10px);
+  }
+  100%{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+@keyframes scrollHintReveal{
+  0%{
+    opacity:0;
+    transform:translate(-50%, 8px);
+  }
+  100%{
+    opacity:1;
+    transform:translate(-50%, 0);
+  }
+}
+@keyframes galleryNavReveal{
+  0%{
+    opacity:0;
+    transform:translate(-50%, 10px);
+  }
+  100%{
+    opacity:1;
+    transform:translate(-50%, 0);
+  }
+}
+
+.js .hero-title{
+  opacity:0;
+  animation:heroTitleReveal 1.35s var(--ease) 0.2s forwards;
+}
+.js .hero-top{
+  opacity:0;
+  animation:heroRestReveal 1s var(--ease) 1.25s forwards;
+}
+.js .hero-sub{
+  opacity:0;
+  animation:heroRestReveal 1s var(--ease) 1.35s forwards;
+}
+.js .hero-cta{
+  opacity:0;
+  animation:heroRestReveal 1s var(--ease) 1.55s forwards;
+}
+.js .scroll-hint{
+  opacity:0;
+  animation:scrollHintReveal 1s var(--ease) 1.75s forwards;
+}
+.js .gallery-nav{
+  opacity:0;
+  animation:galleryNavReveal 1s var(--ease) 1.75s forwards;
+}
+
 /* 모바일 반응형: 좁은 화면에서는 가독성을 위해 세로 전시장 흐름으로 전환 */
 @media (max-width:860px){
   .museum-outer{height:auto !important}
@@ -596,6 +664,10 @@ p{color:var(--text-dim);font-size:15px}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  .js .hero-title,.js .hero-top,.js .hero-sub,.js .hero-cta,.js .scroll-hint,.js .gallery-nav{
+    opacity:1 !important;
+    animation:none !important;
+  }
   .museum-outer{height:auto !important}
   .museum-viewport{position:static;height:auto;overflow:visible}
   .panorama-rail{flex-direction:column;width:100%;height:auto;transform:none !important}
@@ -640,7 +712,6 @@ p{color:var(--text-dim);font-size:15px}
         <div class="hero-content">
           <!-- 제목 이미지: gld-title.png 파일이 index.html과 같은 폴더에 있어야 합니다 -->
           <h1><img class="hero-title" src="gld-title.png" alt="GLD Annual Night"></h1>
-          <div class="hero-line"></div>
           <div class="hero-sub">출범 15주년 글로벌리더학부의 밤 안내</div> <!-- ★ 임시 문구 -->
           <div class="hero-cta"><a class="btn btn-primary" href="#join">참석하기</a></div>
         </div>
