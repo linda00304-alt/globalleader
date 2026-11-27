@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d0b14">
+<meta name="theme-color" content="#141416">
 <meta name="description" content="출범 15주년 글로벌리더학부의 밤 | 2026.12.23(수) 19:00 · 600주년기념관 5층 조병두홀">
 
 <!-- 링크 미리보기(카카오톡·문자·SNS 썸네일) 설정
@@ -32,24 +32,26 @@
 
 <style>
 /* =========================================================
-   디자인 토큰 (현대미술관 갤러리 월 & 트랙 스포트라이트 · 블랙/골드/딥퍼플)
+   디자인 토큰 (첨부 사진 image_a584c4.jpg 기반:
+   매트 차콜 회벽 + 다크 콘크리트 폴리싱 바닥 + 네온 바이올렛/퍼플 백라이트 + 웜 골드 포인트)
    ========================================================= */
 :root{
-  --black:#08060e;
-  --wall-base:#141020;       /* 단색 검정이 아닌 은은히 조명이 닿는 갤러리 회벽 톤 */
-  --wall-light:#1d172d;
-  --deep-purple:#1a1030;
-  --purple-mid:#2c1b4e;
-  --ivory:#f3ede2;
-  --gold:#d2ae62;
-  --gold-light:#f0d891;
-  --gold-dark:#9a7a35;
-  --gold-soft:rgba(210,174,98,.38);
-  --text:#e6e0f0;
-  --text-dim:#c7c0d8;
+  --black:#0c0c0e;
+  --wall-top:#2c2d2e;        /* 상단 어두운 올리브-차콜 회벽 */
+  --wall-mid:#222325;        /* 중앙 매트 차콜 회벽 */
+  --wall-low:#18181a;        /* 하단 짙은 차콜 */
+  --floor-base:#1b1918;      /* 어두운 폴리싱 콘크리트 바닥 */
+  --violet-core:#9d26ff;     /* 사진 속 선명한 퍼플/바이올렛 백라이트 */
+  --violet-deep:#4c1185;
+  --violet-soft:rgba(157,38,255,.32);
+  --ivory:#f3efe8;
+  --gold:#d5b268;
+  --gold-light:#f1da94;
+  --gold-soft:rgba(213,178,104,.38);
+  --text:#ebe8ef;
+  --text-dim:#c4c0cc;
   --title:'Cinzel','Noto Serif KR',serif;
   --serif:'Cormorant Garamond','Noto Serif KR',serif;
-  --display:'Playfair Display','Cormorant Garamond',serif;
   --sans:'Pretendard Variable','Pretendard','Noto Sans KR','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;
   --ease:cubic-bezier(.22,.8,.24,1);
 }
@@ -91,7 +93,7 @@ p{color:var(--text-dim);font-size:15px}
 /* 상단 진행 바 */
 .progress{
   position:fixed;top:0;left:0;height:3px;width:100%;
-  background:linear-gradient(90deg,var(--purple-mid),var(--gold),var(--gold-light));
+  background:linear-gradient(90deg,var(--violet-deep),var(--violet-core),var(--gold));
   transform-origin:0 50%;transform:scaleX(0);
   z-index:60;
 }
@@ -114,11 +116,10 @@ p{color:var(--text-dim);font-size:15px}
 }
 
 /* =========================================================
-   미술관 3단 공간 배경 (벤치 없음! 천장 간접조명 + 갤러리 회벽 + 원목 마루)
-   첨부 사진(image_a575e1.jpg)처럼:
-   1) 상단 천장 & 간접 코브 조명 + 트랙 레일
-   2) 중앙 갤러리 전시 벽면 (단색 검정이 아닌 조명을 머금은 스톤/플라스터 월)
-   3) 하단 원목/석재 마루 바닥 + 벽면 반사광
+   미술관 공간 배경 (조명등 0개! 첨부 사진 image_a584c4.jpg 색감·질감 그대로 반영)
+   1) 상단 어두운 격자 천장 실루엣
+   2) 중앙 매트 차콜/슬레이트 회벽 (위에서 아래로 자연스럽게 톤이 깊어짐)
+   3) 하단 짙은 걸레받이 + 어두운 폴리싱 콘크리트 바닥 (은은한 반사광)
    ========================================================= */
 .gallery-room{
   position:fixed;
@@ -128,96 +129,64 @@ p{color:var(--text-dim);font-size:15px}
   overflow:hidden;
 }
 
-/* 1. 상단 천장 + 간접 조명 슬롯 (사진 상단 천장과 우드/골드 루버 간접조명 라인) */
+/* 1. 상단 어두운 격자 천장 영역 (조명등 없이 깔끔한 어두운 격자 구조만) */
 .room-ceiling{
   position:absolute;
   top:0;left:0;right:0;
-  height:15.5vh;
+  height:12vh;
   background:
-    linear-gradient(180deg, #1b1629 0%, #261e3a 68%, #34294e 100%);
-  border-bottom:1px solid rgba(240,216,145,.38);
-  box-shadow:
-    0 12px 45px rgba(240,216,145,.16),
-    inset 0 -10px 26px rgba(240,216,145,.12);
-}
-/* 천장 아래 트랙 레일 바 (조명 기구들이 달리는 레일) */
-.room-track-bar{
-  position:absolute;
-  top:11.6vh;left:0;right:0;
-  height:5px;
-  background:linear-gradient(180deg, #07060b, #151120);
-  border-top:1px solid rgba(255,255,255,.08);
-  border-bottom:1px solid rgba(210,174,98,.25);
-}
-/* 천장과 벽 사이 따뜻한 간접 조명 띠 (사진의 우드 루버 간접조명) */
-.room-cove-glow{
-  position:absolute;
-  top:15.5vh;left:0;right:0;
-  height:14px;
-  background:linear-gradient(180deg, rgba(240,216,145,.32), rgba(210,174,98,.08) 65%, transparent);
+    linear-gradient(90deg, rgba(0,0,0,.48) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(0,0,0,.42) 1px, transparent 1px),
+    linear-gradient(180deg, #161718 0%, #202123 100%);
+  background-size:140px 44px, 100% 44px, 100% 100%;
+  border-bottom:1px solid rgba(0,0,0,.65);
 }
 
-/* 2. 중앙 갤러리 전시 벽면 (단색 검정이 아닌 입체감 있는 뮤지엄 플라스터 월) */
+/* 2. 중앙 매트 차콜/슬레이트 회벽 (첨부 사진 벽면의 정확한 컬러와 부드러운 명암) */
 .room-wall{
   position:absolute;
-  top:15.5vh;
-  bottom:19vh;
+  top:12vh;
+  bottom:18.5vh;
   left:0;right:0;
   background:
-    /* 벽면 전체의 은은한 갤러리 조도 (중앙이 밝고 양끝이 깊어지는 공간감) */
-    radial-gradient(ellipse 82% 72% at 50% 48%, #231c35 0%, #171225 56%, #0e0b18 100%);
+    radial-gradient(ellipse 85% 75% at 50% 42%, rgba(255,255,255,.045) 0%, transparent 70%),
+    linear-gradient(180deg, var(--wall-top) 0%, var(--wall-mid) 56%, var(--wall-low) 100%);
 }
-/* 벽면 미세 회벽 질감 (플라스터 텍스처) */
+/* 미세한 매트 페인트/회벽 입자감 */
 .room-wall::before{
   content:"";
   position:absolute;
   inset:0;
-  opacity:.35;
-  background-image:
-    radial-gradient(rgba(255,255,255,.045) 1px, transparent 0),
-    radial-gradient(rgba(210,174,98,.03) 1px, transparent 0);
-  background-size:24px 24px, 38px 38px;
-  background-position:0 0, 12px 12px;
+  opacity:.28;
+  background-image:radial-gradient(rgba(255,255,255,.04) 1px, transparent 0);
+  background-size:22px 22px;
 }
-/* 벽 하단 걸레받이(Baseboard) 몰딩 */
+/* 벽 하단 짙은 블랙 걸레받이(Baseboard) — 사진의 검은 띠 몰딩 */
 .room-wall::after{
   content:"";
   position:absolute;
   left:0;right:0;bottom:0;
-  height:10px;
-  background:linear-gradient(180deg, #100c1b, #08060e);
-  border-top:1px solid rgba(210,174,98,.28);
+  height:14px;
+  background:linear-gradient(180deg, #101012, #09090b);
+  border-top:1px solid rgba(255,255,255,.05);
 }
 
-/* 3. 하단 전시장 마루 바닥 (사진 하단의 따뜻한 톤 마루를 다크 우드/브론즈 톤으로 재해석, 벤치 없음!) */
+/* 3. 하단 폴리싱 콘크리트 바닥 (사진 하단의 어둡고 매끈한 콘크리트 바닥과 은은한 반사광) */
 .room-floor{
   position:absolute;
   left:0;right:0;bottom:0;
-  height:19vh;
+  height:18.5vh;
   background:
-    /* 위 벽면 빛이 바닥에 은은하게 번지는 반사광 */
-    radial-gradient(ellipse 75% 55% at 50% 0%, rgba(210,174,98,.16), rgba(120,82,196,.08) 50%, transparent 80%),
-    /* 마루 널빤지 결 */
-    repeating-linear-gradient(
-      90deg,
-      rgba(255,255,255,.022) 0px,
-      rgba(255,255,255,.022) 1px,
-      transparent 1px,
-      transparent 96px
-    ),
-    repeating-linear-gradient(
-      180deg,
-      rgba(0,0,0,.22) 0px,
-      rgba(0,0,0,.22) 1px,
-      transparent 1px,
-      transparent 22px
-    ),
-    linear-gradient(180deg, #1b1524 0%, #120e19 52%, #09070e 100%);
-  border-top:1px solid rgba(210,174,98,.24);
+    /* 바닥 표면의 은은한 얼룩/반사 광택 */
+    radial-gradient(ellipse 58% 60% at 50% 12%, rgba(157,38,255,.11) 0%, rgba(213,178,104,.06) 42%, transparent 78%),
+    radial-gradient(ellipse 35% 45% at 26% 45%, rgba(255,255,255,.035), transparent 70%),
+    radial-gradient(ellipse 40% 50% at 74% 55%, rgba(165,130,115,.04), transparent 72%),
+    linear-gradient(180deg, #211f1e 0%, #161515 48%, #0d0d0e 100%);
+  border-top:1px solid rgba(255,255,255,.04);
 }
 
 /* =========================================================
-   가로 파노라마 레일 — 각 정보 구역 자체가 트랙 스포트라이트를 품고 함께 이동!
+   가로 파노라마 레일
    ========================================================= */
 .panorama-rail{
   position:relative;
@@ -237,74 +206,27 @@ p{color:var(--text-dim);font-size:15px}
   display:flex;
   flex-direction:column;
   justify-content:center;
-  padding:20vh 0 21vh;
+  padding:16vh 0 21vh;
   position:relative;
 }
 
 /* =========================================================
-   ★ 핵심 연출: 정보 자체에 달린 트랙 스포트라이트 & 벽면 빛 번짐(Wall Wash)
-   배경에 고정된 조명이 아니라, 각 정보 구역 상단 레일에 조명 기구가 달려 있고
-   바로 아래 그 정보(작품)만을 부드럽게 비추며 함께 이동함!
+   정보 자체 뒤편에서 퍼지는 퍼플/바이올렛 백라이트 할로
+   (천장 조명등 없이, 첨부 사진 오른쪽 원형 보드 뒤에서 은은히 빛나는 퍼플 광채)
    ========================================================= */
-.exhibit-rig{
-  position:absolute;
-  top:10.4vh;
-  left:50%;
-  transform:translateX(-50%);
-  display:flex;
-  align-items:flex-start;
-  gap:var(--rig-gap, 54px);
-  z-index:4;
-  pointer-events:none;
-}
-/* 트랙 조명 스포트라이트 헤드 (사진 상단 검은색 트랙 조명 기구) */
-.track-head{
-  position:relative;
-  width:15px;
-  height:28px;
-  background:linear-gradient(180deg, #07060b 0%, #1d182b 100%);
-  border:1px solid rgba(210,174,98,.35);
-  border-radius:2px 2px 4px 4px;
-  transform:rotate(var(--aim, 0deg));
-  transform-origin:50% 0;
-  box-shadow:0 4px 10px rgba(0,0,0,.65);
-}
-.track-head::before{
-  content:"";
-  position:absolute;
-  top:-6px;left:50%;
-  width:5px;height:6px;
-  transform:translateX(-50%);
-  background:#120f1c;
-}
-.track-head::after{
-  content:"";
-  position:absolute;
-  bottom:-3px;left:50%;
-  width:11px;height:4px;
-  transform:translateX(-50%);
-  border-radius:50%;
-  background:#fff8e6;
-  box-shadow:0 0 12px 3px rgba(255,238,195,.9), 0 0 32px 10px rgba(210,174,98,.45);
-}
-
-/* 정보 영역 바로 위에서 아래로 퍼지는 빛줄기 & 벽면 원형 조도(Wall Wash) */
 .exhibit-wash{
   position:absolute;
-  top:15.5vh;
-  bottom:19vh;
-  left:-8%;
-  right:-8%;
+  top:14vh;
+  bottom:20vh;
+  left:-10%;
+  right:-10%;
   pointer-events:none;
   z-index:0;
   background:
-    /* 1) 천장 조명에서 내려오는 부드러운 부채꼴 빛줄기 */
-    radial-gradient(ellipse 68% 42% at 50% 0%, rgba(255,244,214,.22) 0%, rgba(240,216,145,.09) 48%, transparent 82%),
-    /* 2) 정보(작품) 뒤 벽면에 맺히는 따뜻한 타원형 빛 무리 (첨부 사진 액자 뒤 벽면 빛 번짐) */
-    radial-gradient(ellipse 58% 54% at 50% 48%, rgba(245,232,202,.13) 0%, rgba(164,126,238,.08) 52%, transparent 80%);
+    radial-gradient(ellipse 56% 52% at 50% 48%, rgba(157,38,255,.18) 0%, rgba(92,22,158,.10) 48%, transparent 76%);
 }
 
-/* 실제 정보 콘텐츠가 조명 빛 위(z-index:2)에 또렷하게 놓임 */
+/* 실제 정보 콘텐츠가 빛 위(z-index:2)에 또렷하게 놓임 */
 .exhibit-body{
   position:relative;
   z-index:2;
@@ -318,36 +240,43 @@ p{color:var(--text-dim);font-size:15px}
 }
 
 /* =========================================================
-   1. HERO (첫 번째 홀 — 메인 타이틀 작품)
+   1. HERO (첫 번째 홀)
    ========================================================= */
 .zone-hero{
   width:100vw;
   align-items:center;
   text-align:center;
-  padding:0 24px;
+  padding:0 24px 6vh;
 }
 .hero-top{
-  position:absolute;top:3.6vh;left:0;right:0;z-index:5;
+  position:absolute;top:4vh;left:0;right:0;z-index:5;
   font-family:var(--serif);font-weight:600;font-size:13px;letter-spacing:.4em;
   color:var(--gold-light);
   white-space:nowrap;
 }
 .hero-title{
   display:block;margin:0 auto;
-  width:min(74vw,580px);height:auto;max-height:35vh;object-fit:contain;
-  filter:drop-shadow(0 12px 28px rgba(0,0,0,.55)) drop-shadow(0 0 24px rgba(240,216,145,.22));
+  width:min(74vw,560px);height:auto;max-height:33vh;object-fit:contain;
+  filter:drop-shadow(0 12px 28px rgba(0,0,0,.65)) drop-shadow(0 0 26px rgba(157,38,255,.32));
 }
 .hero-line{
-  width:1px;height:38px;margin:20px auto 14px;
-  background:linear-gradient(180deg,var(--gold),rgba(145,105,235,.55),transparent);
+  width:1px;height:34px;margin:18px auto 12px;
+  background:linear-gradient(180deg,var(--gold),var(--violet-core),transparent);
 }
 .hero-sub{font-size:17px;font-weight:500;letter-spacing:.06em;color:var(--ivory)}
-.hero-cta{margin-top:26px}
+.hero-cta{margin-top:22px}
+
+/* ★ SCROLL TO WALK 위치를 하단 박스(.gallery-nav)와 겹치지 않도록 위로 충분히 올림 */
 .scroll-hint{
-  position:absolute;bottom:5.5vh;left:50%;transform:translateX(-50%);z-index:5;
+  position:absolute;
+  bottom:84px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:5;
   font-family:var(--serif);font-weight:600;font-size:12px;letter-spacing:.38em;color:var(--gold-light);
   cursor:pointer;
   display:flex;align-items:center;gap:10px;
+  white-space:nowrap;
 }
 .scroll-hint::after{
   content:"→";
@@ -358,7 +287,7 @@ p{color:var(--text-dim);font-size:15px}
 }
 
 /* =========================================================
-   2. The Invitation (작품 01 + 2구 트랙 스포트라이트)
+   2. The Invitation (작품 01)
    ========================================================= */
 .zone-invitation{
   width:min(82vw, 760px);
@@ -372,7 +301,7 @@ p{color:var(--text-dim);font-size:15px}
 .invite-body p:last-child{margin-bottom:0}
 
 /* =========================================================
-   3. The Program (작품 02 — 3부작 + 3구 트랙 스포트라이트)
+   3. The Program (작품 02 — 3부작)
    ========================================================= */
 .zone-program{
   width:min(90vw, 1040px);
@@ -384,8 +313,8 @@ p{color:var(--text-dim);font-size:15px}
   display:grid;
   grid-template-columns:repeat(3, 1fr);
   gap:32px;
-  border-top:1px solid rgba(210,174,98,.36);
-  border-bottom:1px solid rgba(210,174,98,.36);
+  border-top:1px solid rgba(213,178,104,.34);
+  border-bottom:1px solid rgba(213,178,104,.34);
   padding:22px 0;
 }
 .chapter{
@@ -393,7 +322,7 @@ p{color:var(--text-dim);font-size:15px}
   padding-right:16px;
 }
 .chapter:not(:last-child){
-  border-right:1px solid rgba(241,235,225,.12);
+  border-right:1px solid rgba(255,255,255,.10);
 }
 .ch-head{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
 .ch-time{font-family:var(--title);font-weight:500;font-size:14px;letter-spacing:.12em;color:var(--gold-light)}
@@ -402,7 +331,7 @@ p{color:var(--text-dim);font-size:15px}
 .chapters-note{margin-top:14px;font-size:13px}
 
 /* =========================================================
-   4. Dress Code (작품 03 — 두 점의 색면 작품 + 개별 작품 조명)
+   4. Dress Code (작품 03)
    ========================================================= */
 .zone-dress{
   width:min(74vw, 680px);
@@ -410,12 +339,8 @@ p{color:var(--text-dim);font-size:15px}
 .swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin:22px 0 12px}
 .swatch{
   height:185px;
-  border:1px solid rgba(210,174,98,.6);
-  /* 액자처럼 벽면에 살짝 떠 있는 입체 그림자 + 조명을 받은 상단 광택 */
-  box-shadow:
-    0 20px 38px rgba(0,0,0,.62),
-    0 -12px 30px rgba(240,216,145,.12),
-    inset 0 1px 0 rgba(255,255,255,.18);
+  border:1px solid rgba(213,178,104,.55);
+  box-shadow:0 20px 38px rgba(0,0,0,.65);
   position:relative;
 }
 .swatch-names{
@@ -423,11 +348,14 @@ p{color:var(--text-dim);font-size:15px}
   font-family:var(--title);
   font-size:12px;color:var(--gold-light);letter-spacing:.22em;
 }
-.sw-black{background:linear-gradient(160deg,#1e1a28,#06050a)}
-.sw-purple{background:linear-gradient(160deg,#43297e,#241347)}
+.sw-black{background:linear-gradient(160deg,#18181b,#070709)}
+.sw-purple{
+  background:linear-gradient(160deg,#521b93,#240d42);
+  box-shadow:0 20px 38px rgba(0,0,0,.65), 0 0 34px rgba(157,38,255,.32);
+}
 
 /* =========================================================
-   5. The Details (작품 04 — 2열 전시 + 3구 트랙 조명)
+   5. The Details (작품 04)
    ========================================================= */
 .zone-details{
   width:min(92vw, 1140px);
@@ -437,8 +365,8 @@ p{color:var(--text-dim);font-size:15px}
   grid-template-columns:1.05fr 1fr;
   gap:44px;
   align-items:start;
-  border-top:1px solid rgba(210,174,98,.36);
-  border-bottom:1px solid rgba(210,174,98,.36);
+  border-top:1px solid rgba(213,178,104,.34);
+  border-bottom:1px solid rgba(213,178,104,.34);
   padding:20px 0;
 }
 .details-col{
@@ -449,7 +377,7 @@ p{color:var(--text-dim);font-size:15px}
 .plan-item{
   display:grid;grid-template-columns:132px 1fr;gap:14px;
   padding-bottom:13px;
-  border-bottom:1px solid rgba(241,235,225,.10);
+  border-bottom:1px solid rgba(255,255,255,.09);
 }
 .plan-item:last-child{
   border-bottom:none;
@@ -476,10 +404,10 @@ p{color:var(--text-dim);font-size:15px}
 .map-wrap{
   width:100%;
   max-width:480px;
-  border:1px solid rgba(210,174,98,.48);
+  border:1px solid rgba(213,178,104,.46);
   overflow:hidden;
   background:#111;
-  box-shadow:0 18px 36px rgba(0,0,0,.6);
+  box-shadow:0 18px 36px rgba(0,0,0,.62);
 }
 .map-wrap .root_daum_roughmap{max-width:100%}
 .map-wrap .cont{display:none!important}
@@ -491,7 +419,7 @@ p{color:var(--text-dim);font-size:15px}
   width:100vw;
   align-items:center;
   text-align:center;
-  padding:0 24px;
+  padding:0 24px 6vh;
 }
 .zone-finale .inner{
   max-width:640px;
@@ -506,9 +434,9 @@ p{color:var(--text-dim);font-size:15px}
 .zone-finale .note{margin:16px auto 0;font-size:12px}
 
 .finale-footer{
-  margin-top:34px;
-  padding-top:22px;
-  border-top:1px solid rgba(210,174,98,.26);
+  margin-top:32px;
+  padding-top:20px;
+  border-top:1px solid rgba(213,178,104,.24);
 }
 .footer-logo{display:block;height:40px;width:auto;margin:0 auto 10px;opacity:.92}
 .finale-footer .small{font-size:11px;color:var(--text-dim);letter-spacing:.14em;margin:0 auto}
@@ -528,14 +456,14 @@ p{color:var(--text-dim);font-size:15px}
   display:inline-block;overflow:hidden;cursor:pointer;
   width:180px;height:46px;line-height:44px;padding:0;
   text-align:center;
-  border:1px solid rgba(240,216,145,.58);
-  background:linear-gradient(180deg,rgba(240,216,145,.28),rgba(128,84,218,.16));
+  border:1px solid rgba(241,218,148,.58);
+  background:linear-gradient(180deg,rgba(241,218,148,.24),rgba(157,38,255,.18));
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.35),
-    inset 0 -12px 20px rgba(0,0,0,.28),
-    0 10px 26px rgba(0,0,0,.5),
-    0 0 28px rgba(210,174,98,.18);
+    inset 0 1px 0 rgba(255,255,255,.32),
+    inset 0 -12px 20px rgba(0,0,0,.32),
+    0 10px 26px rgba(0,0,0,.55),
+    0 0 28px rgba(157,38,255,.22);
   color:var(--gold-light);text-decoration:none;
   text-shadow:0 1px 8px rgba(0,0,0,.6);
   font-family:var(--sans);font-weight:500;
@@ -544,7 +472,7 @@ p{color:var(--text-dim);font-size:15px}
 }
 .btn::before{
   content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,#f6e3a8,#d2ae62);
+  background:linear-gradient(180deg,#f6e3a8,#d5b268);
   transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1;
 }
 .btn:hover,.btn:focus-visible{
@@ -565,8 +493,8 @@ p{color:var(--text-dim);font-size:15px}
   align-items:center;
   gap:8px;
   padding:7px 14px;
-  background:rgba(12,9,20,.82);
-  border:1px solid rgba(210,174,98,.3);
+  background:rgba(16,16,18,.86);
+  border:1px solid rgba(213,178,104,.28);
   -webkit-backdrop-filter:blur(10px);
   backdrop-filter:blur(10px);
 }
@@ -587,7 +515,7 @@ p{color:var(--text-dim);font-size:15px}
 }
 .gallery-nav .step-sep{
   width:12px;height:1px;
-  background:rgba(210,174,98,.26);
+  background:rgba(213,178,104,.26);
 }
 
 /* 모바일 반응형 */
@@ -605,12 +533,12 @@ p{color:var(--text-dim);font-size:15px}
     height:auto;
     padding:84px 22px;
   }
-  .exhibit-rig{top:18px}
   .exhibit-wash{top:0;bottom:0;left:0;right:0}
   .zone-hero,.zone-finale{min-height:100vh;padding:92px 22px}
+  .scroll-hint{bottom:28px}
   .wall-spacer{width:100%;height:16px}
   .program-triptych{grid-template-columns:1fr;gap:22px}
-  .chapter:not(:last-child){border-right:none;border-bottom:1px solid rgba(241,235,225,.08);padding-bottom:20px}
+  .chapter:not(:last-child){border-right:none;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:20px}
   .details-wall-grid{grid-template-columns:1fr;gap:24px}
   .plan-item{grid-template-columns:1fr;gap:4px}
   .gallery-nav{display:none}
@@ -632,30 +560,23 @@ p{color:var(--text-dim);font-size:15px}
 <div class="progress" id="progress"></div>
 
 <!-- =========================================================
-     GALLERY ROOM: 천장 간접조명 + 트랙 레일 + 미술관 회벽 + 원목/석재 마루 (벤치 없음)
+     GALLERY ROOM: 조명등 없는 매트 차콜 회벽 + 다크 폴리싱 콘크리트 바닥
      ========================================================= -->
 <div class="gallery-room" aria-hidden="true">
   <div class="room-ceiling"></div>
-  <div class="room-track-bar"></div>
-  <div class="room-cove-glow"></div>
   <div class="room-wall"></div>
   <div class="room-floor"></div>
 </div>
 
 <!-- =========================================================
-     PANORAMA MUSEUM: 각 정보(작품) 자체에 트랙 조명이 달려 함께 이동
+     PANORAMA MUSEUM: 각 정보 뒤편에서 퍼지는 바이올렛/퍼플 백라이트 무드
      ========================================================= -->
 <div class="museum-outer" id="museumOuter">
   <div class="museum-viewport">
     <div class="panorama-rail" id="panoramaRail">
 
-      <!-- 1. HERO (입장 홀 작품) -->
+      <!-- 1. HERO (입장 홀) -->
       <header class="wall-zone zone-hero" id="hero" data-nav="ENTRANCE">
-        <div class="exhibit-rig" style="--rig-gap:72px" aria-hidden="true">
-          <span class="track-head" style="--aim:8deg"></span>
-          <span class="track-head" style="--aim:0deg"></span>
-          <span class="track-head" style="--aim:-8deg"></span>
-        </div>
         <div class="exhibit-wash" aria-hidden="true"></div>
 
         <div class="hero-top">SUNGKYUNKWAN UNIVERSITY · GLOBALLEADER</div> <!-- ★ 임시 문구: 위 영어 글자를 직접 고치세요 -->
@@ -673,12 +594,8 @@ p{color:var(--text-dim);font-size:15px}
 
       <div class="wall-spacer" aria-hidden="true"></div>
 
-      <!-- 2. The Invitation (작품 01 — 자체 2구 트랙 스포트라이트) -->
+      <!-- 2. The Invitation -->
       <section class="wall-zone zone-invitation" id="beginning" data-nav="INVITATION">
-        <div class="exhibit-rig" style="--rig-gap:64px" aria-hidden="true">
-          <span class="track-head" style="--aim:7deg"></span>
-          <span class="track-head" style="--aim:-7deg"></span>
-        </div>
         <div class="exhibit-wash" aria-hidden="true"></div>
 
         <div class="exhibit-body">
@@ -697,13 +614,8 @@ p{color:var(--text-dim);font-size:15px}
 
       <div class="wall-spacer" aria-hidden="true"></div>
 
-      <!-- 3. The Program (작품 02 — 3부작 각 챕터 위 트랙 스포트라이트) -->
+      <!-- 3. The Program -->
       <section class="wall-zone zone-program" id="chapters" data-nav="PROGRAM">
-        <div class="exhibit-rig" style="--rig-gap:160px" aria-hidden="true">
-          <span class="track-head" style="--aim:5deg"></span>
-          <span class="track-head" style="--aim:0deg"></span>
-          <span class="track-head" style="--aim:-5deg"></span>
-        </div>
         <div class="exhibit-wash" aria-hidden="true"></div>
 
         <div class="exhibit-body">
@@ -734,12 +646,8 @@ p{color:var(--text-dim);font-size:15px}
 
       <div class="wall-spacer" aria-hidden="true"></div>
 
-      <!-- 4. Dress Code (작품 03 — 두 작품 위 2구 트랙 스포트라이트) -->
+      <!-- 4. Dress Code -->
       <section class="wall-zone zone-dress" id="dresscode" data-nav="DRESS CODE">
-        <div class="exhibit-rig" style="--rig-gap:110px" aria-hidden="true">
-          <span class="track-head" style="--aim:4deg"></span>
-          <span class="track-head" style="--aim:-4deg"></span>
-        </div>
         <div class="exhibit-wash" aria-hidden="true"></div>
 
         <div class="exhibit-body">
@@ -759,13 +667,8 @@ p{color:var(--text-dim);font-size:15px}
 
       <div class="wall-spacer" aria-hidden="true"></div>
 
-      <!-- 5. The Details (작품 04 — 2열 전시 위 3구 트랙 스포트라이트) -->
+      <!-- 5. The Details -->
       <section class="wall-zone zone-details" id="plan" data-nav="DETAILS">
-        <div class="exhibit-rig" style="--rig-gap:170px" aria-hidden="true">
-          <span class="track-head" style="--aim:6deg"></span>
-          <span class="track-head" style="--aim:0deg"></span>
-          <span class="track-head" style="--aim:-6deg"></span>
-        </div>
         <div class="exhibit-wash" aria-hidden="true"></div>
 
         <div class="exhibit-body">
@@ -827,12 +730,8 @@ p{color:var(--text-dim);font-size:15px}
 
       <div class="wall-spacer" aria-hidden="true"></div>
 
-      <!-- 6. RSVP & Finale (마지막 작품 홀 + 자체 2구 트랙 스포트라이트) -->
+      <!-- 6. RSVP & Finale -->
       <section class="wall-zone zone-finale" id="join" data-nav="RSVP">
-        <div class="exhibit-rig" style="--rig-gap:64px" aria-hidden="true">
-          <span class="track-head" style="--aim:6deg"></span>
-          <span class="track-head" style="--aim:-6deg"></span>
-        </div>
         <div class="exhibit-wash" aria-hidden="true"></div>
 
         <div class="exhibit-body inner">
