@@ -180,6 +180,22 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
 .wash.r{right:0;background:linear-gradient(270deg,rgba(120,80,200,.24),transparent)}
 #dust{position:absolute;inset:0;width:100%;height:100%}
 
+     
+/* =========================================================
+   GOLDEN EMBERS — 은은하게 떠오르는 샴페인 골드 입자
+   모든 스크롤 구간에서 독립적으로 유지
+   ========================================================= */
+#embers{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:2;
+  pointer-events:none;
+  opacity:.85;
+  mix-blend-mode:screen;
+}
+
 /* =========================================================
    1. HERO (첫 화면 글자 크기는 그대로)
    ========================================================= */
@@ -411,13 +427,16 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 <div class="stage" aria-hidden="true">
   <div class="track"></div>
   <div class="floor"></div>
-
+     
+ <!-- GOLDEN EMBERS : 페이지 전체에서 유지되는 금빛 입자 -->
+  <canvas id="embers"></canvas>
+     
   <!-- 장면 0 -->
   <div class="scene scene-hero active" data-scene="0">
     <i class="lamp" style="--x:50%"></i>
     <i class="cone" style="--x:50%;--w:1100px"></i>
     <i class="pool" style="--x:50%;--w:900px"></i>
-    <canvas id="dust"></canvas>
+
   </div>
 
   <!-- 장면 1 : 좌우 사이드 상단 조명 -->
@@ -679,41 +698,138 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   }
 
   /* 4) 빛줄기 속에 떠다니는 먼지 입자 */
-  var cv = document.getElementById('dust');
-  if(!cv || reduce) return;
-  var ctx = cv.getContext('2d'), W, H, dots = [];
-  function size(){
-    W = cv.width  = cv.offsetWidth;
-    H = cv.height = cv.offsetHeight;
-  }
-  size(); window.addEventListener('resize', size);
-  for(var i=0;i<70;i++){
-    dots.push({
-      x: Math.random(), y: Math.random(),
-      r: Math.random()*1.4+.3,
-      vy: Math.random()*.00022+.00006,
-      vx: (Math.random()-.5)*.00012,
-      a: Math.random()*.5+.2
-    });
-  }
-  function draw(){
-    ctx.clearRect(0,0,W,H);
-    dots.forEach(function(d){
-      d.y += d.vy; d.x += d.vx;
-      if(d.y > 1){ d.y = 0; d.x = Math.random(); }
-      var spread = 0.04 + d.y*0.36;
-      var dx = Math.abs(d.x - .5);
-      if(dx < spread){
-        var fade = 1 - dx/spread;
+ 
+  /* 4) GOLDEN EMBERS — 은은한 금빛 입자 애니메이션 */
+  var cv = document.getElementById('embers');
+
+  if(cv && !reduce){
+    var ctx = cv.getContext('2d');
+    var W, H;
+    var embers = [];
+
+    // 화면 크기에 맞춰 캔버스 조정
+    function resizeEmbers(){
+      var rect = cv.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+      W = rect.width;
+      H = rect.height;
+
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resizeEmbers();
+    window.addEventListener('resize', resizeEmbers);
+
+    // 모바일과 PC에 적절한 입자 수
+    var isMobile = window.matchMedia('(max-width: 600px)').matches;
+    var COUNT = isMobile ? 13 : 22;
+
+    // 입자 생성
+    function createEmber(randomY){
+      return {
+        x: Math.random() * W,
+        y: randomY ? Math.random() * H : H + Math.random() * 80,
+
+        // 크기는 작고 은은하게
+        r: Math.random() * 1.15 + 0.45,
+
+        // 천천히 위로 이동
+        vy: Math.random() * 0.22 + 0.10,
+
+        // 좌우의 미세한 움직임
+        vx: (Math.random() - 0.5) * 0.12,
+
+        // 반짝임의 밝기
+        alpha: Math.random() * 0.22 + 0.12,
+
+        // 각 입자의 고유한 반짝임 속도
+        phase: Math.random() * Math.PI * 2,
+        twinkle: Math.random() * 0.018 + 0.006,
+
+        // 작은 입자마다 움직임 차이를 줌
+        drift: Math.random() * 0.018 + 0.006
+      };
+    }
+
+    for(var i = 0; i < COUNT; i++){
+      embers.push(createEmber(true));
+    }
+
+    var animationId = null;
+    var lastTime = 0;
+
+    function drawEmbers(time){
+      animationId = requestAnimationFrame(drawEmbers);
+
+      // 프레임 속도 제한: 배터리와 성능 부담 완화
+      if(time - lastTime < 30) return;
+
+      var delta = Math.min((time - lastTime) / 16.67, 2);
+      lastTime = time;
+
+      ctx.clearRect(0, 0, W, H);
+
+      embers.forEach(function(p){
+
+        // 천천히 상승
+        p.y -= p.vy * delta;
+
+        // 좌우로 부드럽게 흔들림
+        p.x += (p.vx + Math.sin(time * 0.0005 + p.phase) * p.drift) * delta;
+
+        // 자연스럽게 반짝임
+        p.phase += p.twinkle * delta;
+
+        var glow = (Math.sin(p.phase) + 1) / 2;
+        var alpha = p.alpha * (0.45 + glow * 0.55);
+
+        // 화면 밖으로 나가면 아래에서 다시 생성
+        if(p.y < -20 || p.x < -20 || p.x > W + 20){
+          Object.assign(p, createEmber(false));
+        }
+
+        // 입자 중심의 부드러운 금빛 광채
+        var gradient = ctx.createRadialGradient(
+          p.x, p.y, 0,
+          p.x, p.y, p.r * 5
+        );
+
+        gradient.addColorStop(0, 'rgba(255,238,185,' + alpha + ')');
+        gradient.addColorStop(0.25, 'rgba(240,198,110,' + (alpha * 0.55) + ')');
+        gradient.addColorStop(1, 'rgba(210,174,98,0)');
+
         ctx.beginPath();
-        ctx.arc(d.x*W, d.y*H, d.r, 0, 6.283);
-        ctx.fillStyle = 'rgba(255,240,205,' + (d.a*fade*.9) + ')';
+        ctx.arc(p.x, p.y, p.r * 5, 0, Math.PI * 2);
+        ctx.fillStyle = gradient;
         ctx.fill();
+
+        // 아주 작은 빛의 중심점
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 0.65, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,239,195,' + (alpha * 0.8) + ')';
+        ctx.fill();
+      });
+    }
+
+    // 애니메이션 시작
+    animationId = requestAnimationFrame(drawEmbers);
+
+    // 탭이 백그라운드로 가면 렌더링 중단
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden){
+        cancelAnimationFrame(animationId);
+        animationId = null;
+      } else if(!animationId){
+        lastTime = 0;
+        animationId = requestAnimationFrame(drawEmbers);
       }
     });
-    requestAnimationFrame(draw);
   }
-  draw();
+
 })();
 </script>
 
