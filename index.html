@@ -71,7 +71,7 @@ body{
 /* 화면 전체를 비추는 고정 조명 무대 위에 내용이 올라감 */
 .hero,main,footer{position:relative;z-index:2}
 
-section{padding:130px 24px;max-width:960px;margin-left:auto;margin-right:auto;position:relative}
+section{padding:130px 24px;max-width:960px;margin:0 auto;position:relative}
 
 /* 라벨: 숫자가 깨지지 않도록 Cinzel 사용 */
 .label,.ch-label,.plan-item .k{
@@ -100,10 +100,8 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
 }
 
 /* =========================================================
-   STAGE — 고정 배경 무대
-   (1) .room  : 천장 격자 · 마루 격자 · 안쪽 빛 · 깊이 조명 (원근 3D, 배경에만 적용)
-   (2) .scene : 기존 조명 장면 (스크롤 위치에 따라 교체)
-   ※ 글자·정보 패널에는 기울임/회전/skew를 쓰지 않음
+   STAGE — 스크롤할 때마다 전시장(방)의 조명 연출이 바뀜
+   각 .scene 이 하나의 전시실이고, 섹션에 도달하면 부드럽게 교체됨
    ========================================================= */
 .stage{
   position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
@@ -126,68 +124,8 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
   background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(0,0,0,.75) 100%);
 }
 
-/* ---- 3D 공간 레이어 ---- */
-.room{
-  position:absolute;inset:0;z-index:1;
-  perspective:900px;
-  perspective-origin:50% 42%;
-  transition:perspective-origin 2s var(--ease);
-  overflow:hidden;
-}
-/* 안쪽 깊은 곳의 빛 (전시장 입구 너머가 밝게 보이는 느낌, 테두리 없음) */
-.hall-glow{
-  position:absolute;left:50%;top:22%;
-  width:min(46vw,620px);height:42%;
-  margin-left:calc(min(46vw,620px) / -2);
-  background:
-    radial-gradient(ellipse at 50% 55%,rgba(240,216,145,.16),rgba(210,174,98,.05) 45%,transparent 72%);
-  transform:translate3d(0,calc(var(--sy,0) * -.04px),0);
-}
-/* 깊이감을 만드는 큰 조명 덩어리: 층마다 이동 속도가 다름 */
-.orb{position:absolute;border-radius:50%;filter:blur(50px)}
-.orb.l{
-  left:-14vw;top:20%;width:46vw;height:46vw;
-  background:radial-gradient(circle,rgba(90,56,160,.34),transparent 68%);
-  transform:translate3d(0,calc(var(--sy,0) * -.06px),0);
-}
-.orb.r{
-  right:-14vw;top:48%;width:42vw;height:42vw;
-  background:radial-gradient(circle,rgba(210,174,98,.16),transparent 68%);
-  transform:translate3d(0,calc(var(--sy,0) * -.12px),0);
-}
-/* 천장 격자 (1번 사진의 격자 천장) */
-.ceiling,.hall-floor{
-  position:absolute;left:-60%;right:-60%;
-  will-change:background-position;
-}
-.ceiling{
-  top:0;height:62%;
-  transform-origin:50% 0;
-  transform:rotateX(-72deg);
-  background:
-    repeating-linear-gradient(90deg,rgba(210,174,98,.20) 0 1px,transparent 1px 140px),
-    repeating-linear-gradient(0deg,rgba(120,80,200,.22) 0 1px,transparent 1px 140px),
-    linear-gradient(180deg,rgba(42,26,74,.35),transparent);
-  background-position:0 calc(var(--sy,0) * .35px);
-  -webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 75%);
-          mask-image:linear-gradient(0deg,transparent 0%,#000 75%);
-}
-/* 마루 격자 (3번 사진의 전시장 바닥) */
-.hall-floor{
-  bottom:0;height:62%;
-  transform-origin:50% 100%;
-  transform:rotateX(72deg);
-  background:
-    repeating-linear-gradient(90deg,rgba(210,174,98,.16) 0 1px,transparent 1px 140px),
-    repeating-linear-gradient(0deg,rgba(210,174,98,.10) 0 1px,transparent 1px 140px),
-    linear-gradient(0deg,rgba(26,16,48,.5),transparent);
-  background-position:0 calc(var(--sy,0) * -.35px);
-  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 70%);
-          mask-image:linear-gradient(180deg,transparent 0%,#000 70%);
-}
-
 /* 전시실(장면) 하나 */
-.scene{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity 1.8s ease}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
 .scene.active{opacity:1}
 
 /* 조명 기구 */
@@ -298,21 +236,7 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
 /* =========================================================
-   전시 패널 (정보 블록 = 전시장 벽면 패널, 항상 정면·수평)
-   .pos-left / .pos-right 로 동선(좌 → 우 → 좌 → 중앙) 표현
-   ========================================================= */
-.panel{
-  padding:96px 56px;
-  margin-top:28px;margin-bottom:28px;
-  background:linear-gradient(180deg,rgba(26,16,48,.46),rgba(10,7,20,.22));
-  border-top:1px solid rgba(210,174,98,.28);
-  box-shadow:0 40px 90px rgba(0,0,0,.4);
-}
-.pos-left{margin-left:max(0px,calc(50% - 600px));margin-right:auto}
-.pos-right{margin-right:max(0px,calc(50% - 600px));margin-left:auto}
-
-/* =========================================================
-   스크롤 등장 효과 (세로 이동 + 블러만, 기울임 없음)
+   스크롤 등장 효과
    ========================================================= */
 .js .reveal{
   opacity:0;
@@ -454,23 +378,12 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 }
 .insta-link:hover,.insta-link:focus-visible{color:var(--gold-light);border-bottom-color:var(--gold-light);outline:none}
 
-/* 태블릿 이하: 좌우 치우침 해제 */
-@media (max-width:900px){
-  .pos-left,.pos-right{margin-left:auto;margin-right:auto}
-  .panel{padding:80px 32px}
-}
 @media (max-width:600px){
   section{padding:90px 20px}
-  .panel{padding:64px 20px;margin-top:16px;margin-bottom:16px;box-shadow:none}
-  #join{padding:90px 20px 24px}
   .plan-item{grid-template-columns:1fr;gap:6px}
   .cone{clip-path:polygon(46% 0,54% 0,100% 100%,0 100%)}
   .hero-top{font-size:min(10px,2.7vw);letter-spacing:.16em}
   .btn{width:min(180px,100%)}
-  .room{perspective:600px}
-  .ceiling,.hall-floor{
-    background-size:auto,auto,auto;
-  }
 }
 
 /* 움직임 줄이기 설정 존중 */
@@ -480,7 +393,6 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   .draw{width:56px;transition:none}
   .js .hero-content,.js .hero-top,.js .scroll-hint{opacity:1}
   .scene{transition:none}
-  .room{transition:none}
   .scene-hero .cone,.scene-hero .pool,.scene-hero .lamp::after{opacity:1!important;animation:none!important}
 }
 </style>
@@ -490,24 +402,15 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 <div class="progress" id="progress"></div>
 
 <!-- =========================================================
-     STAGE: 3D 공간 레이어(.room) + 조명 장면 3개
+     STAGE: 조명 장면은 3개뿐 (통일감 있게)
        장면 0 · 첫 화면            : 중앙 위에서 비추는 단독 조명
        장면 1 · 중간 페이지 전부   : 양 사이드 상단에서 안쪽으로 비추는 조명 2개
        장면 2 · 마지막 페이지      : 다시 중앙 단독 조명
      --x 위치 / --w 너비 / --o 밝기(0~1) / --rot 기울기(deg) / --c 빛 색(R,G,B)
      ========================================================= -->
-<div class="stage" id="stage" aria-hidden="true">
+<div class="stage" aria-hidden="true">
   <div class="track"></div>
   <div class="floor"></div>
-
-  <!-- 3D 공간: 천장 격자 · 마루 격자 · 안쪽 빛 · 깊이 조명 (스크롤 시 층마다 다른 속도로 이동) -->
-  <div class="room" id="room">
-    <div class="orb l"></div>
-    <div class="orb r"></div>
-    <div class="hall-glow"></div>
-    <div class="ceiling"></div>
-    <div class="hall-floor"></div>
-  </div>
 
   <!-- 장면 0 -->
   <div class="scene scene-hero active" data-scene="0">
@@ -540,7 +443,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 <!-- =========================================================
      1. HERO
      ========================================================= -->
-<header class="hero" id="hero" data-room="0" data-pos="center">
+<header class="hero" id="hero" data-room="0">
   <div class="hero-top">SUNGKYUNKWAN UNIVERSITY · GLOBALLEADER</div> <!-- ★ 임시 문구: 위 영어 글자를 직접 고치세요 -->
 
   <div class="hero-parallax" id="heroContent">
@@ -560,9 +463,9 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 <main>
 
 <!-- =========================================================
-     2. The Invitation  (왼쪽 전시 영역)
+     2. The Invitation
      ========================================================= -->
-<section id="beginning" class="panel pos-left" data-room="1" data-pos="left">
+<section id="beginning" data-room="1">
   <h2 class="reveal" style="--d:.1s">The Invitation</h2>
   <span class="draw"></span>
   <!-- 행사 성격(졸업생·재학생이 만나는 자리)을 강조하는 큰 문구 (본문보다 큼) -->
@@ -580,9 +483,9 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 
 
 <!-- =========================================================
-     3. The Program  (오른쪽 전시 영역)
+     3. The Program
      ========================================================= -->
-<section id="chapters" class="panel pos-right" data-room="1" data-pos="right">
+<section id="chapters" data-room="1">
   <h2 class="reveal" style="--d:.1s">The Program</h2>
   <p class="reveal" style="--d:.2s;margin-bottom:40px">성균관대학교 글로벌리더학부 동문 행사</p>
 
@@ -607,9 +510,9 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 
 
 <!-- =========================================================
-     4. Dress Code  (다시 왼쪽 전시 영역)
+     4. Dress Code
      ========================================================= -->
-<section id="dresscode" class="panel pos-left" data-room="1" data-pos="left">
+<section id="dresscode" data-room="1">
   <h2 class="reveal" style="--d:.1s">Dress Code</h2>
   <p class="reveal" style="--d:.2s">Black & Deep Purple</p>
 
@@ -625,9 +528,9 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 
 
 <!-- =========================================================
-     5. The Details  (중앙 깊이 영역)
+     5. The Details
      ========================================================= -->
-<section id="plan" class="panel" data-room="1" data-pos="center">
+<section id="plan" data-room="1">
   <h2 class="reveal" style="--d:.1s">The Details</h2>
 
   <div class="plan-item reveal">
@@ -685,7 +588,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 <!-- =========================================================
      6. Be part of the evening (CTA)
      ========================================================= -->
-<section class="cta" id="join" data-room="2" data-pos="center">
+<section class="cta" id="join" data-room="2">
   <div class="inner">
     <span class="label reveal">RSVP</span> <!-- ★ 임시 라벨 -->
     <h2 class="reveal" style="--d:.1s">GLD 15th Anniversary</h2>
@@ -708,7 +611,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 <!-- =========================================================
      Footer
      ========================================================= -->
-<footer data-room="2" data-pos="center">
+<footer data-room="2">
   <!-- 로고: gld-logo.png 파일이 index.html과 같은 폴더에 있어야 합니다 -->
   <img class="footer-logo" src="gld-logo.png" alt="School of Global Leader 로고" onerror="this.style.display='none'">
   <div class="small">SUNGKYUNKWAN UNIVERSITY · GLOBALLEADER</div>
@@ -739,19 +642,14 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
     targets.forEach(function(t){ t.classList.add('in'); });
   }
 
-  /* 3) 스크롤 진행 바 + 히어로 패럴랙스 + 3D 공간 깊이 이동 */
+  /* 3) 스크롤 진행 바 + 히어로 패럴랙스 */
   var bar = document.getElementById('progress');
   var hc  = document.getElementById('heroContent');
-  var stage = document.getElementById('stage');
   var ticking = false;
   function onScroll(){
     var y = window.scrollY, vh = window.innerHeight;
     var h = document.documentElement.scrollHeight - vh;
     bar.style.transform = 'scaleX(' + (h > 0 ? y/h : 0) + ')';
-    if(!reduce){
-      /* 천장·마루 격자와 조명 덩어리가 서로 다른 속도로 움직여 깊이감을 만듦 */
-      stage.style.setProperty('--sy', y.toFixed(1));
-    }
     if(!reduce && y < vh){
       var p = y / vh;
       hc.style.transform = 'translateY(' + (y*0.25) + 'px)';
@@ -764,25 +662,17 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   },{passive:true});
   onScroll();
 
-  /* 3-2) 스크롤 위치에 따라 전시실(배경 장면) 교체 + 시선(소실점) 좌/우/중앙 이동 */
+  /* 3-2) 스크롤 위치에 따라 전시실(배경 장면) 교체 */
   var scenes = document.querySelectorAll('.scene');
-  var room = document.getElementById('room');
-  var origins = { left:'34% 42%', right:'66% 42%', center:'50% 42%' };
   function setScene(n){
     scenes.forEach(function(sc){
       sc.classList.toggle('active', sc.getAttribute('data-scene') === String(n));
     });
   }
-  function setGaze(pos){
-    if(room && origins[pos]) room.style.perspectiveOrigin = origins[pos];
-  }
   if('IntersectionObserver' in window){
     var so = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
-        if(e.isIntersecting){
-          setScene(e.target.getAttribute('data-room'));
-          setGaze(e.target.getAttribute('data-pos'));
-        }
+        if(e.isIntersecting) setScene(e.target.getAttribute('data-room'));
       });
     },{rootMargin:'-48% 0px -48% 0px'});
     document.querySelectorAll('[data-room]').forEach(function(el){ so.observe(el); });
