@@ -642,48 +642,20 @@ p{color:var(--text-dim);font-size:15px}
    ========================================================= */
 .exhibit-frame{
   position:relative;
-  padding:26px 8px;
-}
-/* 상단 빛: 위쪽(바깥 방향)으로 은은하게 뻗어나가는 광원 */
-.exhibit-frame::before{
-  content:"";
-  position:absolute;
-  top:-84px;
-  left:0%;
-  right:0%;
-  height:88px;
-  background:radial-gradient(ellipse 88% 92% at 50% 100%, rgba(240,216,145,.22), rgba(145,105,235,.13) 55%, transparent 82%);
-  pointer-events:none;
-  z-index:0;
-}
-/* 하단 빛: 아래쪽(바깥 방향)으로 은은하게 뻗어나가는 광원 */
-.exhibit-frame::after{
-  content:"";
-  position:absolute;
-  bottom:-84px;
-  left:0%;
-  right:0%;
-  height:88px;
-  background:radial-gradient(ellipse 88% 92% at 50% 0%, rgba(145,105,235,.20), rgba(210,174,98,.12) 55%, transparent 82%);
-  pointer-events:none;
-  z-index:0;
-}
-.exhibit-frame > *{
-  position:relative;
-  z-index:1;
+  padding:16px 8px;
 }
 /* 마지막 구역도 다른 정보들과 비슷한 가로 폭과 빛 길이를 갖도록 확장 */
 .zone-finale{
-  width:min(82vw, 760px);
+  width:100vw;
   align-items:center;
   text-align:center;
-  padding:18vh 0 17vh;
+  padding:0 24px;
 }
 .zone-finale .exhibit-frame{
-  width:100%;
-  max-width:none;
+  width:min(82vw, 760px);
+  max-width:760px;
   margin:0 auto;
-  padding:28px 12px;
+  padding:20px 12px;
 }
 
 /* =========================================================
@@ -1073,9 +1045,9 @@ p{color:var(--text-dim);font-size:15px}
       return;
     }
 
-    var scrollable = Math.max(1, outer.offsetHeight - vh);
-    var p = Math.min(1, Math.max(0, y / scrollable));
     var maxShift = Math.max(0, rail.scrollWidth - window.innerWidth);
+    var scrollable = Math.max(1, maxShift);
+    var p = Math.min(1, Math.max(0, y / scrollable));
     var shiftX = p * maxShift;
 
     rail.style.transform = 'translate3d(' + (-shiftX) + 'px, 0, 0)';
