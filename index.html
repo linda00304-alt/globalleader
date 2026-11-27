@@ -32,13 +32,14 @@
 
 <style>
 /* =========================================================
-   디자인 토큰 (딥 블랙 · 골드 · 딥 퍼플 + 파노라마 미술관 벽면)
+   디자인 토큰 (루브르 야간 개장 석조 갤러리 & 현대미술관 조명 무드)
    ========================================================= */
 :root{
   --black:#06050a;
-  --wall-dark:#0b0813;
+  --stone-deep:#0d0a16;
+  --stone-mid:#181326;
   --deep-purple:#1a1030;
-  --purple-mid:#2a1a4a;
+  --purple-mid:#2c1b4e;
   --ivory:#f1ebe1;
   --gold:#d2ae62;
   --gold-light:#f0d891;
@@ -101,7 +102,6 @@ p{color:var(--text-dim);font-size:15px}
 .museum-outer{
   position:relative;
   width:100%;
-  /* JS가 가로 총 폭에 맞춰 높이를 정밀 계산 */
   min-height:100vh;
 }
 .museum-viewport{
@@ -114,9 +114,8 @@ p{color:var(--text-dim);font-size:15px}
 }
 
 /* =========================================================
-   배경 미술관 건축 레이어 (오랑주리 미술관 사진 구조:
-   천장 아치 캐노피 + 천장 점조명(오큘러스) + 상단/하단 몰딩 +
-   벽면 전시띠 + 하단 저상 스탠션 난간 + 투톤 곡선 바닥)
+   배경 미술관 건축 레이어 (루브르 야간 개장 석조/회벽 질감 +
+   현대미술관 곡선 천장 아치 + 점조명 + 웨인스코팅 몰딩 + 광택 대리석 바닥)
    ========================================================= */
 .museum-architecture{
   position:fixed;
@@ -124,29 +123,76 @@ p{color:var(--text-dim);font-size:15px}
   z-index:0;
   pointer-events:none;
   overflow:hidden;
+  /* 단색 느낌을 없애는 다층 깊이 그라데이션 (루브르 야간 회랑의 딥퍼플·스톤·웜골드 잔광) */
   background:
-    radial-gradient(ellipse 90% 44% at 50% 0%, rgba(46,28,84,.48), transparent 72%),
-    linear-gradient(180deg, #0b0815 0%, #07050c 58%, #090710 100%);
+    radial-gradient(ellipse 68% 48% at 50% 46%, rgba(44,27,78,.58) 0%, rgba(19,13,34,.75) 48%, rgba(6,5,10,.98) 100%),
+    radial-gradient(ellipse 90% 36% at 50% 0%, rgba(210,174,98,.12), transparent 65%),
+    linear-gradient(180deg, #100b1d 0%, #090612 52%, #0d0917 82%, #050409 100%);
 }
 
-/* 천장 곡면 캐노피 (사진 상단의 부드럽게 휘어진 밝은 천장면을 딥퍼플·골드 톤으로 구현) */
+/* 루브르 석조 회벽 & 현대미술관 아키텍처 질감 레이어 (미세한 석회·회벽 그레인 + 은은한 세로 필라스터) */
+.arch-stone-texture{
+  position:absolute;
+  inset:0;
+  opacity:.42;
+  background-image:
+    /* 은은한 회벽/석조 결 */
+    radial-gradient(rgba(241,235,225,.045) 1px, transparent 0),
+    radial-gradient(rgba(210,174,98,.035) 1px, transparent 0),
+    /* 벽면의 클래식 석조 구획선 (루브르 회랑 느낌) */
+    repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,.018) 0px,
+      rgba(255,255,255,.018) 1px,
+      transparent 1px,
+      transparent 280px
+    ),
+    /* 수평 석조 줄눈 느낌 */
+    repeating-linear-gradient(
+      180deg,
+      rgba(255,255,255,.012) 0px,
+      rgba(255,255,255,.012) 1px,
+      transparent 1px,
+      transparent 120px
+    );
+  background-size:28px 28px, 42px 42px, 280px 100%, 100% 120px;
+  background-position:0 0, 14px 14px, calc(var(--scroll-p,0) * -18vw) 0, 0 0;
+}
+
+/* 루브르 야간 천창(글라스 아트리움) 느낌의 미세한 상단 격자빛 */
+.arch-skylight-glow{
+  position:absolute;
+  top:0;
+  left:12vw;
+  right:12vw;
+  height:20vh;
+  opacity:.24;
+  background-image:
+    linear-gradient(90deg, rgba(210,174,98,.18) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(165,125,245,.16) 1px, transparent 1px);
+  background-size:90px 45px;
+  mask-image:radial-gradient(ellipse 65% 85% at 50% 0%, #000 10%, transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse 65% 85% at 50% 0%, #000 10%, transparent 78%);
+}
+
+/* 현대미술관 곡면 천장 캐노피 (첨부 사진의 휘어진 천장 구조) */
 .arch-ceiling-canopy{
   position:absolute;
   top:-13vh;
   left:-14vw;
   right:-14vw;
   height:31vh;
-  border-bottom:1px solid rgba(210,174,98,.34);
+  border-bottom:1px solid rgba(210,174,98,.42);
   border-radius:0 0 58% 42% / 0 0 100% 100%;
   background:
-    radial-gradient(ellipse 70% 80% at 52% 10%, rgba(140,98,232,.22), rgba(32,20,58,.62) 60%, rgba(10,7,18,.9) 100%);
+    radial-gradient(ellipse 72% 82% at 50% 12%, rgba(145,102,238,.26), rgba(34,21,62,.72) 56%, rgba(9,6,16,.94) 100%);
   box-shadow:
-    0 20px 70px rgba(26,16,48,.65),
-    inset 0 -18px 40px rgba(210,174,98,.08);
+    0 24px 80px rgba(26,16,48,.78),
+    inset 0 -18px 44px rgba(210,174,98,.12);
   transform:translate3d(calc(var(--scroll-p,0) * -4vw), 0, 0);
 }
 
-/* 천장 처마 아래 일렬로 이어지는 원형 매입등 (사진 왼쪽 상단 구멍/조명 열) */
+/* 천장 처마 아래 일렬 원형 매입등 */
 .arch-recessed-lights{
   position:absolute;
   top:14.2vh;
@@ -157,77 +203,90 @@ p{color:var(--text-dim);font-size:15px}
   justify-content:space-around;
   align-items:center;
   transform:rotate(-2.4deg) translate3d(calc(var(--scroll-p,0) * -14vw), 0, 0);
-  opacity:.72;
+  opacity:.82;
 }
 .arch-recessed-lights i{
   display:block;
   width:6px;
   height:6px;
   border-radius:50%;
-  background:radial-gradient(circle, var(--gold-light) 0%, rgba(210,174,98,.35) 60%, transparent 100%);
-  box-shadow:0 0 12px 2px rgba(210,174,98,.35);
+  background:radial-gradient(circle, #fff7df 0%, var(--gold) 55%, transparent 100%);
+  box-shadow:0 0 14px 3px rgba(240,216,145,.45);
 }
 
-/* 벽면 상단 웨인스코팅·크라운 몰딩 (사진의 벽면 2중 가로선) */
+/* 벽면 상단 웨인스코팅·크라운 몰딩 (루브르 회벽의 클래식 이중 선) */
 .arch-upper-molding{
   position:absolute;
-  top:21.5vh;
+  top:21.2vh;
   left:-10vw;
   right:-10vw;
-  height:7px;
-  border-top:1px solid rgba(241,235,225,.14);
-  border-bottom:1px solid rgba(210,174,98,.22);
-  background:linear-gradient(90deg, transparent, rgba(210,174,98,.06) 30%, rgba(145,105,235,.09) 70%, transparent);
+  height:9px;
+  border-top:1px solid rgba(241,235,225,.18);
+  border-bottom:1px solid rgba(210,174,98,.28);
+  background:linear-gradient(90deg, transparent, rgba(210,174,98,.09) 25%, rgba(145,105,235,.12) 50%, rgba(210,174,98,.09) 75%, transparent);
+  box-shadow:0 4px 18px rgba(0,0,0,.5);
 }
 
-/* 벽면 전시 존(벽에 직접 작품처럼 걸리는 수평 영역)의 상·하 은은한 경계 */
+/* 벽면 전시대 배경 깊이감 (벽에 작품 조명이 닿는 입체 음영) */
 .arch-exhibit-band{
   position:absolute;
-  top:23vh;
-  bottom:21vh;
+  top:22.2vh;
+  bottom:19.8vh;
   left:0;
   right:0;
   background:
-    radial-gradient(ellipse 62% 52% at 50% 48%, rgba(42,26,74,.24), transparent 74%);
+    linear-gradient(180deg, rgba(0,0,0,.36) 0%, transparent 16%, transparent 84%, rgba(0,0,0,.42) 100%),
+    radial-gradient(ellipse 65% 58% at 50% 48%, rgba(48,30,86,.32), transparent 74%);
 }
 
-/* 벽 하단 걸레받이(Baseboard) + 미술관 보호용 저상 난간(Stanchion rail, 사진 하단 흰색 낮은 펜스) */
+/* 벽 하단 걸레받이(Baseboard) + 미술관 저상 보호 난간(Stanchion rail) */
 .arch-baseboard{
   position:absolute;
   bottom:19.5vh;
   left:-10vw;
   right:-10vw;
-  height:10px;
-  border-top:1px solid rgba(210,174,98,.26);
-  border-bottom:1px solid rgba(255,255,255,.08);
-  background:rgba(12,9,20,.85);
+  height:12px;
+  border-top:1px solid rgba(210,174,98,.34);
+  border-bottom:1px solid rgba(255,255,255,.10);
+  background:linear-gradient(180deg, #161024, #090710);
+  box-shadow:0 -6px 20px rgba(0,0,0,.55);
 }
 .arch-stanchion{
   position:absolute;
-  bottom:16.8vh;
+  bottom:16.7vh;
   left:-10vw;
   width:140vw;
-  height:2.6vh;
-  border-top:1px solid rgba(210,174,98,.36);
+  height:2.7vh;
+  border-top:1px solid rgba(210,174,98,.44);
   background-image:repeating-linear-gradient(
     90deg,
-    rgba(210,174,98,.32) 0px,
-    rgba(210,174,98,.32) 1px,
+    rgba(210,174,98,.42) 0px,
+    rgba(210,174,98,.42) 1px,
     transparent 1px,
     transparent 130px
   );
   transform:translate3d(calc(var(--scroll-p,0) * -22vw), 0, 0);
-  opacity:.65;
+  opacity:.72;
 }
 
-/* 바닥: 사진처럼 전시장 벽 쪽 밝은 톤 바닥과 바깥쪽 어두운 카펫/석재 바닥이 곡선으로 나뉘는 공간감 */
+/* 바닥: 루브르 야간 갤러리의 어두운 광택 석재/원목 마루 반사 + 곡선 경계 */
 .arch-floor-inner{
   position:absolute;
   bottom:0;
   left:-10vw;
   right:-10vw;
   height:19.5vh;
-  background:linear-gradient(180deg, rgba(28,19,46,.34) 0%, rgba(10,8,16,.92) 100%);
+  background:
+    /* 바닥에 은은하게 비치는 벽면/조명 반사광 */
+    radial-gradient(ellipse 52% 65% at 50% 0%, rgba(210,174,98,.13), rgba(128,84,218,.08) 45%, transparent 78%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,.018) 0px,
+      rgba(255,255,255,.018) 1px,
+      transparent 1px,
+      transparent 72px
+    ),
+    linear-gradient(180deg, #151022 0%, #090711 55%, #050408 100%);
 }
 .arch-floor-curve{
   position:absolute;
@@ -235,11 +294,87 @@ p{color:var(--text-dim);font-size:15px}
   right:-18vw;
   width:88vw;
   height:32vh;
-  border-top:1px solid rgba(210,174,98,.26);
-  border-left:1px solid rgba(145,105,235,.22);
+  border-top:1px solid rgba(210,174,98,.32);
+  border-left:1px solid rgba(145,105,235,.26);
   border-radius:100% 0 0 0 / 100% 0 0 0;
-  background:radial-gradient(ellipse 80% 70% at 70% 30%, rgba(22,14,38,.92), rgba(6,5,10,.98));
+  background:radial-gradient(ellipse 80% 70% at 70% 30%, rgba(24,15,42,.94), rgba(5,4,9,.99));
   transform:translate3d(calc(var(--scroll-p,0) * -8vw), 0, 0);
+}
+
+/* =========================================================
+   중앙 전시장 작품 스포트라이트 (정보 구간이 화면 중앙에 올 때 작품처럼 비추는 고정 조명)
+   ========================================================= */
+.gallery-spotlight{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  overflow:hidden;
+}
+.spot-fixture{
+  position:absolute;
+  top:13.2vh;
+  left:50%;
+  width:42px;
+  height:14px;
+  transform:translateX(-50%);
+  border-radius:0 0 14px 14px;
+  background:linear-gradient(180deg, #241b38, #0c0914);
+  border:1px solid rgba(210,174,98,.32);
+  box-shadow:0 4px 18px rgba(0,0,0,.7);
+}
+.spot-fixture::after{
+  content:"";
+  position:absolute;
+  bottom:-3px;
+  left:50%;
+  width:16px;
+  height:5px;
+  transform:translateX(-50%);
+  border-radius:50%;
+  background:#fff8e6;
+  box-shadow:0 0 16px 5px rgba(255,236,185,.85), 0 0 48px 18px rgba(210,174,98,.35);
+}
+/* 천장에서 벽면 정보 구역으로 떨어지는 부드러운 원뿔형 작품 조명 */
+.spot-beam{
+  position:absolute;
+  top:14.2vh;
+  left:50%;
+  width:min(86vw, 980px);
+  height:68vh;
+  transform:translateX(-50%);
+  background:linear-gradient(
+    180deg,
+    rgba(255,242,208,.22) 0%,
+    rgba(240,216,145,.10) 32%,
+    rgba(148,108,238,.06) 68%,
+    transparent 100%
+  );
+  clip-path:polygon(47% 0%, 53% 0%, 96% 100%, 4% 100%);
+  filter:blur(14px);
+}
+/* 벽면 중앙에 맺히는 타원형 작품 조도(Wall Wash Halo) */
+.spot-wall-halo{
+  position:absolute;
+  top:24vh;
+  left:50%;
+  width:min(82vw, 920px);
+  height:52vh;
+  transform:translateX(-50%);
+  background:
+    radial-gradient(ellipse 52% 48% at 50% 48%, rgba(240,216,145,.11) 0%, rgba(138,94,230,.08) 45%, transparent 74%);
+  filter:blur(8px);
+}
+/* 바닥에 떨어지는 은은한 반사빛 */
+.spot-floor-glow{
+  position:absolute;
+  bottom:3vh;
+  left:50%;
+  width:min(74vw, 820px);
+  height:14vh;
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse at center, rgba(240,216,145,.15) 0%, rgba(132,90,224,.07) 52%, transparent 75%);
+  filter:blur(6px);
 }
 
 /* 전체 비네트 (가장자리 깊이감) */
@@ -248,7 +383,7 @@ p{color:var(--text-dim);font-size:15px}
   inset:0;
   z-index:1;
   pointer-events:none;
-  background:radial-gradient(ellipse at 50% 48%, transparent 46%, rgba(4,3,8,.68) 100%);
+  background:radial-gradient(ellipse at 50% 48%, transparent 44%, rgba(3,2,7,.74) 100%);
 }
 
 /* =========================================================
@@ -265,7 +400,7 @@ p{color:var(--text-dim);font-size:15px}
   transform:translate3d(0,0,0);
 }
 
-/* 각 전시 존: 카드 박스 테두리 없이 전시장 벽면 위에 직접 텍스트·작품이 걸린 구조 */
+/* 각 전시 존: 카드 박스 없이 벽면 조명 아래 작품처럼 전시됨 */
 .wall-zone{
   flex:0 0 auto;
   height:100vh;
@@ -274,15 +409,43 @@ p{color:var(--text-dim);font-size:15px}
   justify-content:center;
   padding:18vh 0 17vh;
   position:relative;
+  transition:opacity .55s var(--ease), filter .55s var(--ease);
+}
+/* 조명을 받는 현재 작품 구역은 선명하게 빛나고, 멀어진 구역은 은은히 물러남 */
+.wall-zone.is-dimmed{
+  opacity:.42;
+}
+.wall-zone.is-lit-zone{
+  opacity:1;
 }
 
-/* 구역 간 미술관 벽면 기둥/출입구 구분선 (사진 중앙의 얇은 벽면 프레임 느낌) */
+/* 작품 하단 미술관 캡션 라벨 느낌의 미세한 상단 전시 번호 표식 */
+.exhibit-plaque{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--title);
+  font-size:11px;
+  letter-spacing:.3em;
+  color:var(--gold);
+  margin-bottom:12px;
+  opacity:.88;
+}
+.exhibit-plaque::before{
+  content:"";
+  display:inline-block;
+  width:22px;
+  height:1px;
+  background:linear-gradient(90deg, var(--gold), transparent);
+}
+
+/* 구역 간 미술관 벽면 기둥/프레임 구분선 */
 .wall-divider{
   flex:0 0 auto;
   width:1px;
   height:52vh;
-  margin:0 clamp(44px, 6vw, 96px);
-  background:linear-gradient(180deg, transparent, rgba(210,174,98,.32) 22%, rgba(145,105,235,.28) 78%, transparent);
+  margin:0 clamp(48px, 6.5vw, 104px);
+  background:linear-gradient(180deg, transparent, rgba(210,174,98,.34) 22%, rgba(145,105,235,.30) 78%, transparent);
   position:relative;
 }
 .wall-divider::after{
@@ -298,7 +461,7 @@ p{color:var(--text-dim);font-size:15px}
 }
 
 /* =========================================================
-   1. HERO (첫 번째 벽면: 입장 홀)
+   1. HERO (입장 홀)
    ========================================================= */
 .zone-hero{
   width:100vw;
@@ -315,7 +478,7 @@ p{color:var(--text-dim);font-size:15px}
 .hero-title{
   display:block;margin:0 auto;
   width:min(74vw,580px);height:auto;max-height:36vh;object-fit:contain;
-  filter:drop-shadow(0 0 28px rgba(155,115,245,.22)) drop-shadow(0 0 18px rgba(210,174,98,.18));
+  filter:drop-shadow(0 0 28px rgba(155,115,245,.24)) drop-shadow(0 0 20px rgba(210,174,98,.22));
 }
 .hero-line{
   width:1px;height:40px;margin:20px auto 14px;
@@ -364,8 +527,8 @@ p{color:var(--text-dim);font-size:15px}
   display:grid;
   grid-template-columns:repeat(3, 1fr);
   gap:32px;
-  border-top:1px solid rgba(210,174,98,.32);
-  border-bottom:1px solid rgba(210,174,98,.32);
+  border-top:1px solid rgba(210,174,98,.34);
+  border-bottom:1px solid rgba(210,174,98,.34);
   padding:24px 0;
 }
 .chapter{
@@ -373,7 +536,7 @@ p{color:var(--text-dim);font-size:15px}
   padding-right:16px;
 }
 .chapter:not(:last-child){
-  border-right:1px solid rgba(241,235,225,.08);
+  border-right:1px solid rgba(241,235,225,.09);
 }
 .ch-head{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
 .ch-time{font-family:var(--title);font-weight:500;font-size:14px;letter-spacing:.12em;color:var(--gold-light)}
@@ -390,11 +553,10 @@ p{color:var(--text-dim);font-size:15px}
 .swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin:24px 0 12px}
 .swatch{
   height:180px;
-  border:1px solid rgba(210,174,98,.55);
-  box-shadow:0 18px 40px rgba(0,0,0,.65);
+  border:1px solid rgba(210,174,98,.58);
+  box-shadow:0 18px 44px rgba(0,0,0,.7), 0 0 28px rgba(210,174,98,.08);
   position:relative;
 }
-/* 미술관 작품 하단 캡션 라벨 느낌 */
 .swatch-names{
   display:grid;grid-template-columns:repeat(2,1fr);gap:24px;
   font-family:var(--title);
@@ -404,7 +566,7 @@ p{color:var(--text-dim);font-size:15px}
 .sw-purple{background:linear-gradient(160deg,#3d2574,#241347)}
 
 /* =========================================================
-   5. The Details (벽면 전시 04 — 위아래 스크롤 없이 한 화면에 넓게 펼친 2열 전시)
+   5. The Details (벽면 전시 04 — 한눈에 보이는 2열 전시)
    ========================================================= */
 .zone-details{
   width:min(92vw, 1140px);
@@ -414,8 +576,8 @@ p{color:var(--text-dim);font-size:15px}
   grid-template-columns:1.05fr 1fr;
   gap:44px;
   align-items:start;
-  border-top:1px solid rgba(210,174,98,.32);
-  border-bottom:1px solid rgba(210,174,98,.32);
+  border-top:1px solid rgba(210,174,98,.34);
+  border-bottom:1px solid rgba(210,174,98,.34);
   padding:22px 0;
 }
 .details-col{
@@ -426,7 +588,7 @@ p{color:var(--text-dim);font-size:15px}
 .plan-item{
   display:grid;grid-template-columns:132px 1fr;gap:14px;
   padding-bottom:14px;
-  border-bottom:1px solid rgba(241,235,225,.08);
+  border-bottom:1px solid rgba(241,235,225,.09);
 }
 .plan-item:last-child{
   border-bottom:none;
@@ -453,9 +615,10 @@ p{color:var(--text-dim);font-size:15px}
 .map-wrap{
   width:100%;
   max-width:480px;
-  border:1px solid rgba(210,174,98,.42);
+  border:1px solid rgba(210,174,98,.44);
   overflow:hidden;
   background:#111;
+  box-shadow:0 14px 36px rgba(0,0,0,.6);
 }
 .map-wrap .root_daum_roughmap{max-width:100%}
 .map-wrap .cont{display:none!important}
@@ -484,7 +647,7 @@ p{color:var(--text-dim);font-size:15px}
 .finale-footer{
   margin-top:40px;
   padding-top:26px;
-  border-top:1px solid rgba(210,174,98,.22);
+  border-top:1px solid rgba(210,174,98,.24);
 }
 .footer-logo{display:block;height:42px;width:auto;margin:0 auto 10px;opacity:.9}
 .finale-footer .small{font-size:11px;color:var(--text-dim);letter-spacing:.14em;margin:0 auto}
@@ -541,8 +704,8 @@ p{color:var(--text-dim);font-size:15px}
   align-items:center;
   gap:8px;
   padding:7px 14px;
-  background:rgba(10,8,18,.78);
-  border:1px solid rgba(210,174,98,.26);
+  background:rgba(10,8,18,.8);
+  border:1px solid rgba(210,174,98,.28);
   -webkit-backdrop-filter:blur(10px);
   backdrop-filter:blur(10px);
 }
@@ -580,6 +743,7 @@ p{color:var(--text-dim);font-size:15px}
     width:100% !important;
     height:auto;
     padding:76px 22px;
+    opacity:1 !important;
   }
   .zone-hero,.zone-finale{min-height:100vh;padding:84px 22px}
   .wall-divider{
@@ -599,7 +763,7 @@ p{color:var(--text-dim);font-size:15px}
   .museum-outer{height:auto !important}
   .museum-viewport{position:static;height:auto;overflow:visible}
   .panorama-rail{flex-direction:column;width:100%;height:auto;transform:none !important}
-  .wall-zone{width:100% !important;height:auto;padding:72px 24px}
+  .wall-zone{width:100% !important;height:auto;padding:72px 24px;opacity:1 !important}
   .gallery-nav{display:none}
 }
 </style>
@@ -609,9 +773,11 @@ p{color:var(--text-dim);font-size:15px}
 <div class="progress" id="progress"></div>
 
 <!-- =========================================================
-     MUSEUM ARCHITECTURE: 오랑주리 미술관 곡선 벽면·천장·바닥 구조
+     MUSEUM ARCHITECTURE: 루브르 야간 개장 석조 질감 + 현대미술관 곡선 회랑 구조
      ========================================================= -->
 <div class="museum-architecture" id="museumArch" aria-hidden="true">
+  <div class="arch-stone-texture"></div>
+  <div class="arch-skylight-glow"></div>
   <div class="arch-ceiling-canopy"></div>
   <div class="arch-recessed-lights">
     <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
@@ -624,6 +790,15 @@ p{color:var(--text-dim);font-size:15px}
   <div class="arch-floor-inner"></div>
   <div class="arch-floor-curve"></div>
 </div>
+
+<!-- 작품 스포트라이트: 화면 중앙에 놓인 정보 구역을 작품처럼 비추는 단일 갤러리 조명 -->
+<div class="gallery-spotlight" aria-hidden="true">
+  <div class="spot-fixture"></div>
+  <div class="spot-beam"></div>
+  <div class="spot-wall-halo"></div>
+  <div class="spot-floor-glow"></div>
+</div>
+
 <div class="arch-vignette" aria-hidden="true"></div>
 
 <!-- =========================================================
@@ -634,7 +809,7 @@ p{color:var(--text-dim);font-size:15px}
     <div class="panorama-rail" id="panoramaRail">
 
       <!-- 1. HERO (입장 홀) -->
-      <header class="wall-zone zone-hero" id="hero" data-nav="ENTRANCE">
+      <header class="wall-zone zone-hero is-lit-zone" id="hero" data-nav="ENTRANCE">
         <div class="hero-top">SUNGKYUNKWAN UNIVERSITY · GLOBALLEADER</div> <!-- ★ 임시 문구: 위 영어 글자를 직접 고치세요 -->
 
         <div class="hero-content">
@@ -652,6 +827,7 @@ p{color:var(--text-dim);font-size:15px}
 
       <!-- 2. The Invitation (벽면 전시 01) -->
       <section class="wall-zone zone-invitation" id="beginning" data-nav="INVITATION">
+        <span class="exhibit-plaque">EXHIBIT 01</span>
         <h2>The Invitation</h2>
         <p class="invite-tag">출범 15주년 글로벌리더학부의 밤</p>
         <p class="sub">졸업생과 재학생이 만나는 시간</p>
@@ -668,6 +844,7 @@ p{color:var(--text-dim);font-size:15px}
 
       <!-- 3. The Program (벽면 전시 02) -->
       <section class="wall-zone zone-program" id="chapters" data-nav="PROGRAM">
+        <span class="exhibit-plaque">EXHIBIT 02</span>
         <h2>The Program</h2>
         <p class="program-sub">성균관대학교 글로벌리더학부 동문 행사</p>
 
@@ -696,6 +873,7 @@ p{color:var(--text-dim);font-size:15px}
 
       <!-- 4. Dress Code (벽면 전시 03) -->
       <section class="wall-zone zone-dress" id="dresscode" data-nav="DRESS CODE">
+        <span class="exhibit-plaque">EXHIBIT 03</span>
         <h2>Dress Code</h2>
         <p>Black & Deep Purple</p>
 
@@ -713,6 +891,7 @@ p{color:var(--text-dim);font-size:15px}
 
       <!-- 5. The Details (벽면 전시 04 — 한눈에 보이는 2열 배치, 내부 세로 스크롤 없음) -->
       <section class="wall-zone zone-details" id="plan" data-nav="DETAILS">
+        <span class="exhibit-plaque">EXHIBIT 04</span>
         <h2>The Details</h2>
 
         <div class="details-wall-grid">
@@ -922,6 +1101,13 @@ p{color:var(--text-dim);font-size:15px}
       }
     });
 
+    /* 중앙 스포트라이트를 받는 정보 구간만 환하게 드러나고 나머지는 은은하게 물러남 */
+    zones.forEach(function(zone, idx){
+      var isLit = idx === activeIdx;
+      zone.classList.toggle('is-lit-zone', isLit);
+      zone.classList.toggle('is-dimmed', !isLit);
+    });
+
     navBtns.forEach(function(btn, idx){
       btn.classList.toggle('active', idx === activeIdx);
     });
@@ -941,7 +1127,6 @@ p{color:var(--text-dim);font-size:15px}
     onScroll();
   });
 
-  /* 폰트/지도 로드 후 폭 재계산 */
   window.addEventListener('load', function(){
     updateLayout();
     onScroll();
