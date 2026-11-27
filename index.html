@@ -181,7 +181,7 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
 #dust{position:absolute;inset:0;width:100%;height:100%}
 
 /* =========================================================
-   1. HERO (첫 화면 글자 크기는 그대로)
+1. HERO (첫 화면 글자 크기는 그대로)
    ========================================================= */
 .hero{
   height:100vh;min-height:660px;
@@ -209,11 +209,7 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
   width:min(74vw,600px);height:auto;max-height:40vh;object-fit:contain;
   filter:drop-shadow(0 0 28px rgba(235,230,255,.22));
 }
-.hero-line{
-  width:1px;height:44px;margin:22px auto 14px;
-  background:linear-gradient(180deg,var(--gold),transparent);
-}
-.hero-sub{font-size:17px;font-weight:500;letter-spacing:.06em;color:var(--text)}
+.hero-sub{margin-top:34px;font-size:17px;font-weight:500;letter-spacing:.06em;color:var(--text)}
 .hero-cta{margin-top:32px}
 .scroll-hint{
   position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;
@@ -252,7 +248,7 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
 .draw.in{width:56px}
 
 /* =========================================================
-   2. The Invitation
+2. The Invitation
    ========================================================= */
 #beginning .invite-tag{
   font-size:clamp(20px,3.4vw,27px);font-weight:500;line-height:1.5;
@@ -265,7 +261,7 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
 .invite-body p:last-child{margin-bottom:0}
 
 /* =========================================================
-   3. The Program
+3. The Program
    ========================================================= */
 .chapter{padding:32px 0;border-top:1px solid rgba(210,174,98,.25)}
 .chapter:last-of-type{border-bottom:1px solid rgba(210,174,98,.25)}
@@ -276,7 +272,7 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
 .chapters-note{margin-top:28px;font-size:13px}
 
 /* =========================================================
-   4. Dress Code
+4. Dress Code
    ========================================================= */
 .swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:36px 0 12px}
 .swatch{height:120px;border:1px solid rgba(210,174,98,.55);box-shadow:0 10px 30px rgba(0,0,0,.45)}
@@ -295,7 +291,7 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
 .dress-card p{font-size:14px}
 
 /* =========================================================
-   5. The Details
+5. The Details
    ========================================================= */
 .plan-item{
   display:grid;grid-template-columns:160px 1fr;gap:24px;
@@ -312,7 +308,7 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
 .plan-item .v small{display:block;margin-top:6px;font-size:13px;font-weight:400;color:var(--text-dim)}
 
 /* =========================================================
-   6. Be part of the evening (CTA)
+6. Be part of the evening (CTA)
    ========================================================= */
 .cta{text-align:center;max-width:none}
 #join{padding:90px 24px 24px}
@@ -441,7 +437,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 </div>
 
 <!-- =========================================================
-     1. HERO
+1. HERO
      ========================================================= -->
 <header class="hero" id="hero" data-room="0">
   <div class="hero-top">SUNGKYUNKWAN UNIVERSITY · GLOBALLEADER</div> <!-- ★ 임시 문구: 위 영어 글자를 직접 고치세요 -->
@@ -450,7 +446,6 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
     <div class="hero-content">
       <!-- 제목 이미지: gld-title.png 파일이 index.html과 같은 폴더에 있어야 합니다 -->
       <h1><img class="hero-title" src="gld-title.png" alt="GLD Annual Night"></h1>
-      <div class="hero-line"></div>
       <div class="hero-sub">출범 15주년 글로벌리더학부의 밤 안내</div> <!-- ★ 임시 문구 -->
       <!-- 누르면 맨 아래 참석하기 페이지(#join)로 이동 -->
       <div class="hero-cta"><a class="btn btn-primary" href="#join">참석하기</a></div>
@@ -463,7 +458,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 <main>
 
 <!-- =========================================================
-     2. The Invitation
+2. The Invitation
      ========================================================= -->
 <section id="beginning" data-room="1">
   <h2 class="reveal" style="--d:.1s">The Invitation</h2>
@@ -483,7 +478,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 
 
 <!-- =========================================================
-     3. The Program
+3. The Program
      ========================================================= -->
 <section id="chapters" data-room="1">
   <h2 class="reveal" style="--d:.1s">The Program</h2>
@@ -510,7 +505,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 
 
 <!-- =========================================================
-     4. Dress Code
+4. Dress Code
      ========================================================= -->
 <section id="dresscode" data-room="1">
   <h2 class="reveal" style="--d:.1s">Dress Code</h2>
@@ -528,7 +523,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 
 
 <!-- =========================================================
-     5. The Details
+5. The Details
      ========================================================= -->
 <section id="plan" data-room="1">
   <h2 class="reveal" style="--d:.1s">The Details</h2>
@@ -578,7 +573,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   </div>
   <div class="plan-item reveal" style="--d:.5s">
     <span class="k">AFTER PARTY</span>
-    <span class="v">느린마을 양조장 대학로점 (<a href="https://map.kakao.com/link/search/%EB%8A%90%EB%A6%B0%EB%A7%88%EC%9D%84%20%EC%96%91%EC%A1%B0%EC%9E%A5%20%EB%8C%80%ED%95%99%EB%A1%9C%EC%A0%90" target="_blank" rel="noopener noreferrer">지도 보기</a>) <!-- ★ 카카오맵 검색 링크입니다. 장소 상세 페이지 링크(place.map.kakao.com/숫자)로 바꾸면 더 정확합니다 -->
+    <span class="v">느린마을 양조장 대학로점 (<a href="https://map.kakao.com/link/search/%EB%8A%90%EB%A6%B0%EB%A7%88%EC%9A%B8%20%EC%96%91%EC%A1%B0%EC%9E%A5%20%EB%8C%80%ED%95%99%EB%A1%9C%EC%A0%90" target="_blank" rel="noopener noreferrer">지도 보기</a>) <!-- ★ 카카오맵 검색 링크입니다. 장소 상세 페이지 링크(place.map.kakao.com/숫자)로 바꾸면 더 정확합니다 -->
       <small>회식은 자율 참석입니다. 부담 없이 편하게 결정해 주세요.</small>
     </span>
   </div>
@@ -586,7 +581,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 
 
 <!-- =========================================================
-     6. Be part of the evening (CTA)
+6. Be part of the evening (CTA)
      ========================================================= -->
 <section class="cta" id="join" data-room="2">
   <div class="inner">
