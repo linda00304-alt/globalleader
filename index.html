@@ -314,10 +314,10 @@ p{color:var(--text-dim);font-size:15px}
 }
 .hero-title{
   display:block;margin:0 auto;
-  width:min(74vw,580px);height:auto;max-height:36vh;object-fit:contain;
+  width:min(56vw,410px);height:auto;max-height:24vh;object-fit:contain;
   filter:drop-shadow(0 0 28px rgba(155,115,245,.22)) drop-shadow(0 0 18px rgba(210,174,98,.18));
 }
-.hero-sub{margin-top:74px;font-size:17px;font-weight:500;letter-spacing:.06em;color:var(--text)}
+.hero-sub{margin-top:56px;font-size:16px;font-weight:500;letter-spacing:.06em;color:var(--text)}
 .hero-cta{margin-top:28px}
 .scroll-hint{
   position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
@@ -526,39 +526,38 @@ p{color:var(--text-dim);font-size:15px}
 }
 .btn:hover::before,.btn:focus-visible::before{transform:none}
 
-/* 하단 전시장 동선 바 */
+/* 하단 전시장 동선 바 (테두리 박스 제거, 전체화면 하단 균형 미니멀 배치) */
 .gallery-nav{
   position:fixed;
-  left:50%;
-  bottom:20px;
-  transform:translateX(-50%);
+  left:0;
+  right:0;
+  bottom:24px;
   z-index:30;
   display:flex;
+  justify-content:center;
   align-items:center;
-  gap:8px;
-  padding:7px 14px;
-  background:rgba(10,8,18,.78);
-  border:1px solid rgba(210,174,98,.26);
-  -webkit-backdrop-filter:blur(10px);
-  backdrop-filter:blur(10px);
+  gap:clamp(14px, 3vw, 38px);
+  padding:0 24px;
+  pointer-events:none;
 }
 .gallery-nav button{
+  pointer-events:auto;
   background:none;
   border:none;
-  color:var(--text-dim);
+  color:rgba(198,191,214,.65);
   font-family:var(--title);
   font-size:11px;
-  letter-spacing:.16em;
-  padding:3px 7px;
+  letter-spacing:.22em;
+  padding:6px 4px;
   cursor:pointer;
-  transition:color .3s var(--ease);
+  transition:color .35s var(--ease), transform .35s var(--ease);
 }
 .gallery-nav button:hover,
 .gallery-nav button.active{
   color:var(--gold-light);
 }
 .gallery-nav .step-sep{
-  width:12px;height:1px;
+  width:20px;height:1px;
   background:rgba(210,174,98,.24);
 }
 
@@ -601,11 +600,11 @@ p{color:var(--text-dim);font-size:15px}
 @keyframes galleryNavReveal{
   0%{
     opacity:0;
-    transform:translate(-50%, 10px);
+    transform:translateY(10px);
   }
   100%{
     opacity:1;
-    transform:translate(-50%, 0);
+    transform:translateY(0);
   }
 }
 
@@ -636,78 +635,31 @@ p{color:var(--text-dim);font-size:15px}
 
 
 /* =========================================================
-   고정 미술관 벤치(첫 화면부터 끝까지 유지) + 액자형 정보 프레임 & 위아래 은은한 빛
+   정보 구역: 박스/액자 테두리 없이 위·아래로 은은히 비추는 빛만 유지
    ========================================================= */
-.museum-bench-fixed{
-  position:fixed;
-  left:50%;
-  bottom:56px;
-  transform:translateX(-50%);
-  z-index:22;
-  width:min(54vw, 560px);
-  pointer-events:none;
-}
-.bench-top-seat{
-  height:14px;
-  border-radius:4px 4px 2px 2px;
-  background:linear-gradient(180deg, #2d1e4a 0%, #170f28 55%, #0d0817 100%);
-  border:1px solid rgba(210,174,98,.42);
-  box-shadow:
-    0 10px 24px rgba(0,0,0,.75),
-    0 0 28px rgba(130,88,220,.16),
-    inset 0 1px 0 rgba(240,216,145,.25);
-  position:relative;
-}
-.bench-top-seat::after{
-  content:"";
-  position:absolute;
-  left:8%;right:8%;bottom:-4px;height:4px;
-  background:radial-gradient(ellipse at center, rgba(210,174,98,.26), transparent 75%);
-}
-.bench-legs{
-  display:flex;
-  justify-content:space-between;
-  padding:0 36px;
-}
-.bench-leg{
-  width:10px;
-  height:16px;
-  background:linear-gradient(180deg, #160e26, #07050c);
-  border-left:1px solid rgba(210,174,98,.25);
-  border-right:1px solid rgba(210,174,98,.25);
-}
-
-/* 스크롤에 따라 흘러가는 액자형 정보 컨테이너 */
 .exhibit-frame{
   position:relative;
-  border:1px solid rgba(210,174,98,.44);
-  background:linear-gradient(180deg, rgba(22,14,40,.68) 0%, rgba(11,8,20,.78) 50%, rgba(18,11,33,.72) 100%);
-  box-shadow:
-    0 24px 54px rgba(0,0,0,.68),
-    inset 0 0 0 1px rgba(241,235,225,.06);
-  padding:28px 34px;
-  overflow:hidden;
+  padding:26px 8px;
 }
-/* 정보 란 위·아래로 은은히 비추는 빛 */
 .exhibit-frame::before{
   content:"";
   position:absolute;
-  top:-26px;
-  left:8%;
-  right:8%;
-  height:68px;
-  background:radial-gradient(ellipse at 50% 0%, rgba(240,216,145,.24), rgba(145,105,235,.14) 52%, transparent 78%);
+  top:-34px;
+  left:4%;
+  right:4%;
+  height:76px;
+  background:radial-gradient(ellipse at 50% 0%, rgba(240,216,145,.20), rgba(145,105,235,.12) 52%, transparent 78%);
   pointer-events:none;
   z-index:0;
 }
 .exhibit-frame::after{
   content:"";
   position:absolute;
-  bottom:-26px;
-  left:10%;
-  right:10%;
-  height:66px;
-  background:radial-gradient(ellipse at 50% 100%, rgba(145,105,235,.22), rgba(210,174,98,.12) 55%, transparent 78%);
+  bottom:-34px;
+  left:6%;
+  right:6%;
+  height:76px;
+  background:radial-gradient(ellipse at 50% 100%, rgba(145,105,235,.18), rgba(210,174,98,.11) 55%, transparent 78%);
   pointer-events:none;
   z-index:0;
 }
@@ -715,41 +667,48 @@ p{color:var(--text-dim);font-size:15px}
   position:relative;
   z-index:1;
 }
-
-.zone-invitation .exhibit-frame{padding:30px 36px}
-.zone-program .exhibit-frame{padding:28px 34px}
-.zone-dress .exhibit-frame{padding:28px 34px}
-.zone-details .exhibit-frame{padding:26px 32px}
 .zone-finale .exhibit-frame{
   max-width:640px;
   margin:0 auto;
-  padding:34px 36px;
+  padding:28px 12px;
 }
 
-/* 첫 화면에서 벤치도 제목 등장 흐름에 맞춰 은은히 드러나게 */
-@keyframes benchReveal{
-  0%{
-    opacity:0;
-    transform:translate(-50%, 10px);
-  }
-  100%{
-    opacity:1;
-    transform:translate(-50%, 0);
-  }
+/* =========================================================
+   사실적인 미술관 벤치 이미지 (사람 제거, 배경과 자연스럽게 블렌딩)
+   ========================================================= */
+.museum-bench-realistic{
+  position:fixed;
+  left:50%;
+  bottom:52px;
+  transform:translateX(-50%);
+  z-index:22;
+  width:min(34vw, 390px);
+  pointer-events:none;
 }
-.js .museum-bench-fixed{
+.museum-bench-realistic img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  mix-blend-mode:lighten;
+  -webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 52%, #000 58%, transparent 96%);
+  mask-image:radial-gradient(ellipse 72% 68% at 50% 52%, #000 58%, transparent 96%);
+  opacity:.86;
+}
+@keyframes benchImgReveal{
+  0%{opacity:0;transform:translate(-50%, 10px);}
+  100%{opacity:1;transform:translate(-50%, 0);}
+}
+.js .museum-bench-realistic{
   opacity:0;
-  animation:benchReveal 1s var(--ease) 1.5s forwards;
+  animation:benchImgReveal 1s var(--ease) 1.5s forwards;
 }
 
 /* 모바일 반응형: 좁은 화면에서는 가독성을 위해 세로 전시장 흐름으로 전환 */
 @media (max-width:860px){
-  .museum-bench-fixed{
-    width:min(82vw, 380px);
-    bottom:14px;
-  }
+  .museum-bench-realistic{width:min(68vw, 280px);bottom:14px;}
   .exhibit-frame{
-    padding:22px 20px;
+    padding:18px 4px;
   }
   .museum-outer{height:auto !important}
   .museum-viewport{position:static;height:auto;overflow:visible}
@@ -831,7 +790,6 @@ p{color:var(--text-dim);font-size:15px}
           <div class="hero-cta"><a class="btn btn-primary" href="#join">참석하기</a></div>
         </div>
 
-        <div class="scroll-hint" id="scrollHint">SCROLL TO WALK</div>
       </header>
 
       <div class="wall-divider" aria-hidden="true"></div>
@@ -996,13 +954,9 @@ p{color:var(--text-dim);font-size:15px}
 </div>
 
 <!-- 하단 전시장 동선 바 -->
-<!-- 고정 미술관 벤치 (첫 화면부터 끝까지 유지, 사람 없음) -->
-<div class="museum-bench-fixed" aria-hidden="true">
-  <div class="bench-top-seat"></div>
-  <div class="bench-legs">
-    <span class="bench-leg"></span>
-    <span class="bench-leg"></span>
-  </div>
+<!-- 사실적인 미술관 벤치 (첨부 사진 참고·사람 제거, 같은 폴더에 museum-bench.png로 저장하거나 이미지 경로 연결) -->
+<div class="museum-bench-realistic" aria-hidden="true">
+  <img src="museum-bench.png" alt="" onerror="this.style.display='none'">
 </div>
 <nav class="gallery-nav" id="galleryNav" aria-label="전시장 구역 이동"></nav>
 
