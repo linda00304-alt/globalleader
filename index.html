@@ -52,7 +52,7 @@ document.documentElement.classList.add('js');
   --sans:'Pretendard Variable','Pretendard','Noto Sans KR',sans-serif;
 
   --perspective:1100px;
-  --corridor-width:720px;
+  --corridor-width:1900px;
   --corridor-height:760px;
 }
 
@@ -166,6 +166,29 @@ a{
   transform-style:preserve-3d;
 }
 
+.entrance-frame{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:min(980px, 92vw);
+  height:min(690px, 78vh);
+  transform:translate3d(-50%,-50%,-280px);
+  border:1px solid rgba(178,147,98,.24);
+  box-shadow:0 0 0 18px rgba(255,255,255,.012), inset 0 0 90px rgba(178,147,98,.035);
+  pointer-events:none;
+}
+.entrance-frame::before,
+.entrance-frame::after{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:1px;
+  background:linear-gradient(180deg,transparent,rgba(178,147,98,.22),transparent);
+}
+.entrance-frame::before{left:9%}
+.entrance-frame::after{right:9%}
+
 /* =====================================================
    04. ARCHITECTURE
    좌우 벽 / 천장 / 바닥 / 끝 벽
@@ -209,13 +232,13 @@ a{
 
 .wall.left{
   transform:
-    translate3d(-360px,-50%,-2300px)
+    translate3d(-950px,-50%,-2300px)
     rotateY(90deg);
 }
 
 .wall.right{
   transform:
-    translate3d(360px,-50%,-2300px)
+    translate3d(950px,-50%,-2300px)
     rotateY(-90deg);
 }
 
@@ -243,7 +266,7 @@ a{
   position:absolute;
   left:0;
   top:0;
-  width:720px;
+  width:1900px;
   height:4600px;
 
   transform:
@@ -294,7 +317,7 @@ a{
   position:absolute;
   left:0;
   top:0;
-  width:720px;
+  width:1900px;
   height:4600px;
 
   transform:
@@ -391,7 +414,7 @@ a{
 
 .panel{
   position:absolute;
-  left:0;
+  left:50%;
   top:0;
 
   width:620px;
@@ -459,30 +482,18 @@ a{
   pointer-events:none;
 }
 
-/* 왼쪽 벽 패널 */
-
-.panel.left{
-  transform:
-    translate3d(-340px,-50%,var(--depth))
-    rotateY(68deg);
-  transform-origin:center;
-}
-
-/* 오른쪽 벽 패널 */
-
+/* 모든 전시 패널은 카메라를 향하는 정면 패널.
+   좌우 이동은 패널 회전이 아니라 카메라의 X축 이동으로 구현한다. */
+.panel.left,
 .panel.right{
-  transform:
-    translate3d(340px,-50%,var(--depth))
-    rotateY(-68deg);
+  transform:translate3d(var(--room-x, 0px),-50%,var(--depth));
   transform-origin:center;
 }
 
-/* 정면 패널 */
-
+/* 마지막 RSVP 전시실도 정면 */
 .panel.front{
-  transform:
-    translate3d(-50%,-50%,var(--depth));
-  width:680px;
+  transform:translate3d(0,-50%,var(--depth));
+  width:min(720px, calc(100vw - 48px));
   text-align:center;
 }
 
@@ -923,149 +934,63 @@ a{
 @media(max-width:760px){
 
   :root{
-    --perspective:850px;
-    --corridor-width:520px;
+    --perspective:1000px;
+    --corridor-width:1100px;
   }
 
-  .wall.left{
-    transform:
-      translate3d(-265px,-50%,-2300px)
-      rotateY(90deg);
-  }
+  .wall.left{ transform:translate3d(-550px,-50%,-2300px) rotateY(90deg); }
+  .wall.right{ transform:translate3d(550px,-50%,-2300px) rotateY(-90deg); }
 
-  .wall.right{
-    transform:
-      translate3d(265px,-50%,-2300px)
-      rotateY(-90deg);
-  }
-
-  .floor,
-  .ceiling{
-    width:530px;
-  }
+  .floor,.ceiling{ width:1100px; }
 
   .panel{
-    width:480px;
-    min-height:400px;
+    width:calc(100vw - 36px);
+    min-height:360px;
     padding:30px 28px;
   }
 
-  .panel.left{
-    transform:
-      translate3d(-250px,-50%,var(--depth))
-      rotateY(70deg);
-  }
+  .panel h2{ font-size:38px; }
+  .panel p{ font-size:14px; }
 
-  .panel.right{
-    transform:
-      translate3d(250px,-50%,var(--depth))
-      rotateY(-70deg);
-  }
-
-  .panel h2{
-    font-size:38px;
-  }
-
-  .panel p{
-    font-size:14px;
-  }
-
-  #details{
-    width:510px;
-  }
-
+  #details{ width:calc(100vw - 36px); }
   #details .plan-item{
     grid-template-columns:105px 1fr;
     gap:12px;
   }
 
-  #final{
-    width:500px;
-  }
+  #final{ width:calc(100vw - 36px); }
+  #final h2{ font-size:40px; }
 
-  #final h2{
-    font-size:40px;
-  }
-
-  .hero-title-wrap{
-    width:84vw;
-  }
-
-  .hero-top{
-    font-size:10px;
-    letter-spacing:.18em;
-  }
-
+  .hero-title-wrap{ width:84vw; }
+  .hero-top{ font-size:10px; letter-spacing:.18em; }
 }
 
 @media(max-width:420px){
 
-  :root{
-    --perspective:760px;
-  }
+  :root{ --perspective:900px; }
 
   .panel{
-    width:420px;
+    width:calc(100vw - 28px);
     padding:25px 23px;
   }
 
-  .panel.left{
-    transform:
-      translate3d(-215px,-50%,var(--depth))
-      rotateY(72deg);
-  }
+  .panel h2{ font-size:33px; }
+  .panel p{ font-size:13px; }
+  .ch-head{ flex-wrap:wrap; }
+  .ch-time{ font-size:10px; }
 
-  .panel.right{
-    transform:
-      translate3d(215px,-50%,var(--depth))
-      rotateY(-72deg);
-  }
-
-  .panel h2{
-    font-size:33px;
-  }
-
-  .panel p{
-    font-size:13px;
-  }
-
-  .ch-head{
-    flex-wrap:wrap;
-  }
-
-  .ch-time{
-    font-size:10px;
-  }
-
-  #details{
-    width:440px;
-  }
-
+  #details{ width:calc(100vw - 28px); }
   #details .plan-item{
     grid-template-columns:90px 1fr;
     gap:9px;
   }
+  #details .plan-item .v{ font-size:12px; }
 
-  #details .plan-item .v{
-    font-size:12px;
-  }
+  #final{ width:calc(100vw - 28px); }
+  #final h2{ font-size:34px; }
 
-  #final{
-    width:440px;
-  }
-
-  #final h2{
-    font-size:34px;
-  }
-
-  .hero-title-wrap{
-    width:88vw;
-  }
-
-  .hero-title-wrap .hero-sub{
-    font-size:14px;
-  }
-
+  .hero-title-wrap{ width:88vw; }
+  .hero-title-wrap .hero-sub{ font-size:14px; }
 }
 
 /* 접근성: 움직임 줄이기 */
@@ -1470,11 +1395,11 @@ a{
   const scrollHint = document.getElementById('scrollHint');
 
   const panels = [
-    {el:document.getElementById('invitation'),depth:1050},
-    {el:document.getElementById('program'),depth:1850},
-    {el:document.getElementById('dresscode'),depth:2650},
-    {el:document.getElementById('details'),depth:3450},
-    {el:document.getElementById('final'),depth:4450}
+    {el:document.getElementById('invitation'), depth:1050, side:-1},
+    {el:document.getElementById('program'), depth:1850, side:1},
+    {el:document.getElementById('dresscode'), depth:2650, side:-1},
+    {el:document.getElementById('details'), depth:3450, side:1},
+    {el:document.getElementById('final'), depth:4450, side:0}
   ];
 
   const reduceMotion = window.matchMedia(
@@ -1483,9 +1408,47 @@ a{
 
   let currentCameraZ = 0;
   let targetCameraZ = 0;
+  let currentCameraX = 0;
+  let targetCameraX = 0;
   let raf = null;
 
   const maxCameraZ = 4500;
+
+  // 좌우 이동 폭은 화면 크기에 맞춰 조절한다.
+  function lateralOffset(){
+    return Math.min(520, Math.max(170, window.innerWidth * 0.34));
+  }
+
+  // 전시실에 도착할 때마다 해당 벽면을 정면으로 바라보도록 카메라 경로를 보간한다.
+  function cameraXAt(z){
+    const side = lateralOffset();
+    const stops = [
+      {z:0, x:0},
+      {z:1050, x:-side},
+      {z:1850, x:side},
+      {z:2650, x:-side},
+      {z:3450, x:side},
+      {z:4450, x:0},
+      {z:4500, x:0}
+    ];
+    for(let i=0;i<stops.length-1;i++){
+      const a=stops[i], b=stops[i+1];
+      if(z>=a.z && z<=b.z){
+        const t=(z-a.z)/(b.z-a.z);
+        const eased=t*t*(3-2*t);
+        return a.x+(b.x-a.x)*eased;
+      }
+    }
+    return z<0 ? 0 : 0;
+  }
+
+  function placePanels(){
+    const side=lateralOffset();
+    panels.forEach(function(item){
+      const x=item.side===0 ? 0 : item.side*side;
+      item.el.style.setProperty('--room-x', x+'px');
+    });
+  }
 
   function clamp(value,min,max){
     return Math.max(min,Math.min(max,value));
@@ -1512,6 +1475,8 @@ a{
 
     targetCameraZ =
       scrollProgress * maxCameraZ;
+    targetCameraX = cameraXAt(targetCameraZ);
+    placePanels();
 
     progress.style.transform =
       'scaleX(' + scrollProgress + ')';
@@ -1535,6 +1500,7 @@ a{
     if(reduceMotion){
 
       currentCameraZ = targetCameraZ;
+      currentCameraX = targetCameraX;
 
       render();
 
@@ -1554,9 +1520,8 @@ a{
     */
 
     camera.style.transform =
-      'translate3d(0,0,' +
-      currentCameraZ +
-      'px)';
+      'translate3d(' + (-currentCameraX) + 'px,0,' +
+      currentCameraZ + 'px)';
 
     /*
       각 패널은 카메라와의 거리에 따라
@@ -1598,6 +1563,8 @@ a{
 
     const difference =
       targetCameraZ-currentCameraZ;
+    const differenceX =
+      targetCameraX-currentCameraX;
 
     /*
       부드러운 카메라 이동.
@@ -1605,10 +1572,12 @@ a{
     */
 
     currentCameraZ += difference*.085;
+    currentCameraX += differenceX*.085;
 
-    if(Math.abs(difference)<.08){
+    if(Math.abs(difference)<.08 && Math.abs(differenceX)<.08){
 
       currentCameraZ = targetCameraZ;
+      currentCameraX = targetCameraX;
 
       raf = null;
 
@@ -1635,6 +1604,7 @@ a{
     updateTarget
   );
 
+  placePanels();
   updateTarget();
 
 
