@@ -320,11 +320,14 @@ p{color:var(--text-dim);font-size:15px}
 .hero-sub{margin-top:56px;font-size:16px;font-weight:500;letter-spacing:.06em;color:var(--text)}
 .hero-cta{margin-top:28px}
 .scroll-hint{
-  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
-  font-family:var(--serif);font-weight:600;font-size:12px;letter-spacing:.38em;color:var(--gold-light);
+  position:absolute;bottom:148px;left:50%;transform:translateX(-50%);
+  font-family:var(--serif);font-weight:600;font-size:11px;letter-spacing:.34em;color:rgba(240,216,145,.82);
   cursor:pointer;
-  display:flex;align-items:center;gap:10px;
+  display:flex;align-items:center;gap:8px;
+  z-index:25;
+  transition:color .3s var(--ease), transform .3s var(--ease);
 }
+.scroll-hint:hover{color:var(--gold-light);transform:translateX(calc(-50% + 2px));}
 .scroll-hint::after{
   content:"→";
   font-family:var(--sans);
@@ -641,25 +644,27 @@ p{color:var(--text-dim);font-size:15px}
   position:relative;
   padding:26px 8px;
 }
+/* 상단 빛: 위쪽(바깥 방향)으로 은은하게 뻗어나가는 광원 */
 .exhibit-frame::before{
   content:"";
   position:absolute;
-  top:-34px;
-  left:4%;
-  right:4%;
-  height:76px;
-  background:radial-gradient(ellipse at 50% 0%, rgba(240,216,145,.20), rgba(145,105,235,.12) 52%, transparent 78%);
+  top:-84px;
+  left:0%;
+  right:0%;
+  height:88px;
+  background:radial-gradient(ellipse 88% 92% at 50% 100%, rgba(240,216,145,.22), rgba(145,105,235,.13) 55%, transparent 82%);
   pointer-events:none;
   z-index:0;
 }
+/* 하단 빛: 아래쪽(바깥 방향)으로 은은하게 뻗어나가는 광원 */
 .exhibit-frame::after{
   content:"";
   position:absolute;
-  bottom:-34px;
-  left:6%;
-  right:6%;
-  height:76px;
-  background:radial-gradient(ellipse at 50% 100%, rgba(145,105,235,.18), rgba(210,174,98,.11) 55%, transparent 78%);
+  bottom:-84px;
+  left:0%;
+  right:0%;
+  height:88px;
+  background:radial-gradient(ellipse 88% 92% at 50% 0%, rgba(145,105,235,.20), rgba(210,174,98,.12) 55%, transparent 82%);
   pointer-events:none;
   z-index:0;
 }
@@ -667,8 +672,16 @@ p{color:var(--text-dim);font-size:15px}
   position:relative;
   z-index:1;
 }
+/* 마지막 구역도 다른 정보들과 비슷한 가로 폭과 빛 길이를 갖도록 확장 */
+.zone-finale{
+  width:min(82vw, 760px);
+  align-items:center;
+  text-align:center;
+  padding:18vh 0 17vh;
+}
 .zone-finale .exhibit-frame{
-  max-width:640px;
+  width:100%;
+  max-width:none;
   margin:0 auto;
   padding:28px 12px;
 }
@@ -723,7 +736,7 @@ p{color:var(--text-dim);font-size:15px}
     height:auto;
     padding:76px 22px;
   }
-  .zone-hero,.zone-finale{min-height:100vh;padding:84px 22px}
+  .zone-hero,.zone-finale{width:100% !important;min-height:100vh;padding:84px 22px}
   .wall-divider{
     width:64px;height:1px;margin:0 auto;
     background:linear-gradient(90deg,transparent,rgba(210,174,98,.35),transparent);
@@ -790,6 +803,7 @@ p{color:var(--text-dim);font-size:15px}
           <div class="hero-cta"><a class="btn btn-primary" href="#join">참석하기</a></div>
         </div>
 
+        <div class="scroll-hint" id="scrollHint">SCROLL TO WALK</div>
       </header>
 
       <div class="wall-divider" aria-hidden="true"></div>
@@ -953,11 +967,12 @@ p{color:var(--text-dim);font-size:15px}
   </div>
 </div>
 
-<!-- 하단 전시장 동선 바 -->
 <!-- 사실적인 미술관 벤치 (첨부 사진 참고·사람 제거, 같은 폴더에 museum-bench.png로 저장하거나 이미지 경로 연결) -->
 <div class="museum-bench-realistic" aria-hidden="true">
   <img src="museum-bench.png" alt="" onerror="this.style.display='none'">
 </div>
+
+<!-- 하단 전시장 동선 바 -->
 <nav class="gallery-nav" id="galleryNav" aria-label="전시장 구역 이동"></nav>
 
 <script>
