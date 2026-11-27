@@ -26,18 +26,12 @@
 
 <style>
 :root{
-  --wall-top:#19181b;
-  --wall-bot:#0c0c0e;
-  --floor-top:#141417;
-  --floor-bot:#070709;
-  --frame-bg:#0c0c0f;
-  --frame-border:#252429;
   --ivory:#f2eee6;
   --gold:#d2ae62;
   --gold-light:#f0d891;
   --gold-soft:rgba(210,174,98,.38);
-  --text:#e6e3ec;
-  --text-dim:#b5b0c2;
+  --text:#e8e5ee;
+  --text-dim:#b9b4c4;
   --title:'Cinzel','Noto Serif KR',serif;
   --serif:'Cormorant Garamond','Noto Serif KR',serif;
   --sans:'Pretendard Variable','Pretendard','Noto Sans KR','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;
@@ -67,265 +61,189 @@ body{
 }
 
 /* =========================================================
-   고정 갤러리 무대 (어두운 콘크리트 벽 + 레일 스포트라이트 + 벤치)
+   실제 갤러리 사진 배경 고정 (벤치·조명·벽·창문 그대로 사용)
+   ★ gallery-bg.jpg 파일을 index.html과 같은 폴더에 넣어주세요
    ========================================================= */
-.gallery-stage{
-  position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;
-  background:
-    radial-gradient(ellipse 85% 65% at 50% 34%, rgba(255,246,226,.065), transparent 68%),
-    linear-gradient(180deg, var(--wall-top) 0%, #121215 62%, var(--wall-bot) 68%, var(--wall-bot) 100%);
-}
-/* 벽면 미세 텍스처 & 수평 몰딩 라인 */
-.gallery-stage::before{
-  content:"";position:absolute;inset:0;
-  background-image:
-    repeating-linear-gradient(90deg, rgba(255,255,255,.014) 0 1px, transparent 1px 140px),
-    repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 140px);
-  opacity:.55;
-}
-
-/* 천장 레일 조명 */
-.rail{
-  position:absolute;top:0;left:6%;right:6%;height:4px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.16) 15%,rgba(255,255,255,.16) 85%,transparent);
-  z-index:4;
-}
-.spot{
-  position:absolute;top:4px;left:var(--x,50%);
-  transform:translateX(-50%);z-index:5;
-}
-.spot-head{
-  width:34px;height:14px;margin:0 auto;
-  background:linear-gradient(180deg,#252429,#111014);
-  border:1px solid rgba(255,255,255,.12);
-  border-radius:2px 2px 10px 10px;
-}
-.spot-lens{
-  width:14px;height:5px;margin:-1px auto 0;
-  border-radius:0 0 8px 8px;
-  background:#fff7e2;
-  box-shadow:0 0 14px 4px rgba(255,240,200,.75), 0 0 48px 18px rgba(255,230,175,.25);
-}
-.spot-beam{
-  position:absolute;top:16px;left:50%;
-  width:min(78vw,960px);height:78vh;
-  transform:translateX(-50%);
-  background:linear-gradient(180deg,
-    rgba(255,244,214,.14) 0%,
-    rgba(255,240,200,.05) 55%,
-    transparent 100%);
-  clip-path:polygon(44% 0,56% 0,94% 100%,6% 100%);
-  filter:blur(12px);
-}
-
-/* 갤러리 바닥 & 중앙 매트 블랙 벤치 */
-.gallery-floor{
-  position:absolute;left:0;right:0;bottom:0;height:28vh;
-  background:
-    linear-gradient(180deg, rgba(0,0,0,.65) 0%, var(--floor-top) 18%, var(--floor-bot) 100%);
-  border-top:1px solid rgba(255,255,255,.06);
-  z-index:2;
-}
-.bench{
-  position:absolute;left:50%;bottom:5.5vh;
-  transform:translateX(-50%);
-  width:min(54vw,460px);height:66px;
-  z-index:3;
-}
-.bench-top{
-  position:relative;height:14px;
-  background:linear-gradient(180deg,#232227,#121115);
-  border:1px solid rgba(255,255,255,.08);
-  box-shadow:0 12px 28px rgba(0,0,0,.75);
-}
-.bench-leg{
-  position:absolute;top:14px;bottom:0;width:16px;
-  background:linear-gradient(180deg,#161519,#09090c);
-  border-left:1px solid rgba(255,255,255,.05);
-  border-right:1px solid rgba(0,0,0,.8);
-}
-.bench-leg.left{left:14px}
-.bench-leg.right{right:14px}
-.bench-shadow{
-  position:absolute;left:50%;bottom:4.6vh;transform:translateX(-50%);
-  width:min(58vw,490px);height:16px;
-  background:radial-gradient(ellipse at center, rgba(0,0,0,.85), transparent 72%);
-  z-index:2;
-}
-
-.vignette{
-  position:absolute;inset:0;z-index:6;
-  background:radial-gradient(ellipse at 50% 42%, transparent 42%, rgba(0,0,0,.68) 100%);
+.photo-bg{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background-color:#0b0b0d;
+  background-image:url('gallery-bg.jpg');
+  background-size:cover;
+  background-position:center center;
+  background-repeat:no-repeat;
 }
 
 /* =========================================================
-   스크롤 트랙 & 수평으로 흐르는 거대 전시 액자(세 액자 합친 크기)
+   스크롤 트랙 & 사진 속 기존 3개 액자 위치 위에 얹히는 거대 액자
    ========================================================= */
 .gallery-scroll{
   position:relative;z-index:10;
-  height:520vh; /* 스크롤 깊이: 5개 전시 패널을 차례로 통과 */
+  height:520vh;
 }
 .gallery-sticky{
   position:sticky;top:0;
   height:100vh;width:100%;
-  display:flex;align-items:center;
   overflow:hidden;
-  padding-bottom:7vh; /* 벤치와 겹치지 않도록 시선 위치 확보 */
 }
 .exhibit-track{
-  display:flex;align-items:center;
-  gap:clamp(48px,8vw,120px);
-  padding:0 max(6vw, 48px);
+  position:absolute;
+  /* 사진 속 3개 액자가 걸린 벽면 영역(상단 조명 아래 ~ 벤치 위)에 정확히 맞춤 */
+  top:15.5%;
+  height:55.5%;
+  left:0;
+  display:flex;align-items:stretch;
+  gap:clamp(40px, 7vw, 110px);
+  /* 첫 액자가 사진의 3개 액자 합친 중앙 영역(좌우 약 12% 여백)에 딱 들어오도록 설정 */
+  padding:0 12vw;
   will-change:transform;
 }
 
-/* 세 개의 포스터 액자를 합친 듯한 와이드 뮤지엄 프레임 */
+/* 사진 속 세 액자 합친 크기의 와이드 검은 액자 */
 .mega-frame{
   flex:0 0 auto;
-  width:min(86vw, 1180px);
-  min-height:min(68vh, 560px);
-  background:
-    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(210,174,98,.07), transparent 65%),
-    linear-gradient(180deg, #101014 0%, var(--frame-bg) 100%);
-  border:2px solid var(--frame-border);
+  width:76vw;
+  max-width:1240px;
+  height:100%;
+  background:linear-gradient(180deg, #111114 0%, #0b0b0e 100%);
+  border:6px solid #09090b;
   box-shadow:
-    inset 0 0 0 1px rgba(210,174,98,.18),
-    inset 0 1px 0 rgba(255,255,255,.08),
-    0 28px 70px rgba(0,0,0,.82),
-    0 0 40px rgba(0,0,0,.65);
-  padding:clamp(28px,4vw,48px) clamp(28px,4.5vw,56px);
+    inset 0 0 0 1px rgba(255,255,255,.07),
+    0 22px 45px rgba(0,0,0,.88),
+    0 4px 12px rgba(0,0,0,.9);
+  padding:clamp(22px, 3vh, 36px) clamp(26px, 3.6vw, 48px);
   position:relative;
   display:flex;flex-direction:column;justify-content:space-between;
-}
-/* 내부 매트 보드(액자 속 여백 라인) */
-.mega-frame::before{
-  content:"";position:absolute;inset:12px;
-  border:1px solid rgba(255,255,255,.05);
-  pointer-events:none;
+  overflow:hidden;
 }
 
 .frame-top{
   display:flex;justify-content:space-between;align-items:center;gap:16px;
-  padding-bottom:14px;
-  border-bottom:1px solid rgba(210,174,98,.2);
-  margin-bottom:24px;
-  font-family:var(--title);font-size:11px;letter-spacing:.26em;color:var(--gold);
+  padding-bottom:10px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  margin-bottom:14px;
+  font-family:var(--title);font-size:11px;letter-spacing:.24em;color:var(--gold);
+  flex-shrink:0;
 }
-.frame-top span:last-child{color:var(--text-dim);letter-spacing:.18em}
+.frame-top span:last-child{color:var(--text-dim);letter-spacing:.16em}
+
+.frame-body{
+  flex:1;
+  display:flex;flex-direction:column;justify-content:center;
+  min-height:0;
+}
 
 h2{
   font-family:var(--serif);font-weight:600;
-  font-size:clamp(28px,3.6vw,44px);
+  font-size:clamp(26px, 3.2vw, 40px);
   line-height:1.15;color:var(--ivory);
-  margin-bottom:14px;
+  margin-bottom:10px;
 }
 .kicker{
-  font-size:clamp(16px,2vw,21px);font-weight:500;
-  color:var(--ivory);margin-bottom:14px;
+  font-size:clamp(15px, 1.7vw, 19px);font-weight:500;
+  color:var(--ivory);margin-bottom:12px;
 }
 .kicker b{color:var(--gold-light);font-weight:600}
-p{color:var(--text-dim);font-size:14.5px;line-height:1.8}
+p{color:var(--text-dim);font-size:clamp(13px, 1.25vw, 14.5px);line-height:1.72}
 
-/* 1번 패널: HERO + INVITATION 통합 */
+/* 액자 01: HERO + INVITATION */
 .hero-invite-grid{
-  display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:center;
+  display:grid;grid-template-columns:.88fr 1.12fr;gap:32px;align-items:center;
 }
 .hero-col{
   text-align:center;
   padding-right:24px;
-  border-right:1px solid rgba(210,174,98,.2);
+  border-right:1px solid rgba(255,255,255,.1);
 }
 .hero-eyebrow{
-  font-family:var(--serif);font-size:13px;letter-spacing:.34em;
-  color:var(--gold);margin-bottom:14px;
+  font-family:var(--serif);font-size:12px;letter-spacing:.32em;
+  color:var(--gold);margin-bottom:10px;
 }
 .hero-title{
   display:block;margin:0 auto;
-  width:min(100%,340px);max-height:22vh;object-fit:contain;
-  filter:drop-shadow(0 0 24px rgba(240,216,145,.18));
+  width:min(100%,300px);max-height:18vh;object-fit:contain;
+  filter:drop-shadow(0 0 20px rgba(240,216,145,.15));
 }
 .hero-line{
-  width:1px;height:28px;margin:16px auto 12px;
+  width:1px;height:22px;margin:12px auto 10px;
   background:linear-gradient(180deg,var(--gold),transparent);
 }
-.hero-sub{font-size:15px;font-weight:500;color:var(--ivory);margin-bottom:20px}
-.invite-col p{margin-bottom:12px;font-size:14px;line-height:1.78}
+.hero-sub{font-size:14.5px;font-weight:500;color:var(--ivory);margin-bottom:16px}
+.invite-col p{margin-bottom:9px;font-size:clamp(12.5px, 1.15vw, 14px);line-height:1.68}
 .invite-col p:last-child{margin-bottom:0}
 
-/* 2번 패널: PROGRAM */
+/* 액자 02: PROGRAM */
 .program-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
-  margin-top:8px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+  margin-top:6px;
 }
 .prog-card{
   border-top:1px solid rgba(210,174,98,.35);
-  padding-top:18px;
-  display:flex;flex-direction:column;gap:8px;
+  padding-top:14px;
+  display:flex;flex-direction:column;gap:6px;
 }
 .prog-meta{
   display:flex;justify-content:space-between;align-items:baseline;
-  font-family:var(--title);font-size:12px;letter-spacing:.16em;
+  font-family:var(--title);font-size:11.5px;letter-spacing:.15em;
 }
 .prog-ch{color:var(--gold)}
 .prog-time{color:var(--gold-light)}
-.prog-card h3{font-size:18px;font-weight:600;color:var(--ivory)}
-.prog-card p{font-size:13.5px;line-height:1.7}
+.prog-card h3{font-size:17px;font-weight:600;color:var(--ivory)}
+.prog-card p{font-size:13px;line-height:1.65}
 
-/* 3번 패널: DRESS CODE */
+/* 액자 03: DRESS CODE */
 .dress-grid{
-  display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;
+  display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;
 }
-.swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .swatch{
-  height:170px;
-  border:1px solid rgba(210,174,98,.5);
-  box-shadow:0 14px 32px rgba(0,0,0,.55);
-  display:flex;align-items:flex-end;padding:14px;
-  font-family:var(--title);font-size:12px;letter-spacing:.2em;color:var(--ivory);
+  height:clamp(120px, 22vh, 190px);
+  border:1px solid rgba(210,174,98,.45);
+  display:flex;align-items:flex-end;padding:12px;
+  font-family:var(--title);font-size:11.5px;letter-spacing:.2em;color:var(--ivory);
 }
 .sw-black{background:linear-gradient(160deg,#1d1a26,#060508)}
 .sw-purple{background:linear-gradient(160deg,#3d2574,#211142)}
 
-/* 4번 패널: THE DETAILS */
+/* 액자 04: THE DETAILS */
 .details-grid{
-  display:grid;grid-template-columns:1fr 1.05fr;gap:32px;align-items:start;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;
 }
-.plan-list{border-top:1px solid rgba(210,174,98,.25)}
+.plan-list{border-top:1px solid rgba(255,255,255,.12)}
 .plan-row{
-  display:grid;grid-template-columns:118px 1fr;gap:14px;
-  padding:12px 0;border-bottom:1px solid rgba(210,174,98,.2);
-  font-size:14px;
+  display:grid;grid-template-columns:108px 1fr;gap:12px;
+  padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1);
+  font-size:13px;line-height:1.5;
 }
 .plan-row .k{
-  font-family:var(--title);font-size:11.5px;letter-spacing:.2em;color:var(--gold);
+  font-family:var(--title);font-size:11px;letter-spacing:.18em;color:var(--gold);
 }
 .plan-row .v{color:var(--ivory)}
 .plan-row .v a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-soft)}
-.plan-row .v small{display:block;margin-top:3px;font-size:12.5px;color:var(--text-dim)}
+.plan-row .v small{display:block;margin-top:2px;font-size:12px;color:var(--text-dim)}
 
 .map-wrap{
-  border:1px solid rgba(210,174,98,.4);
+  border:1px solid rgba(210,174,98,.35);
   overflow:hidden;background:#111;max-width:100%;
 }
 .map-wrap .root_daum_roughmap{max-width:100%!important}
 .map-wrap .cont{display:none!important}
 
-/* 5번 패널: RSVP & FOOTER */
+/* 액자 05: RSVP & FOOTER */
 .rsvp-box{
-  text-align:center;max-width:560px;margin:auto;padding:12px 0;
+  text-align:center;max-width:540px;margin:auto;
 }
-.rsvp-box .btn{margin-top:22px}
-.rsvp-note{margin-top:16px;font-size:12.5px;color:var(--text-dim)}
+.rsvp-box .btn{margin-top:18px}
+.rsvp-note{margin-top:12px;font-size:12px;color:var(--text-dim)}
 .frame-footer{
-  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
-  padding-top:18px;border-top:1px solid rgba(255,255,255,.08);
-  margin-top:20px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+  padding-top:12px;border-top:1px solid rgba(255,255,255,.1);
+  margin-top:12px;flex-shrink:0;
 }
-.footer-brand{display:flex;align-items:center;gap:12px}
-.footer-logo{height:34px;width:auto;opacity:.92}
-.footer-small{font-size:12px;letter-spacing:.12em;color:var(--text-dim)}
+.footer-brand{display:flex;align-items:center;gap:10px}
+.footer-logo{height:28px;width:auto;opacity:.92}
+.footer-small{font-size:11px;letter-spacing:.12em;color:var(--text-dim)}
 .insta-link{
-  font-size:13.5px;font-weight:500;color:var(--gold);text-decoration:none;
+  font-size:13px;font-weight:500;color:var(--gold);text-decoration:none;
   border-bottom:1px solid var(--gold-soft);padding-bottom:2px;
 }
 .insta-link:hover{color:var(--gold-light);border-bottom-color:var(--gold-light)}
@@ -334,13 +252,12 @@ p{color:var(--text-dim);font-size:14.5px;line-height:1.8}
 .btn{
   position:relative;z-index:1;
   display:inline-block;overflow:hidden;cursor:pointer;
-  width:180px;height:46px;line-height:44px;padding:0;
+  width:172px;height:42px;line-height:40px;padding:0;
   text-align:center;
   border:1px solid rgba(240,216,145,.58);
-  background:linear-gradient(180deg,rgba(240,216,145,.26),rgba(210,174,98,.12));
-  backdrop-filter:blur(8px);
+  background:linear-gradient(180deg,rgba(240,216,145,.24),rgba(210,174,98,.1));
   color:var(--gold-light);text-decoration:none;
-  font-family:var(--sans);font-weight:500;font-size:15px;letter-spacing:.06em;
+  font-family:var(--sans);font-weight:500;font-size:14.5px;letter-spacing:.06em;
   transition:color .45s var(--ease),transform .35s var(--ease),border-color .35s var(--ease);
 }
 .btn::before{
@@ -351,34 +268,32 @@ p{color:var(--text-dim);font-size:14.5px;line-height:1.8}
 .btn:hover,.btn:focus-visible{color:#09090b;outline:none;transform:translateY(-2px);border-color:var(--gold-light)}
 .btn:hover::before,.btn:focus-visible::before{transform:none}
 
-/* 하단 스크롤/진행 힌트 */
+/* 우측 하단 스크롤 안내 */
 .scroll-cue{
   position:fixed;right:24px;bottom:20px;z-index:50;
   font-family:var(--title);font-size:11px;letter-spacing:.22em;color:var(--text-dim);
-  background:rgba(12,12,15,.72);border:1px solid rgba(210,174,98,.25);
+  background:rgba(10,10,13,.75);border:1px solid rgba(255,255,255,.15);
   padding:8px 14px;backdrop-filter:blur(6px);
 }
 
 /* =========================================================
-   모바일 대응: 가로 오버플로우 방지 및 자연스러운 세로 스택
+   모바일 대응: 작은 화면에서는 자연스럽게 세로 스크롤 스택
    ========================================================= */
-@media (max-width:860px){
+@media (max-width:900px){
   .gallery-scroll{height:auto}
-  .gallery-sticky{position:relative;height:auto;overflow:visible;padding:36px 16px 84px}
+  .gallery-sticky{position:relative;height:auto;overflow:visible;padding:32px 16px 76px}
   .exhibit-track{
-    flex-direction:column;gap:28px;padding:0;
+    position:relative;top:auto;left:auto;height:auto;
+    flex-direction:column;gap:24px;padding:0;
     transform:none!important;
   }
-  .mega-frame{width:100%;min-height:auto;padding:24px 20px}
+  .mega-frame{width:100%;height:auto;padding:24px 20px}
   .hero-invite-grid,
   .program-grid,
   .dress-grid,
-  .details-grid{grid-template-columns:1fr;gap:24px}
-  .hero-col{padding-right:0;padding-bottom:20px;border-right:none;border-bottom:1px solid rgba(210,174,98,.2)}
+  .details-grid{grid-template-columns:1fr;gap:20px}
+  .hero-col{padding-right:0;padding-bottom:18px;border-right:none;border-bottom:1px solid rgba(255,255,255,.12)}
   .swatch{height:110px}
-  .bench{width:min(76vw,340px);height:50px;bottom:14px}
-  .bench-shadow{width:min(82vw,360px);bottom:10px}
-  .gallery-floor{height:90px}
 }
 </style>
 </head>
@@ -386,30 +301,10 @@ p{color:var(--text-dim);font-size:14.5px;line-height:1.8}
 <body>
 <div class="progress" id="progress"></div>
 
-<!-- 고정 갤러리 무대: 콘크리트 벽 + 레일 스포트라이트 + 중앙 벤치 -->
-<div class="gallery-stage" aria-hidden="true">
-  <div class="rail"></div>
-  <div class="spot" style="--x:24%">
-    <div class="spot-head"></div><div class="spot-lens"></div><div class="spot-beam"></div>
-  </div>
-  <div class="spot" style="--x:50%">
-    <div class="spot-head"></div><div class="spot-lens"></div><div class="spot-beam"></div>
-  </div>
-  <div class="spot" style="--x:76%">
-    <div class="spot-head"></div><div class="spot-lens"></div><div class="spot-beam"></div>
-  </div>
+<!-- 실제 갤러리 사진 그대로 배경에 고정 -->
+<div class="photo-bg" aria-hidden="true"></div>
 
-  <div class="gallery-floor"></div>
-  <div class="bench-shadow"></div>
-  <div class="bench">
-    <div class="bench-top"></div>
-    <div class="bench-leg left"></div>
-    <div class="bench-leg right"></div>
-  </div>
-  <div class="vignette"></div>
-</div>
-
-<!-- 세로 스크롤 → 거대 액자가 좌측으로 흐르며 다음 섹션이 이어짐 -->
+<!-- 사진 속 기존 액자 3개 위치에 얹힌 와이드 액자가 스크롤에 맞춰 옆으로 흐름 -->
 <main class="gallery-scroll" id="galleryScroll">
   <div class="gallery-sticky" id="gallerySticky">
     <div class="exhibit-track" id="exhibitTrack">
@@ -417,24 +312,26 @@ p{color:var(--text-dim);font-size:14.5px;line-height:1.8}
       <!-- 액자 01: HERO + THE INVITATION -->
       <article class="mega-frame" id="beginning">
         <div class="frame-top">
-          <span>GALLERY 01 · OPENING &amp; INVITATION</span>
+          <span>00:00 — OPENING &amp; INVITATION</span>
           <span>SUNGKYUNKWAN UNIVERSITY · GLOBALLEADER</span>
         </div>
-        <div class="hero-invite-grid">
-          <div class="hero-col">
-            <div class="hero-eyebrow">15TH ANNIVERSARY GALA</div>
-            <h1><img class="hero-title" src="gld-title.png" alt="GLD Annual Night"></h1>
-            <div class="hero-line"></div>
-            <div class="hero-sub">출범 15주년 글로벌리더학부의 밤 안내</div>
-            <a class="btn" href="#join">참석하기</a>
-          </div>
-          <div class="invite-col">
-            <h2>The Invitation</h2>
-            <p class="kicker"><b>졸업생과 재학생</b>이 만나는 시간 · 출범 15주년 글로벌리더학부의 밤</p>
-            <p>안녕하십니까, 성균관대학교 글로벌리더학부 제15대 학생회 끌림입니다.</p>
-            <p>어느덧 우리 성균관대학교 글로벌리더학부가 출범 15주년을 맞이하게 되었습니다. 그간 사회의 각 분야에서 학부의 위상을 높여주신 졸업생 선배님들과, 그 뒤를 잇기 위해 정진하는 재학생들이 한 자리에 모이는 연말 행사 &lt;글리의 밤&gt;에 여러분들을 모시고자 합니다.</p>
-            <p>이번 15주년 글리의 밤에서는 단순한 송년회, 안부 인사가 아닌 동문 상호 간, 동문과 재학생 간 교류와 네트워킹을 다지는 장으로 구성될 예정입니다.</p>
-            <p>각자의 자리에서 쌓아 온 이야기를 나누고, 서로의 오늘을 만나는 시간. 보다 특별해진 글로벌리더학부의 밤에 여러분을 초대합니다.</p>
+        <div class="frame-body">
+          <div class="hero-invite-grid">
+            <div class="hero-col">
+              <div class="hero-eyebrow">15TH ANNIVERSARY GALA</div>
+              <h1><img class="hero-title" src="gld-title.png" alt="GLD Annual Night"></h1>
+              <div class="hero-line"></div>
+              <div class="hero-sub">출범 15주년 글로벌리더학부의 밤 안내</div>
+              <a class="btn" href="#join">참석하기</a>
+            </div>
+            <div class="invite-col">
+              <h2>The Invitation</h2>
+              <p class="kicker"><b>졸업생과 재학생</b>이 만나는 시간 · 출범 15주년 글로벌리더학부의 밤</p>
+              <p>안녕하십니까, 성균관대학교 글로벌리더학부 제15대 학생회 끌림입니다.</p>
+              <p>어느덧 우리 성균관대학교 글로벌리더학부가 출범 15주년을 맞이하게 되었습니다. 그간 사회의 각 분야에서 학부의 위상을 높여주신 졸업생 선배님들과, 그 뒤를 잇기 위해 정진하는 재학생들이 한 자리에 모이는 연말 행사 &lt;글리의 밤&gt;에 여러분들을 모시고자 합니다.</p>
+              <p>이번 15주년 글리의 밤에서는 단순한 송년회, 안부 인사가 아닌 동문 상호 간, 동문과 재학생 간 교류와 네트워킹을 다지는 장으로 구성될 예정입니다.</p>
+              <p>각자의 자리에서 쌓아 온 이야기를 나누고, 서로의 오늘을 만나는 시간. 보다 특별해진 글로벌리더학부의 밤에 여러분을 초대합니다.</p>
+            </div>
           </div>
         </div>
       </article>
@@ -442,49 +339,51 @@ p{color:var(--text-dim);font-size:14.5px;line-height:1.8}
       <!-- 액자 02: THE PROGRAM -->
       <article class="mega-frame" id="chapters">
         <div class="frame-top">
-          <span>GALLERY 02 · THE PROGRAM</span>
+          <span>01 — THE PROGRAM</span>
           <span>2026.12.23 · 19:00 – 22:00</span>
         </div>
-        <div>
+        <div class="frame-body">
           <h2>The Program</h2>
           <p class="kicker">성균관대학교 글로벌리더학부 동문 행사</p>
+          <div class="program-grid">
+            <div class="prog-card">
+              <div class="prog-meta"><span class="prog-ch">CHAPTER 01</span><span class="prog-time">19:00 – 19:40</span></div>
+              <h3>공식 행사</h3>
+              <p>개회사 및 교수님 축사를 시작으로, 올해 학생회 주요 사업 보고 및 동문회 출범 안내, 학부의 발자취를 담은 아카이브 영상 상영 순으로 진행. 1부 행사의 마지막 순서로 럭키드로우(경품 추첨) 진행</p>
+            </div>
+            <div class="prog-card">
+              <div class="prog-meta"><span class="prog-ch">CHAPTER 02</span><span class="prog-time">19:50 – 20:30</span></div>
+              <h3>케이터링 리셉션</h3>
+              <p>풍성한 식사와 함께 자유롭게 소통하는 네트워킹 시간</p>
+            </div>
+            <div class="prog-card">
+              <div class="prog-meta"><span class="prog-ch">CHAPTER 03</span><span class="prog-time">20:40 – 22:00</span></div>
+              <h3>교류 행사</h3>
+              <p>선후배 간의 활발한 교류와 소통을 위한 참여형 네트워킹 시간. 두 번째 럭키드로우 및 학생회장단 퇴임사 취임사</p>
+            </div>
+          </div>
+          <p style="font-size:12px;margin-top:14px">당일 진행 상황에 따라 행사 종료 시간이 변동될 수 있습니다.</p>
         </div>
-        <div class="program-grid">
-          <div class="prog-card">
-            <div class="prog-meta"><span class="prog-ch">CHAPTER 01</span><span class="prog-time">19:00 – 19:40</span></div>
-            <h3>공식 행사</h3>
-            <p>개회사 및 교수님 축사를 시작으로, 올해 학생회 주요 사업 보고 및 동문회 출범 안내, 학부의 발자취를 담은 아카이브 영상 상영 순으로 진행. 1부 행사의 마지막 순서로 럭키드로우(경품 추첨) 진행</p>
-          </div>
-          <div class="prog-card">
-            <div class="prog-meta"><span class="prog-ch">CHAPTER 02</span><span class="prog-time">19:50 – 20:30</span></div>
-            <h3>케이터링 리셉션</h3>
-            <p>풍성한 식사와 함께 자유롭게 소통하는 네트워킹 시간</p>
-          </div>
-          <div class="prog-card">
-            <div class="prog-meta"><span class="prog-ch">CHAPTER 03</span><span class="prog-time">20:40 – 22:00</span></div>
-            <h3>교류 행사</h3>
-            <p>선후배 간의 활발한 교류와 소통을 위한 참여형 네트워킹 시간. 두 번째 럭키드로우 및 학생회장단 퇴임사 취임사</p>
-          </div>
-        </div>
-        <p style="font-size:12.5px;margin-top:16px">당일 진행 상황에 따라 행사 종료 시간이 변동될 수 있습니다.</p>
       </article>
 
       <!-- 액자 03: DRESS CODE -->
       <article class="mega-frame" id="dresscode">
         <div class="frame-top">
-          <span>GALLERY 03 · DRESS CODE</span>
+          <span>02 — DRESS CODE</span>
           <span>PALETTE SPECIFICATION</span>
         </div>
-        <div class="dress-grid">
-          <div>
-            <h2>Dress Code</h2>
-            <p class="kicker"><b>Black &amp; Deep Purple</b></p>
-            <p>어두운 갤러리 조명과 어우러지는 블랙과 딥퍼플 컬러로 그날의 무드를 함께 완성해 주세요.</p>
-          </div>
-          <div>
-            <div class="swatches">
-              <div class="swatch sw-black">BLACK</div>
-              <div class="swatch sw-purple">DEEP PURPLE</div>
+        <div class="frame-body">
+          <div class="dress-grid">
+            <div>
+              <h2>Dress Code</h2>
+              <p class="kicker"><b>Black &amp; Deep Purple</b></p>
+              <p>어두운 갤러리 조명과 어우러지는 블랙과 딥퍼플 컬러로 그날의 무드를 함께 완성해 주세요.</p>
+            </div>
+            <div>
+              <div class="swatches">
+                <div class="swatch sw-black">BLACK</div>
+                <div class="swatch sw-purple">DEEP PURPLE</div>
+              </div>
             </div>
           </div>
         </div>
@@ -493,46 +392,50 @@ p{color:var(--text-dim);font-size:14.5px;line-height:1.8}
       <!-- 액자 04: THE DETAILS -->
       <article class="mega-frame" id="plan">
         <div class="frame-top">
-          <span>GALLERY 04 · THE DETAILS</span>
+          <span>03 — THE DETAILS</span>
           <span>VENUE &amp; ACCESS</span>
         </div>
-        <h2>The Details</h2>
-        <div class="details-grid">
-          <div class="plan-list">
-            <div class="plan-row"><span class="k">DATE</span><span class="v">2026년 12월 23일 수요일</span></div>
-            <div class="plan-row"><span class="k">TIME</span><span class="v">19:00 - 22:00</span></div>
-            <div class="plan-row">
-              <span class="k">VENUE</span>
-              <span class="v">성균관대학교 인문사회과학캠퍼스 600주년기념관 5층 조병두홀 (<a href="https://place.map.kakao.com/24633581" target="_blank" rel="noopener noreferrer">지도 보기</a>)</span>
+        <div class="frame-body">
+          <div class="details-grid">
+            <div>
+              <h2 style="margin-bottom:8px">The Details</h2>
+              <div class="plan-list">
+                <div class="plan-row"><span class="k">DATE</span><span class="v">2026년 12월 23일 수요일</span></div>
+                <div class="plan-row"><span class="k">TIME</span><span class="v">19:00 - 22:00</span></div>
+                <div class="plan-row">
+                  <span class="k">VENUE</span>
+                  <span class="v">성균관대학교 인문사회과학캠퍼스 600주년기념관 5층 조병두홀 (<a href="https://place.map.kakao.com/24633581" target="_blank" rel="noopener noreferrer">지도 보기</a>)</span>
+                </div>
+                <div class="plan-row">
+                  <span class="k">PARKING</span>
+                  <span class="v">600주년기념관 지하주차장 이용<small>주차권이 제공됩니다.</small></span>
+                </div>
+                <div class="plan-row"><span class="k">DRESS CODE</span><span class="v">Black &amp; Deep Purple</span></div>
+                <div class="plan-row">
+                  <span class="k">AFTER PARTY</span>
+                  <span class="v">느린마을 양조장 대학로점 (<a href="https://map.kakao.com/link/search/%EB%8A%90%EB%A6%B0%EB%A7%88%EC%9D%84%20%EC%96%91%EC%A1%B0%EC%9E%A5%20%EB%8C%80%ED%95%99%EB%A1%9C%EC%A0%90" target="_blank" rel="noopener noreferrer">지도 보기</a>)<small>회식은 자율 참석입니다. 부담 없이 편하게 결정해 주세요.</small></span>
+                </div>
+              </div>
             </div>
-            <div class="plan-row">
-              <span class="k">PARKING</span>
-              <span class="v">600주년기념관 지하주차장 이용<small>주차권이 제공됩니다.</small></span>
-            </div>
-            <div class="plan-row"><span class="k">DRESS CODE</span><span class="v">Black &amp; Deep Purple</span></div>
-            <div class="plan-row">
-              <span class="k">AFTER PARTY</span>
-              <span class="v">느린마을 양조장 대학로점 (<a href="https://map.kakao.com/link/search/%EB%8A%90%EB%A6%B0%EB%A7%88%EC%9D%84%20%EC%96%91%EC%A1%B0%EC%9E%A5%20%EB%8C%80%ED%95%99%EB%A1%9C%EC%A0%90" target="_blank" rel="noopener noreferrer">지도 보기</a>)<small>회식은 자율 참석입니다. 부담 없이 편하게 결정해 주세요.</small></span>
-            </div>
-          </div>
 
-          <div class="map-wrap">
-            <div id="daumRoughmapContainer1794376952224" class="root_daum_roughmap root_daum_roughmap_landing"></div>
-            <script charset="UTF-8" class="daum_roughmap_loader_script" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
-            <script charset="UTF-8">
-              (function(){
-                var box = document.getElementById('daumRoughmapContainer1794376952224').parentNode;
-                var w = Math.min(520, box.clientWidth || 460);
-                var h = w < 420 ? 220 : 280;
-                box.style.height = (h + 2) + 'px';
-                new daum.roughmap.Lander({
-                  "timestamp" : "1794376952224",
-                  "key" : "4tm4fypvzvv",
-                  "mapWidth" : String(w),
-                  "mapHeight" : String(h)
-                }).render();
-              })();
-            </script>
+            <div class="map-wrap">
+              <div id="daumRoughmapContainer1794376952224" class="root_daum_roughmap root_daum_roughmap_landing"></div>
+              <script charset="UTF-8" class="daum_roughmap_loader_script" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
+              <script charset="UTF-8">
+                (function(){
+                  var box = document.getElementById('daumRoughmapContainer1794376952224').parentNode;
+                  var w = Math.min(480, box.clientWidth || 440);
+                  var h = w < 400 ? 190 : 230;
+                  box.style.height = (h + 2) + 'px';
+                  new daum.roughmap.Lander({
+                    "timestamp" : "1794376952224",
+                    "key" : "4tm4fypvzvv",
+                    "mapWidth" : String(w),
+                    "mapHeight" : String(h)
+                  }).render();
+                })();
+              </script>
+            </div>
           </div>
         </div>
       </article>
@@ -540,15 +443,17 @@ p{color:var(--text-dim);font-size:14.5px;line-height:1.8}
       <!-- 액자 05: RSVP & FOOTER -->
       <article class="mega-frame" id="join">
         <div class="frame-top">
-          <span>GALLERY 05 · RSVP &amp; FINALE</span>
+          <span>04 — RSVP &amp; FINALE</span>
           <span>GLD 15TH ANNIVERSARY</span>
         </div>
-        <div class="rsvp-box">
-          <p class="hero-eyebrow" style="margin-bottom:8px">RSVP</p>
-          <h2>GLD 15th Anniversary</h2>
-          <p>12월 23일 글로벌리더학부의 밤에서 만나요.</p>
-          <a class="btn" href="https://forms.gle/gJevdEoDQZoAzVLM9" target="_blank" rel="noopener noreferrer">참석하기</a>
-          <p class="rsvp-note">재학생과 졸업생의 신청폼이 동일합니다.</p>
+        <div class="frame-body">
+          <div class="rsvp-box">
+            <p class="hero-eyebrow" style="margin-bottom:6px">RSVP</p>
+            <h2>GLD 15th Anniversary</h2>
+            <p>12월 23일 글로벌리더학부의 밤에서 만나요.</p>
+            <a class="btn" href="https://forms.gle/gJevdEoDQZoAzVLM9" target="_blank" rel="noopener noreferrer">참석하기</a>
+            <p class="rsvp-note">재학생과 졸업생의 신청폼이 동일합니다.</p>
+          </div>
         </div>
         <div class="frame-footer">
           <div class="footer-brand">
@@ -563,7 +468,7 @@ p{color:var(--text-dim);font-size:14.5px;line-height:1.8}
   </div>
 </main>
 
-<div class="scroll-cue" id="scrollCue">SCROLL →</div>
+<div class="scroll-cue" id="scrollCue">01 / 05 · SCROLL →</div>
 
 <script>
 (function(){
@@ -579,7 +484,7 @@ p{color:var(--text-dim);font-size:14.5px;line-height:1.8}
     var docH = document.documentElement.scrollHeight - window.innerHeight;
     bar.style.transform = 'scaleX(' + (docH > 0 ? Math.min(1, Math.max(0, y / docH)) : 0) + ')';
 
-    if(reduce || window.innerWidth <= 860){
+    if(reduce || window.innerWidth <= 900){
       track.style.transform = 'none';
       if(cue) cue.textContent = 'SCROLL ↓';
       return;
