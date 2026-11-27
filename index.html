@@ -68,6 +68,9 @@ body{
   overflow-x:hidden;
 }
 
+/* 눈 내리는 효과 (조명 무대 위, 글자 뒤) */
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+
 /* 화면 전체를 비추는 고정 조명 무대 위에 내용이 올라감 */
 .hero,main,footer{position:relative;z-index:2}
 
@@ -178,7 +181,6 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
 .wash{position:absolute;top:0;bottom:0;width:40%}
 .wash.l{left:0;background:linear-gradient(90deg,rgba(120,80,200,.24),transparent)}
 .wash.r{right:0;background:linear-gradient(270deg,rgba(120,80,200,.24),transparent)}
-#dust{position:absolute;inset:0;width:100%;height:100%}
 
 /* =========================================================
    1. HERO (첫 화면 글자 크기는 그대로)
@@ -417,7 +419,6 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
     <i class="lamp" style="--x:50%"></i>
     <i class="cone" style="--x:50%;--w:1100px"></i>
     <i class="pool" style="--x:50%;--w:900px"></i>
-    <canvas id="dust"></canvas>
   </div>
 
   <!-- 장면 1 : 좌우 사이드 상단 조명 -->
@@ -439,6 +440,9 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 
   <div class="vignette"></div>
 </div>
+
+<!-- 눈 내리는 효과: 첫 화면부터 계속 내리고, 마지막 페이지에서는 아래에 쌓임 -->
+<canvas id="snow" aria-hidden="true"></canvas>
 
 <!-- =========================================================
      1. HERO
@@ -623,6 +627,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 <script>
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var snowPile = false;   /* 마지막 페이지에 있으면 true → 눈이 쌓임 */
 
   /* 1) 오프닝: 조명이 부드럽게 켜짐 */
   requestAnimationFrame(function(){
@@ -665,6 +670,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   /* 3-2) 스크롤 위치에 따라 전시실(배경 장면) 교체 */
   var scenes = document.querySelectorAll('.scene');
   function setScene(n){
+    snowPile = (String(n) === '2');
     scenes.forEach(function(sc){
       sc.classList.toggle('active', sc.getAttribute('data-scene') === String(n));
     });
@@ -678,42 +684,107 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
     document.querySelectorAll('[data-room]').forEach(function(el){ so.observe(el); });
   }
 
-  /* 4) 빛줄기 속에 떠다니는 먼지 입자 */
-  var cv = document.getElementById('dust');
+  /* 4) 눈 내리는 효과 — 첫 화면부터 계속 내리고, 마지막 페이지에서는 바닥에 쌓임 */
+  var cv = document.getElementById('snow');
   if(!cv || reduce) return;
-  var ctx = cv.getContext('2d'), W, H, dots = [];
-  function size(){
-    W = cv.width  = cv.offsetWidth;
-    H = cv.height = cv.offsetHeight;
+  var ctx = cv.getContext('2d');
+  var MAX_PILE = 44;      /* 쌓이는 눈의 최대 높이(px) — 키우면 더 많이 쌓임 */
+  var CW = 6;             /* 쌓인 눈 계산 단위(가로 px) */
+  var W = 0, H = 0, cols = 0, heights = [], flakes = [];
+
+  function makeFlake(initial){
+    var r = Math.random()*2.2 + 0.8;
+    return {
+      x: Math.random()*W,
+      y: initial ? Math.random()*H : -10 - Math.random()*60,
+      r: r,
+      vy: 22 + r*16 + Math.random()*14,   /* 낙하 속도(px/초) */
+      amp: 8 + Math.random()*22,           /* 좌우로 흔들리는 폭 */
+      ph: Math.random()*6.283,
+      fq: 0.4 + Math.random()*0.8,
+      a: 0.35 + Math.random()*0.5
+    };
   }
-  size(); window.addEventListener('resize', size);
-  for(var i=0;i<70;i++){
-    dots.push({
-      x: Math.random(), y: Math.random(),
-      r: Math.random()*1.4+.3,
-      vy: Math.random()*.00022+.00006,
-      vx: (Math.random()-.5)*.00012,
-      a: Math.random()*.5+.2
-    });
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var newW = window.innerWidth, newH = window.innerHeight;
+    var widthChanged = (newW !== W);
+    W = newW; H = newH;
+    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    if(widthChanged || !flakes.length){
+      cols = Math.ceil(W/CW) + 1;
+      heights = []; for(var i=0;i<cols;i++) heights.push(0);
+      var n = Math.round(Math.min(150, Math.max(60, W/9)));   /* 눈송이 개수 */
+      flakes = []; for(var j=0;j<n;j++) flakes.push(makeFlake(true));
+    }
   }
-  function draw(){
+  resize();
+  window.addEventListener('resize', resize);
+
+  function addSnow(ci){
+    for(var k=-8;k<=8;k++){
+      var idx = ci + k;
+      if(idx < 0 || idx >= cols) continue;
+      heights[idx] = Math.min(MAX_PILE, heights[idx] + 2.2*Math.exp(-(k*k)/26));
+    }
+  }
+
+  var last = performance.now(), t = 0;
+  function frame(now){
+    var dt = Math.min(0.05, (now - last)/1000); last = now; t += dt;
     ctx.clearRect(0,0,W,H);
-    dots.forEach(function(d){
-      d.y += d.vy; d.x += d.vx;
-      if(d.y > 1){ d.y = 0; d.x = Math.random(); }
-      var spread = 0.04 + d.y*0.36;
-      var dx = Math.abs(d.x - .5);
-      if(dx < spread){
-        var fade = 1 - dx/spread;
-        ctx.beginPath();
-        ctx.arc(d.x*W, d.y*H, d.r, 0, 6.283);
-        ctx.fillStyle = 'rgba(255,240,205,' + (d.a*fade*.9) + ')';
-        ctx.fill();
+
+    /* 눈송이 */
+    for(var i=0;i<flakes.length;i++){
+      var f = flakes[i];
+      f.y += f.vy * dt * (snowPile ? 1.15 : 1);
+      var x = f.x + Math.sin(t*f.fq + f.ph)*f.amp;
+      if(snowPile){
+        var ci = Math.max(0, Math.min(cols-1, Math.floor(x/CW)));
+        if(f.y >= H - heights[ci] - f.r){ addSnow(ci); flakes[i] = makeFlake(false); continue; }
       }
-    });
-    requestAnimationFrame(draw);
+      if(f.y > H + 10){ flakes[i] = makeFlake(false); continue; }
+      ctx.beginPath();
+      ctx.arc(x, f.y, f.r, 0, 6.283);
+      ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
+      ctx.fill();
+    }
+
+    /* 쌓인 눈: 마지막 페이지에서는 늘어나고, 벗어나면 서서히 녹음 */
+    var maxH = 0;
+    if(!snowPile){
+      for(var m=0;m<cols;m++) heights[m] = Math.max(0, heights[m] - 14*dt);
+    }
+    var copy = heights.slice();
+    var s = Math.min(1, dt*6);
+    for(var c=0;c<cols;c++){
+      var l = copy[Math.max(0,c-1)], r2 = copy[Math.min(cols-1,c+1)];
+      heights[c] = copy[c] + ((l + r2)/2 - copy[c])*s;
+      if(heights[c] > maxH) maxH = heights[c];
+    }
+    if(maxH > 0.5){
+      var g = ctx.createLinearGradient(0, H - MAX_PILE, 0, H);
+      g.addColorStop(0, 'rgba(246,249,255,.96)');
+      g.addColorStop(1, 'rgba(205,216,242,.98)');
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      var px = 0, py = H - heights[0];
+      ctx.lineTo(px, py);
+      for(var q=1;q<cols;q++){
+        var xx = q*CW, yy = H - heights[q];
+        ctx.quadraticCurveTo(px, py, (px+xx)/2, (py+yy)/2);
+        px = xx; py = yy;
+      }
+      ctx.lineTo(px, py);
+      ctx.lineTo(W + CW, H);
+      ctx.closePath();
+      ctx.fillStyle = g;
+      ctx.fill();
+    }
+    requestAnimationFrame(frame);
   }
-  draw();
+  requestAnimationFrame(frame);
 })();
 </script>
 
