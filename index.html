@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#06050a">
 <meta name="description" content="출범 15주년 글로벌리더학부의 밤 | 2026.12.23(수) 19:00 · 600주년기념관 5층 조병두홀">
-
+ 
 <!-- 링크 미리보기(카카오톡·문자·SNS 썸네일) 설정
      ★ 아래 "https://여기에-본인주소.vercel.app" 부분을 실제 Vercel 주소로 바꾸세요 (og-image.jpg 파일도 같이 올려야 합니다) -->
 <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="gld-logo.png">
 <title>GLD ANNUAL NIGHT</title>
-
+ 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -27,10 +27,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <!-- 한글/본문: Pretendard -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-
+ 
 <!-- JS가 켜져 있을 때만 '숨김 → 등장' 효과 적용 (JS가 꺼져도 내용은 보이게) -->
 <script>document.documentElement.classList.add('js');</script>
-
+ 
 <style>
 /* =========================================================
    디자인 토큰 (색상/폰트는 여기서 한 번에 수정)
@@ -67,12 +67,12 @@ body{
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-
+ 
 /* 화면 전체를 비추는 고정 조명 무대 위에 내용이 올라감 */
 .hero,main,footer{position:relative;z-index:2}
-
+ 
 section{padding:130px 24px;max-width:960px;margin:0 auto;position:relative}
-
+ 
 /* 라벨: 숫자가 깨지지 않도록 Cinzel 사용 */
 .label,.ch-label,.plan-item .k{
   font-family:var(--title);
@@ -90,7 +90,7 @@ h2{
   margin-bottom:28px;
 }
 p{color:var(--text-dim);font-size:15px;max-width:640px}
-
+ 
 /* 상단 스크롤 진행 바 */
 .progress{
   position:fixed;top:0;left:0;height:3px;width:100%;
@@ -98,7 +98,7 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
   transform-origin:0 50%;transform:scaleX(0);
   z-index:50;
 }
-
+ 
 /* =========================================================
    STAGE — 스크롤할 때마다 전시장(방)의 조명 연출이 바뀜
    각 .scene 이 하나의 전시실이고, 섹션에 도달하면 부드럽게 교체됨
@@ -123,11 +123,11 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
   position:absolute;inset:0;z-index:5;
   background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(0,0,0,.75) 100%);
 }
-
+ 
 /* 전시실(장면) 하나 */
 .scene{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
 .scene.active{opacity:1}
-
+ 
 /* 조명 기구 */
 .lamp{
   position:absolute;top:3px;left:var(--x,50%);
@@ -179,9 +179,9 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
 .wash.l{left:0;background:linear-gradient(90deg,rgba(120,80,200,.24),transparent)}
 .wash.r{right:0;background:linear-gradient(270deg,rgba(120,80,200,.24),transparent)}
 #dust{position:absolute;inset:0;width:100%;height:100%}
-
+ 
 /* =========================================================
-1. HERO (첫 화면 글자 크기는 그대로)
+   1. HERO (첫 화면 글자 크기는 그대로)
    ========================================================= */
 .hero{
   height:100vh;min-height:660px;
@@ -209,7 +209,11 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
   width:min(74vw,600px);height:auto;max-height:40vh;object-fit:contain;
   filter:drop-shadow(0 0 28px rgba(235,230,255,.22));
 }
-.hero-sub{margin-top:34px;font-size:17px;font-weight:500;letter-spacing:.06em;color:var(--text)}
+.hero-line{
+  width:1px;height:44px;margin:22px auto 14px;
+  background:linear-gradient(180deg,var(--gold),transparent);
+}
+.hero-sub{font-size:17px;font-weight:500;letter-spacing:.06em;color:var(--text)}
 .hero-cta{margin-top:32px}
 .scroll-hint{
   position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;
@@ -217,9 +221,9 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
 }
 .scroll-hint::after{
   content:"";display:block;width:1px;height:34px;margin:10px auto 0;
-  background:transparent;
+  background:linear-gradient(180deg,var(--gold),transparent);
 }
-
+ 
 /* ---- 오프닝: 부드럽게 켜지기만 함 (깜박임 없음) ---- */
 .js .hero-content,.js .hero-top,.js .scroll-hint{opacity:0}
 .scene-hero .lamp::after{opacity:0}
@@ -230,7 +234,7 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
 .is-lit .hero-content{animation:fadeIn 1.8s var(--ease) 1.5s forwards}
 .is-lit .hero-top,.is-lit .scroll-hint{animation:fadeIn 1.4s ease 2.6s forwards}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-
+ 
 /* =========================================================
    스크롤 등장 효과
    ========================================================= */
@@ -242,13 +246,13 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
   transition-delay:var(--d,0s);
 }
 .js .reveal.in{opacity:1;transform:none;filter:none}
-
+ 
 .draw{display:block;height:1px;background:var(--gold);width:0;margin:0 0 32px;
   transition:width 1.2s var(--ease) .1s}
 .draw.in{width:56px}
-
+ 
 /* =========================================================
-2. The Invitation
+   2. The Invitation
    ========================================================= */
 #beginning .invite-tag{
   font-size:clamp(20px,3.4vw,27px);font-weight:500;line-height:1.5;
@@ -259,9 +263,9 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
 /* 본문 문단 */
 .invite-body p{line-height:1.95;margin-bottom:18px}
 .invite-body p:last-child{margin-bottom:0}
-
+ 
 /* =========================================================
-3. The Program
+   3. The Program
    ========================================================= */
 .chapter{padding:32px 0;border-top:1px solid rgba(210,174,98,.25)}
 .chapter:last-of-type{border-bottom:1px solid rgba(210,174,98,.25)}
@@ -270,9 +274,9 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
 .chapter h3{font-weight:500;font-size:19px;color:var(--ivory);margin-bottom:6px}
 .chapter p{font-size:14px}
 .chapters-note{margin-top:28px;font-size:13px}
-
+ 
 /* =========================================================
-4. Dress Code
+   4. Dress Code
    ========================================================= */
 .swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:36px 0 12px}
 .swatch{height:120px;border:1px solid rgba(210,174,98,.55);box-shadow:0 10px 30px rgba(0,0,0,.45)}
@@ -289,9 +293,9 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
 }
 .dress-card .label{margin-bottom:12px}
 .dress-card p{font-size:14px}
-
+ 
 /* =========================================================
-5. The Details
+   5. The Details
    ========================================================= */
 .plan-item{
   display:grid;grid-template-columns:160px 1fr;gap:24px;
@@ -306,9 +310,9 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
 /* 지도 아래에 붙는 장소 정보(주소·전화·교통 등)는 숨김 */
 .map-wrap .cont{display:none!important}
 .plan-item .v small{display:block;margin-top:6px;font-size:13px;font-weight:400;color:var(--text-dim)}
-
+ 
 /* =========================================================
-6. Be part of the evening (CTA)
+   6. Be part of the evening (CTA)
    ========================================================= */
 .cta{text-align:center;max-width:none}
 #join{padding:90px 24px 24px}
@@ -357,7 +361,7 @@ p{color:var(--text-dim);font-size:15px;max-width:640px}
 .btn:hover::before,.btn:focus-visible::before{transform:none}
 .btn:active{transform:translateY(0)}
 .cta .note{margin:22px auto 0;font-size:12px}
-
+ 
 /* =========================================================
    Footer (구분선 없음)
    ========================================================= */
@@ -373,7 +377,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   transition:border-color .4s var(--ease),color .4s var(--ease);
 }
 .insta-link:hover,.insta-link:focus-visible{color:var(--gold-light);border-bottom-color:var(--gold-light);outline:none}
-
+ 
 @media (max-width:600px){
   section{padding:90px 20px}
   .plan-item{grid-template-columns:1fr;gap:6px}
@@ -381,7 +385,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   .hero-top{font-size:min(10px,2.7vw);letter-spacing:.16em}
   .btn{width:min(180px,100%)}
 }
-
+ 
 /* 움직임 줄이기 설정 존중 */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -393,10 +397,10 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 }
 </style>
 </head>
-
+ 
 <body>
 <div class="progress" id="progress"></div>
-
+ 
 <!-- =========================================================
      STAGE: 조명 장면은 3개뿐 (통일감 있게)
        장면 0 · 첫 화면            : 중앙 위에서 비추는 단독 조명
@@ -407,7 +411,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 <div class="stage" aria-hidden="true">
   <div class="track"></div>
   <div class="floor"></div>
-
+ 
   <!-- 장면 0 -->
   <div class="scene scene-hero active" data-scene="0">
     <i class="lamp" style="--x:50%"></i>
@@ -415,7 +419,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
     <i class="pool" style="--x:50%;--w:900px"></i>
     <canvas id="dust"></canvas>
   </div>
-
+ 
   <!-- 장면 1 : 좌우 사이드 상단 조명 -->
   <div class="scene" data-scene="1">
     <i class="lamp" style="--x:7%;--rot:-30deg"></i>
@@ -425,48 +429,49 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
     <i class="pool" style="--x:30%;--w:520px;--o:.35"></i>
     <i class="pool" style="--x:70%;--w:520px;--o:.35"></i>
   </div>
-
+ 
   <!-- 장면 2 : 마지막 페이지 -->
   <div class="scene" data-scene="2">
     <i class="lamp" style="--x:50%"></i>
     <i class="cone" style="--x:50%;--w:1000px;--o:.65"></i>
     <i class="pool" style="--x:50%;--w:1100px;--o:.85"></i>
   </div>
-
+ 
   <div class="vignette"></div>
 </div>
-
+ 
 <!-- =========================================================
-1. HERO
+     1. HERO
      ========================================================= -->
 <header class="hero" id="hero" data-room="0">
   <div class="hero-top">SUNGKYUNKWAN UNIVERSITY · GLOBALLEADER</div> <!-- ★ 임시 문구: 위 영어 글자를 직접 고치세요 -->
-
+ 
   <div class="hero-parallax" id="heroContent">
     <div class="hero-content">
       <!-- 제목 이미지: gld-title.png 파일이 index.html과 같은 폴더에 있어야 합니다 -->
       <h1><img class="hero-title" src="gld-title.png" alt="GLD Annual Night"></h1>
+      <div class="hero-line"></div>
       <div class="hero-sub">출범 15주년 글로벌리더학부의 밤 안내</div> <!-- ★ 임시 문구 -->
       <!-- 누르면 맨 아래 참석하기 페이지(#join)로 이동 -->
       <div class="hero-cta"><a class="btn btn-primary" href="#join">참석하기</a></div>
     </div>
   </div>
-
+ 
   <div class="scroll-hint">SCROLL</div>
 </header>
-
+ 
 <main>
-
+ 
 <!-- =========================================================
-2. The Invitation
+     2. The Invitation
      ========================================================= -->
 <section id="beginning" data-room="1">
   <h2 class="reveal" style="--d:.1s">The Invitation</h2>
   <span class="draw"></span>
   <!-- 행사 성격(졸업생·재학생이 만나는 자리)을 강조하는 큰 문구 (본문보다 큼) -->
-  <p class="invite-tag reveal" style="--d:.2s">출범 15주년 글로벌리더학부의 밤</p>
-  <p class="sub reveal" style="--d:.3s">졸업생과 재학생이 만나는 시간</p>
-
+  <p class="invite-tag reveal" style="--d:.2s">졸업생과 재학생이 만나는 시간</p>
+  <p class="sub reveal" style="--d:.3s">출범 15주년 글로벌리더학부의 밤</p>
+ 
   <!-- 본문: 문단별로 나눔 (문단을 고치거나 추가하려면 <p> 한 줄 단위로 수정하세요) -->
   <div class="invite-body">
     <p class="reveal" style="--d:.4s">안녕하십니까, 성균관대학교 글로벌리더학부 제15대 학생회 끌림입니다.</p>
@@ -475,15 +480,15 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
     <p class="reveal" style="--d:.7s">각자의 자리에서 쌓아 온 이야기를 나누고, 서로의 오늘을 만나는 시간. 보다 특별해진 글로벌리더학부의 밤에 여러분을 초대합니다.</p>
   </div>
 </section>
-
-
+ 
+ 
 <!-- =========================================================
-3. The Program
+     3. The Program
      ========================================================= -->
 <section id="chapters" data-room="1">
   <h2 class="reveal" style="--d:.1s">The Program</h2>
   <p class="reveal" style="--d:.2s;margin-bottom:40px">성균관대학교 글로벌리더학부 동문 행사</p>
-
+ 
   <div class="chapter reveal">
     <div class="ch-head"><span class="ch-label">CHAPTER 01</span><span class="ch-time">19:00 – 19:40</span></div> <!-- ★ 오른쪽 시간을 직접 고치세요 -->
     <h3>공식 행사</h3>
@@ -499,18 +504,18 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
     <h3>교류 행사</h3>
     <p>선후배 간의 활발한 교류와 소통을 위한 참여형 네트워킹 시간. 두 번째 럭키드로우 및 학생회장단 퇴임사 취임사</p>
   </div>
-
+ 
   <p class="chapters-note reveal">당일 진행 상황에 따라 행사 종료 시간이 변동될 수 있습니다.</p>
 </section>
-
-
+ 
+ 
 <!-- =========================================================
-4. Dress Code
+     4. Dress Code
      ========================================================= -->
 <section id="dresscode" data-room="1">
   <h2 class="reveal" style="--d:.1s">Dress Code</h2>
   <p class="reveal" style="--d:.2s">Black & Deep Purple</p>
-
+ 
   <div class="swatches">
     <div class="swatch sw-black reveal"></div>
     <div class="swatch sw-purple reveal" style="--d:.2s"></div>
@@ -520,14 +525,14 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
     <span>DEEP PURPLE</span>
   </div>
 </section>
-
-
+ 
+ 
 <!-- =========================================================
-5. The Details
+     5. The Details
      ========================================================= -->
 <section id="plan" data-room="1">
   <h2 class="reveal" style="--d:.1s">The Details</h2>
-
+ 
   <div class="plan-item reveal">
     <span class="k">DATE</span>
     <span class="v">2026년 12월 23일 수요일</span>
@@ -573,36 +578,36 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   </div>
   <div class="plan-item reveal" style="--d:.5s">
     <span class="k">AFTER PARTY</span>
-    <span class="v">느린마을 양조장 대학로점 (<a href="https://map.kakao.com/link/search/%EB%8A%90%EB%A6%B0%EB%A7%88%EC%9A%B8%20%EC%96%91%EC%A1%B0%EC%9E%A5%20%EB%8C%80%ED%95%99%EB%A1%9C%EC%A0%90" target="_blank" rel="noopener noreferrer">지도 보기</a>) <!-- ★ 카카오맵 검색 링크입니다. 장소 상세 페이지 링크(place.map.kakao.com/숫자)로 바꾸면 더 정확합니다 -->
+    <span class="v">느린마을 양조장 대학로점 (<a href="https://map.kakao.com/link/search/%EB%8A%90%EB%A6%B0%EB%A7%88%EC%9D%84%20%EC%96%91%EC%A1%B0%EC%9E%A5%20%EB%8C%80%ED%95%99%EB%A1%9C%EC%A0%90" target="_blank" rel="noopener noreferrer">지도 보기</a>) <!-- ★ 카카오맵 검색 링크입니다. 장소 상세 페이지 링크(place.map.kakao.com/숫자)로 바꾸면 더 정확합니다 -->
       <small>회식은 자율 참석입니다. 부담 없이 편하게 결정해 주세요.</small>
     </span>
   </div>
 </section>
-
-
+ 
+ 
 <!-- =========================================================
-6. Be part of the evening (CTA)
+     6. Be part of the evening (CTA)
      ========================================================= -->
 <section class="cta" id="join" data-room="2">
   <div class="inner">
     <span class="label reveal">RSVP</span> <!-- ★ 임시 라벨 -->
     <h2 class="reveal" style="--d:.1s">GLD 15th Anniversary</h2>
     <p class="reveal" style="--d:.2s">12월 23일 글로벌리더학부의 밤에서 만나요.</p>
-
+ 
     <div class="reveal" style="--d:.3s">
       <!-- 참석하기: 누르면 구글폼으로 바로 이동합니다 (새 창).
            ★ href 안의 주소를 실제 구글폼 [보내기] > [링크] 주소로 바꾸세요.
            같은 창에서 이동시키려면 target="_blank" rel="noopener noreferrer" 부분을 지우세요 -->
       <a class="btn btn-primary" href="https://forms.gle/gJevdEoDQZoAzVLM9" target="_blank" rel="noopener noreferrer">참석하기</a>
     </div>
-
-    <p class="note reveal" style="--d:.4s">졸업생과 재학생의 신청폼이 동일합니다.</p>
+ 
+    <p class="note reveal" style="--d:.4s">재학생과 졸업생의 신청폼이 동일합니다.</p>
   </div>
 </section>
-
+ 
 </main>
-
-
+ 
+ 
 <!-- =========================================================
      Footer
      ========================================================= -->
@@ -613,17 +618,17 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   <!-- 인스타그램: href 안의 주소를 본인 계정으로 바꾸세요 -->
   <a class="insta-link" href="https://www.instagram.com/globalleader_skku?obrf=MXcybmk4ZDhyczRlZQ%3D%3D&utm_source=qr">Visit our Instagram</a>
 </footer>
-
-
+ 
+ 
 <script>
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
+ 
   /* 1) 오프닝: 조명이 부드럽게 켜짐 */
   requestAnimationFrame(function(){
     document.body.classList.add('is-lit');
   });
-
+ 
   /* 2) 스크롤 등장 효과 */
   var targets = document.querySelectorAll('.reveal, .draw');
   if('IntersectionObserver' in window && !reduce){
@@ -636,7 +641,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   } else {
     targets.forEach(function(t){ t.classList.add('in'); });
   }
-
+ 
   /* 3) 스크롤 진행 바 + 히어로 패럴랙스 */
   var bar = document.getElementById('progress');
   var hc  = document.getElementById('heroContent');
@@ -656,7 +661,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
     if(!ticking){ requestAnimationFrame(onScroll); ticking = true; }
   },{passive:true});
   onScroll();
-
+ 
   /* 3-2) 스크롤 위치에 따라 전시실(배경 장면) 교체 */
   var scenes = document.querySelectorAll('.scene');
   function setScene(n){
@@ -672,7 +677,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
     },{rootMargin:'-48% 0px -48% 0px'});
     document.querySelectorAll('[data-room]').forEach(function(el){ so.observe(el); });
   }
-
+ 
   /* 4) 빛줄기 속에 떠다니는 먼지 입자 */
   var cv = document.getElementById('dust');
   if(!cv || reduce) return;
@@ -711,6 +716,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   draw();
 })();
 </script>
-
+ 
 </body>
 </html>
+ 
