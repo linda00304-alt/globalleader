@@ -89,7 +89,7 @@ body {
 }
 
 /* =====================================================
-02. CONTINUOUS 3D ENVIRONMENT
+02. CONTINUOUS 3D CURTAIN ENVIRONMENT
 ===================================================== */
 
 .stage {
@@ -99,10 +99,13 @@ body {
   overflow:hidden;
   pointer-events:none;
   background:
-    radial-gradient(ellipse at 50% 45%,
-      rgba(33,21,47,.22),
-      transparent 68%),
-    #08070B;
+    radial-gradient(ellipse at 55% 38%,
+      rgba(56,38,76,.34),
+      transparent 65%),
+    radial-gradient(ellipse at 25% 75%,
+      rgba(42,28,58,.24),
+      transparent 70%),
+    #0a080e;
 }
 
 #surface {
@@ -120,7 +123,7 @@ body {
   inset:-50%;
   width:200%;
   height:200%;
-  opacity:.115;
+  opacity:.105;
   pointer-events:none;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
   mix-blend-mode:soft-light;
@@ -135,17 +138,17 @@ body {
   100% {transform:translate(-1%,-1%)}
 }
 
-/* 가장자리의 깊은 그림자 */
+/* 가장자리의 부드러운 그림자 (중앙 세로 광선 없음) */
 
 .vignette {
   position:absolute;
   inset:0;
   background:
     radial-gradient(
-      ellipse at center,
-      transparent 35%,
-      rgba(0,0,0,.22) 72%,
-      rgba(0,0,0,.78) 122%
+      ellipse at 50% 50%,
+      transparent 42%,
+      rgba(6,5,10,.16) 76%,
+      rgba(5,4,8,.62) 125%
     );
 }
 
@@ -499,7 +502,7 @@ section::after,
   background:
     radial-gradient(
       ellipse at 30% 10%,
-      #463354,
+      #4b375b,
       #21152F 50%,
       #0f0918
     );
@@ -846,7 +849,7 @@ footer .small {
 <div class="progress" id="progress"></div>
 
 <!-- =====================================================
-     CONTINUOUS 3D ENVIRONMENT
+     CONTINUOUS 3D CURTAIN ENVIRONMENT
 ===================================================== -->
 
 <div class="stage" aria-hidden="true">
@@ -1249,7 +1252,7 @@ footer .small {
 </footer>
 
 <!-- =====================================================
-15. CONTINUOUS VERTICAL SILK SURFACE ENGINE
+15. CONNECTED SILK CURTAIN DRAPE ENGINE
 ===================================================== -->
 
 <script>
@@ -1292,144 +1295,134 @@ footer .small {
   resize();
 
   /*
-    세로 방향으로 이어지면서도[cite: 1]
-    사진 속 곡선처럼 부드럽게 굽이치고 명암·주름이 겹치는 형태
+    문대처럼 끊기는 기둥이 아니라, 화면 전체 가로 폭에 걸쳐
+    여러 주름(pleat)이 물결치듯 연결되며 위에서 아래로 이어지는 커튼 면.
+    채도는 낮게 누르되, 명도는 살짝 올려서 딥 퍼플 실크 결이 보이게 함.
   */
-  function spineX(y, layerOffset, phase){
+  function pleatY(x, idx, total, sY, t){
 
-    const worldY = y + scrollY;
+    const nx = x / Math.max(W, 1);
+    const ratio = total > 1 ? idx / (total - 1) : .5;
+    const flowY = sY * .18 + t * 22;
 
-    const w1 = Math.sin(worldY * .0012 + phase) * .24;
-    const w2 = Math.sin(worldY * .00048 + phase * 1.7 + 1.1) * .13;
-    const w3 = Math.cos(worldY * .0021 - phase * .8) * .045;
+    // 화면을 가로지르는 커튼 드레이프 곡선
+    const mainWave = Math.sin(x * .0024 + flowY * .0016 + idx * .85) * (16 + ratio * 14);
+    const crossWave = Math.cos(x * .0011 - flowY * .0011 + idx * 1.4) * 22;
+    const gentleTilt = (nx - .5) * -36 * (ratio - .35);
 
-    return W * (.5 + w1 + w2 + w3) + layerOffset;
-
-  }
-
-  function halfSpan(y, baseSpan, ampSpan, phase){
-
-    const worldY = y + scrollY;
-    const m = Math.sin(worldY * .00105 + phase);
-    return Math.max(80, W * baseSpan + m * W * ampSpan);
+    return H * (.12 + ratio * .78) + mainWave + crossWave + gentleTilt;
 
   }
 
-  function drawVerticalDrapes(){
+  function drawConnectedCurtain(){
 
-    const step = 6;
-    const layers = [
-      {
-        offset: -W * .08,
-        baseSpan: .24,
-        ampSpan: .08,
-        phase: .4,
-        darkEdge: 'rgba(6, 5, 10, .96)',
-        midPurple: 'rgba(28, 17, 42, .42)',
-        ridge: 'rgba(84, 58, 112, .14)'
-      },
-      {
-        offset: W * .04,
-        baseSpan: .27,
-        ampSpan: .09,
-        phase: 2.1,
-        darkEdge: 'rgba(6, 5, 10, .95)',
-        midPurple: 'rgba(38, 23, 56, .48)',
-        ridge: 'rgba(98, 68, 128, .18)'
-      },
-      {
-        offset: W * .15,
-        baseSpan: .21,
-        ampSpan: .07,
-        phase: 3.9,
-        darkEdge: 'rgba(7, 6, 11, .97)',
-        midPurple: 'rgba(24, 14, 36, .36)',
-        ridge: 'rgba(76, 52, 102, .12)'
-      }
-    ];
+    const step = W < 600 ? 12 : 8;
+    const pleatCount = 7;
 
-    layers.forEach((L, idx) => {
+    // 1. 커튼 전체를 감싸는 연결된 실크 바탕 (명도 살짝 상향, 채도 낮춘 딥 퍼플)
+    const baseCurtain = ctx.createLinearGradient(0, 0, W, H);
+    baseCurtain.addColorStop(0, 'rgba(18, 12, 28, .65)');
+    baseCurtain.addColorStop(.35, 'rgba(46, 30, 66, .48)');
+    baseCurtain.addColorStop(.68, 'rgba(62, 41, 86, .52)');
+    baseCurtain.addColorStop(1, 'rgba(16, 11, 25, .72)');
+
+    ctx.save();
+    ctx.fillStyle = baseCurtain;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+
+    // 2. 커튼 주름 사이사이를 연결하는 명암 밴드 & 실크 하이라이트
+    for(let i = 0; i < pleatCount; i++){
 
       const pts = [];
-      for(let y = -120; y <= H + 120; y += step){
-        const cx = spineX(y, L.offset, L.phase);
-        const span = halfSpan(y, L.baseSpan, L.ampSpan, L.phase);
-        pts.push({ y, cx, left: cx - span, right: cx + span });
+      for(let x = -60; x <= W + 60; x += step){
+        pts.push({
+          x,
+          y: pleatY(x, i, pleatCount, scrollY, time)
+        });
       }
 
-      // 부드럽게 퍼지는 세로 곡면 (딱딱한 띠 경계 없이 가장자리로 녹아듦)
+      const nextPts = [];
+      for(let x = -60; x <= W + 60; x += step){
+        nextPts.push({
+          x,
+          y: pleatY(x, i + 1, pleatCount + 1, scrollY, time) + H * .08
+        });
+      }
+
+      // 주름 골짜기(음영)와 주름 등(빛)이 이어지는 연결 면
       ctx.save();
       ctx.beginPath();
 
-      for(let i = 0; i < pts.length; i++){
-        const p = pts[i];
-        if(i === 0) ctx.moveTo(p.left, p.y);
-        else ctx.lineTo(p.left, p.y);
+      for(let k = 0; k < pts.length; k++){
+        const p = pts[k];
+        if(k === 0) ctx.moveTo(p.x, p.y - 26);
+        else ctx.lineTo(p.x, p.y - 26);
       }
 
-      for(let i = pts.length - 1; i >= 0; i--){
-        const p = pts[i];
-        ctx.lineTo(p.right, p.y);
+      for(let k = nextPts.length - 1; k >= 0; k--){
+        const np = nextPts[k];
+        ctx.lineTo(np.x, np.y + 24);
       }
 
       ctx.closePath();
 
-      const minX = Math.min(...pts.map(p => p.left));
-      const maxX = Math.max(...pts.map(p => p.right));
+      const foldGrad = ctx.createLinearGradient(0, pts[0].y - 30, W, nextPts[nextPts.length - 1].y + 30);
+      foldGrad.addColorStop(0, 'rgba(34, 22, 50, .28)');
+      foldGrad.addColorStop(.32, 'rgba(68, 45, 94, .34)');
+      foldGrad.addColorStop(.62, 'rgba(44, 28, 64, .30)');
+      foldGrad.addColorStop(1, 'rgba(26, 16, 38, .32)');
 
-      const grad = ctx.createLinearGradient(minX, 0, maxX, 0);
-      grad.addColorStop(0, L.darkEdge);
-      grad.addColorStop(.28, 'rgba(13, 8, 20, .82)');
-      grad.addColorStop(.52, L.midPurple);
-      grad.addColorStop(.76, 'rgba(12, 7, 19, .85)');
-      grad.addColorStop(1, L.darkEdge);
-
-      ctx.fillStyle = grad;
+      ctx.fillStyle = foldGrad;
       ctx.fill();
       ctx.restore();
 
-      // 곡선 안쪽의 부드러운 실크 결/능선 (세로로 흐르며 겹침 표현)
+      // 주름 능선을 따라 흐르는 부드러운 실크 결 (명도 살짝 높인 저채도 라벤더-퍼플)
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
 
       ctx.beginPath();
-      for(let i = 0; i < pts.length; i++){
-        const p = pts[i];
-        const innerCurve = p.cx - (p.right - p.left) * (.14 - idx * .06);
-        if(i === 0) ctx.moveTo(innerCurve, p.y);
-        else ctx.lineTo(innerCurve, p.y);
+      for(let k = 0; k < pts.length; k++){
+        const p = pts[k];
+        if(k === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
       }
 
-      ctx.strokeStyle = L.ridge;
-      ctx.lineWidth = idx === 1 ? 2.4 : 1.6;
-      ctx.shadowColor = 'rgba(56, 34, 80, .35)';
-      ctx.shadowBlur = 22;
+      const ridgeGrad = ctx.createLinearGradient(0, 0, W, 0);
+      ridgeGrad.addColorStop(0, 'rgba(115, 88, 146, .08)');
+      ridgeGrad.addColorStop(.35, 'rgba(138, 108, 172, .22)');
+      ridgeGrad.addColorStop(.65, 'rgba(126, 98, 158, .19)');
+      ridgeGrad.addColorStop(1, 'rgba(104, 78, 134, .08)');
+
+      ctx.strokeStyle = ridgeGrad;
+      ctx.lineWidth = i % 2 === 0 ? 2.4 : 1.6;
+      ctx.shadowColor = 'rgba(92, 66, 122, .35)';
+      ctx.shadowBlur = 16;
       ctx.stroke();
 
       ctx.restore();
 
-    });
+    }
 
   }
 
-  function drawAmbient(){
+  function drawSoftLift(){
 
-    const shift = Math.sin(scrollY * .00035);
-
-    const ambient = ctx.createRadialGradient(
-      W * (.5 + shift * .14),
-      H * (.4 + shift * .08),
+    // 전체적인 명도를 살짝 끌어올리는 은은한 저채도 퍼플 빛
+    const lift = ctx.createRadialGradient(
+      W * .52,
+      H * .42,
       0,
       W * .5,
       H * .5,
-      W * .82
+      Math.max(W, H) * .75
     );
 
-    ambient.addColorStop(0, 'rgba(33, 21, 47, .16)');
-    ambient.addColorStop(.55, 'rgba(18, 11, 27, .05)');
-    ambient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    lift.addColorStop(0, 'rgba(66, 44, 90, .22)');
+    lift.addColorStop(.55, 'rgba(38, 24, 54, .10)');
+    lift.addColorStop(1, 'rgba(0, 0, 0, 0)');
 
-    ctx.fillStyle = ambient;
+    ctx.fillStyle = lift;
     ctx.fillRect(0, 0, W, H);
 
   }
@@ -1438,8 +1431,8 @@ footer .small {
 
     ctx.clearRect(0, 0, W, H);
 
-    drawAmbient();
-    drawVerticalDrapes();
+    drawSoftLift();
+    drawConnectedCurtain();
 
   }
 
@@ -1453,7 +1446,7 @@ footer .small {
         scrollY = targetScroll;
       }
 
-      time += .004;
+      time += .0045;
 
     } else {
 
