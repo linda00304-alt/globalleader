@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 
@@ -43,9 +43,9 @@ document.documentElement.classList.add('js');
   --purple:#21152F;
 
   --ivory:#F1EBE1;
-  --gold:#301934;
-  --gold-light:#57305E;
-  --gold-bright:#7F4C8A;
+  --gold:#B29362;
+  --gold-light:#D2AE62;
+  --gold-bright:#E9D1A0;
 
   --text:#E4DEEE;
   --text-dim:#BDB5C2;
@@ -84,7 +84,7 @@ body {
 }
 
 ::selection {
-  background:rgba(48,25,52,.55);
+  background:rgba(178,147,98,.35);
   color:var(--ivory);
 }
 
@@ -187,10 +187,10 @@ section {
 .ch-label,
 .plan-item .k {
   font-family:var(--title);
-  font-weight:500;
-  font-size:12px;
-  letter-spacing:.28em;
-  color:var(--gold-bright);
+  font-weight:700;
+  font-size:13px;
+  letter-spacing:.26em;
+  color:var(--gold-light);
 }
 
 .label {
@@ -214,68 +214,15 @@ p {
 }
 
 /* =====================================================
-04. ORGANIC INFORMATION CONNECTORS
+04. CONNECTORS (점선 제거)
 ===================================================== */
 
-/* 각 전시 공간의 연결점 */
-
-section::before {
-  content:"";
-  position:absolute;
-  top:50%;
-  left:-1px;
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:var(--ivory);
-  box-shadow:
-    0 0 12px rgba(241,235,225,.8),
-    0 0 35px rgba(87,48,94,.55);
-  opacity:.85;
-}
-
-section::after {
-  content:"";
-  position:absolute;
-  top:calc(50% + 3px);
-  left:2px;
-  width:90px;
-  height:1px;
-  background:repeating-linear-gradient(
-    90deg,
-    rgba(241,235,225,.6) 0 2px,
-    transparent 2px 6px
-  );
-  transform:rotate(18deg);
-  transform-origin:left;
-  opacity:.55;
-}
-
-.connector {
-  position:absolute;
-  width:110px;
-  height:1px;
-  right:0;
-  top:18%;
-  background:repeating-linear-gradient(
-    90deg,
-    rgba(241,235,225,.55) 0 2px,
-    transparent 2px 6px
-  );
-  transform:rotate(-32deg);
-  opacity:.5;
-}
-
+section::before,
+section::after,
+.connector,
 .connector::after {
-  content:"";
-  position:absolute;
-  right:-5px;
-  top:-3px;
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:var(--ivory);
-  box-shadow:0 0 15px rgba(241,235,225,.7);
+  display:none;
+  content:none;
 }
 
 /* =====================================================
@@ -318,10 +265,10 @@ section::after {
 
 .hero-eyebrow {
   font-family:var(--serif);
-  font-weight:600;
+  font-weight:700;
   font-size:16px;
   letter-spacing:.45em;
-  color:var(--gold-bright);
+  color:var(--gold-light);
   margin-bottom:34px;
 }
 
@@ -346,7 +293,7 @@ section::after {
   margin:22px auto 14px;
   background:linear-gradient(
     180deg,
-    var(--gold-bright),
+    var(--gold-light),
     transparent
   );
 }
@@ -382,7 +329,7 @@ section::after {
   margin:10px auto 0;
   background:linear-gradient(
     180deg,
-    var(--gold-bright),
+    var(--gold-light),
     transparent
   );
 }
@@ -415,7 +362,7 @@ section::after {
   margin:0 0 32px;
   background:linear-gradient(
     90deg,
-    var(--gold-bright),
+    var(--gold-light),
     transparent
   );
   transition:width 1.2s var(--ease);
@@ -483,14 +430,14 @@ section::after {
 
 .ch-time {
   font-family:var(--title);
-  font-weight:500;
-  font-size:14px;
-  letter-spacing:.12em;
+  font-weight:700;
+  font-size:15px;
+  letter-spacing:.14em;
   color:var(--gold-bright);
 }
 
 .chapter h3 {
-  font-weight:500;
+  font-weight:600;
   font-size:19px;
   color:var(--ivory);
   margin-bottom:6px;
@@ -612,7 +559,7 @@ section::after {
 .plan-item .v a {
   color:var(--gold-bright);
   text-decoration:none;
-  border-bottom:1px solid rgba(127,76,138,.5);
+  border-bottom:1px solid rgba(210,174,98,.5);
 }
 
 .plan-item .v small {
@@ -674,12 +621,12 @@ section::after {
   padding:0;
 
   text-align:center;
-  border:1px solid rgba(127,76,138,.65);
+  border:1px solid rgba(210,174,98,.65);
 
   background:linear-gradient(
     180deg,
-    rgba(87,48,94,.32),
-    rgba(48,25,52,.24)
+    rgba(210,174,98,.24),
+    rgba(48,25,52,.28)
   );
 
   backdrop-filter:blur(12px);
@@ -688,14 +635,14 @@ section::after {
     inset 0 1px 0 rgba(255,255,255,.22),
     inset 0 -12px 20px rgba(0,0,0,.32),
     0 10px 26px rgba(0,0,0,.5),
-    0 0 28px rgba(48,25,52,.28);
+    0 0 28px rgba(210,174,98,.15);
 
-  color:var(--ivory);
+  color:var(--gold-bright);
   text-decoration:none;
   text-shadow:0 1px 8px rgba(0,0,0,.65);
 
   font-family:var(--sans);
-  font-weight:500;
+  font-weight:600;
   font-size:15px;
   letter-spacing:.06em;
 
@@ -711,8 +658,8 @@ section::after {
   inset:0;
   background:linear-gradient(
     180deg,
-    #6d3f75,
-    #301934
+    #e9d1a0,
+    #b29362
   );
   transform:translateY(101%);
   transition:transform .5s var(--ease);
@@ -728,7 +675,7 @@ section::after {
   height:50%;
   background:linear-gradient(
     180deg,
-    rgba(255,255,255,.14),
+    rgba(255,255,255,.16),
     transparent
   );
   pointer-events:none;
@@ -736,14 +683,14 @@ section::after {
 
 .btn:hover,
 .btn:focus-visible {
-  color:var(--ivory);
+  color:var(--black);
   text-shadow:none;
   outline:none;
   transform:translateY(-2px);
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.35),
     0 14px 32px rgba(0,0,0,.55),
-    0 0 36px rgba(87,48,94,.45);
+    0 0 36px rgba(210,174,98,.35);
 }
 
 .btn:hover::before,
@@ -789,19 +736,19 @@ footer .small {
   margin-top:22px;
   padding-bottom:2px;
   font-family:var(--sans);
-  font-weight:500;
+  font-weight:600;
   font-size:14px;
   letter-spacing:.02em;
-  color:var(--gold-bright);
+  color:var(--gold-light);
   text-decoration:none;
-  border-bottom:1px solid rgba(127,76,138,.5);
+  border-bottom:1px solid rgba(210,174,98,.45);
   transition:all .4s var(--ease);
 }
 
 .insta-link:hover,
 .insta-link:focus-visible {
-  color:var(--ivory);
-  border-bottom-color:var(--ivory);
+  color:var(--gold-bright);
+  border-bottom-color:var(--gold-bright);
   outline:none;
 }
 
@@ -813,18 +760,6 @@ footer .small {
 
   section {
     padding:115px 24px;
-  }
-
-  section::before {
-    left:4px;
-  }
-
-  section::after {
-    width:55px;
-  }
-
-  .connector {
-    width:55px;
   }
 
   .hero-top {
@@ -858,7 +793,7 @@ footer .small {
   }
 
   .ch-time {
-    font-size:11px;
+    font-size:12px;
   }
 
   .btn {
@@ -968,8 +903,6 @@ footer .small {
 
 <section id="beginning">
 
-  <span class="connector"></span>
-
   <h2 class="reveal" style="--d:.1s">
     The Invitation
   </h2>
@@ -1011,8 +944,6 @@ footer .small {
 ===================================================== -->
 
 <section id="chapters">
-
-  <span class="connector"></span>
 
   <h2 class="reveal" style="--d:.1s">
     The Program
@@ -1079,8 +1010,6 @@ footer .small {
 
 <section id="dresscode">
 
-  <span class="connector"></span>
-
   <h2 class="reveal" style="--d:.1s">
     Dress Code
   </h2>
@@ -1111,8 +1040,6 @@ footer .small {
 ===================================================== -->
 
 <section id="plan">
-
-  <span class="connector"></span>
 
   <h2 class="reveal" style="--d:.1s">
     The Details
