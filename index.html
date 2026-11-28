@@ -130,6 +130,50 @@ main{max-width:1060px;margin:0 auto;padding:60px 0 40px;overflow-x:clip}
 .js .cap{opacity:0;transform:translateY(14px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
 .js .stop.on .cap{opacity:1;transform:none}
 
+/* ---------- THE INVITATION: PC 좌우 균형 ---------- */
+#beginning .cap{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  column-gap:76px;
+  align-items:center;
+  width:100%;
+  margin:0;
+  padding:0 24px;
+}
+
+#beginning .invite-heading{
+  min-width:0;
+  text-align:left;
+}
+
+#beginning .invite-heading h2{
+  white-space:nowrap;
+}
+
+#beginning .invite-heading .invite-tag,
+#beginning .invite-heading .sub{
+  max-width:none;
+}
+
+#beginning .invite-body{
+  min-width:0;
+}
+
+#beginning .invite-body p{
+  max-width:none;
+}
+
+#beginning .pin::after{
+  left:auto;
+  right:6px;
+  transform-origin:right;
+  background:linear-gradient(
+    270deg,
+    rgba(210,174,98,.7),
+    rgba(210,174,98,0)
+  );
+}
+  
 /* ---------- 캡션 타이포 ---------- */
 .k,.ch-label{display:block;font-family:var(--title);font-weight:700;font-size:13px;letter-spacing:.26em;color:var(--gold-light);margin-bottom:10px}
 h2{font-family:var(--serif);font-weight:600;font-size:clamp(38px,5vw,58px);color:var(--ivory);line-height:1.2;margin-bottom:22px}
@@ -189,55 +233,125 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 .insta-link{display:inline-block;margin-top:22px;padding-bottom:2px;font-weight:600;font-size:14px;color:var(--gold-light);text-decoration:none;border-bottom:1px solid rgba(210,174,98,.45);transition:all .4s var(--ease)}
 .insta-link:hover,.insta-link:focus-visible{color:var(--gold-bright);border-bottom-color:var(--gold-bright);outline:none}
 
-/* ---------- 반응형: 선은 왼쪽, 설명은 오른쪽 ---------- */
+/* ---------- MOBILE: 중앙 관람 동선 ---------- */
 @media(max-width:700px){
+
   main{padding-top:30px}
-  .hero-top{font-size:min(10px,2.7vw);letter-spacing:.16em}
+
+  .hero-top{
+    font-size:min(10px,2.7vw);
+    letter-spacing:.16em
+  }
+
   .hero-title{width:min(82vw,500px)}
   .hero-sub{font-size:15px}
+
   .stop{--pt:48px;--pb:48px}
   .stop.g{--pt:20px;--pb:20px}
   .stop.gs{--pt:48px}
   .stop.ge{--pb:48px}
-  .stop.r .cap,.stop.l .cap,.stop.c .cap{margin:0 0 0 48px;width:calc(100% - 48px);padding:0 18px 0 0;text-align:left}
-  .stop.l .ch-head,.stop.l .case{justify-content:flex-start}
-  .stop.l .cap p,.stop.l .cap .mapbox{margin-left:0}
-  .stop.l .pin::after{left:6px;right:auto;transform-origin:left;background:linear-gradient(90deg,rgba(210,174,98,.7),rgba(210,174,98,0))}
-  .stop.c .pin::after{display:block}
-  .ch-head{flex-wrap:wrap;gap:4px 14px}
-  .case{gap:18px}
-  .sample{width:96px}.cloth{height:126px}
-}
 
-@media(max-width:700px){
-  body{font-size:14px}
-  p{font-size:13.5px;max-width:none}
-  .k,.ch-label,.label{font-size:11px;letter-spacing:.22em;margin-bottom:8px}
-  h2{font-size:30px;margin-bottom:16px}
-  .cap .v{font-size:14.5px;line-height:1.85}
-  .cap .v small{font-size:12px}
-  .invite-tag{font-size:17px}
-  .sub{font-size:14px;margin-bottom:20px}
-  .invite-body p{line-height:1.9;margin-bottom:13px}
-  .ch-time{font-size:12.5px}
-  .cap h3{font-size:16.5px}
-  .cap .mapnote{font-size:12px}
-  .hero-top{font-size:min(9px,2.4vw)}
-  .hero-title{width:min(66vw,400px)}
-  .hero-sub{font-size:13.5px;margin-top:26px}
-  .btn{width:150px;height:40px;line-height:38px;font-size:13.5px}
-  .sample{width:84px}.cloth{height:112px}.sample figcaption{font-size:9px;margin-top:12px}
-  .ending h2{font-size:28px}.ending p{margin-bottom:26px}.ending .note{font-size:11.5px}
-  .ring{width:190px;height:190px;margin:-95px 0 0 -95px}
-  .ending::before{width:560px;height:900px;margin-left:-280px;top:-300px}
-  .pin{top:calc(var(--pt) + 14px)}
-  .stop.c .cap{margin:0 auto;width:calc(100% - 72px);padding:50px 0 0;text-align:center}
-  .stop.c .pin::after{display:none}
-  .pin::before{width:10px;height:10px;left:-5px;top:-5px}
-  .stop.c .pin::before{width:13px;height:13px;left:-6.5px;top:-6.5px}
-  .insta-link{font-size:13px}
-  footer .small{font-size:11px}
-  .footer-logo{height:40px}
+  /* 콘텐츠 중앙 배치 영역 */
+  #beginning .cap,
+  .stop.r .cap,
+  .stop.l .cap,
+  .stop.c .cap{
+    display:block;
+    margin:0 auto;
+    width:calc(100% - 40px);
+    padding:24px 8px 0;
+    text-align:left;
+  }
+
+  /* Invitation 세로형 */
+  #beginning .invite-heading{
+    margin-bottom:24px;
+  }
+
+  #beginning .invite-heading h2{
+    white-space:normal;
+  }
+
+  #beginning .invite-body{
+    width:100%;
+  }
+
+  #beginning .invite-body p{
+    max-width:none;
+  }
+
+  /* 핀과 콘텐츠를 잇는 짧은 선 제거 */
+  .pin::after,
+  .stop.c .pin::after{
+    display:none!important;
+  }
+
+  /* 기존 프로그램 콘텐츠 정렬 유지 */
+  .stop.l .ch-head,
+  .stop.l .case{
+    justify-content:flex-start;
+  }
+
+  .stop.l .cap p,
+  .stop.l .cap .mapbox{
+    margin-left:0;
+  }
+
+  .ch-head{
+    flex-wrap:wrap;
+    gap:4px 14px;
+  }
+
+  .case{gap:18px}
+  .sample{width:96px}
+  .cloth{height:126px}
+
+  /* 중앙 관람 동선: 은은한 배경 */
+  #routeBase{
+    stroke:rgba(210,174,98,.13);
+    stroke-width:1;
+    stroke-dasharray:1 9;
+  }
+
+  #routeGold{
+    stroke:rgba(210,174,98,.48);
+    stroke-width:1.15;
+    filter:drop-shadow(
+      0 0 3px rgba(210,174,98,.18)
+    );
+  }
+
+  #routeDot{
+    filter:drop-shadow(
+      0 0 4px rgba(233,209,160,.45)
+    );
+  }
+
+  /* 핀은 중앙 세로선 위에 위치 */
+  .pin{z-index:3}
+
+  .pin::before{
+    width:9px;
+    height:9px;
+    left:-4.5px;
+    top:-4.5px;
+    border-color:rgba(210,174,98,.42);
+  }
+
+  .stop.c .pin::before{
+    width:12px;
+    height:12px;
+    left:-6px;
+    top:-6px;
+  }
+
+  /* RSVP는 중앙 정렬 */
+  .stop.c .cap{
+    margin:0 auto;
+    width:calc(100% - 40px);
+    padding:50px 8px 0;
+    text-align:center;
+  }
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -282,15 +396,22 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 <div class="stop r" id="beginning">
   <i class="pin"></i>
   <div class="cap">
+  <div class="invite-heading">
     <h2>The Invitation</h2>
     <p class="invite-tag">졸업생과 재학생이 만나는 시간</p>
     <p class="sub">출범 15주년 글로벌리더학부의 밤</p>
-    <div class="invite-body">
-      <p>안녕하십니까, 성균관대학교 글로벌리더학부 제15대 학생회 끌림입니다.</p>
-      <p>어느덧 우리 성균관대학교 글로벌리더학부가 출범 15주년을 맞이하게 되었습니다. 그간 사회의 각 분야에서 학부의 위상을 높여주신 졸업생 선배님들과, 그 뒤를 잇기 위해 정진하는 재학생들이 한 자리에 모이는 연말 행사 &lt;글리의 밤&gt;에 여러분들을 모시고자 합니다.</p>
-      <p>각자의 자리에서 쌓아 온 이야기를 나누고, 서로의 오늘을 만나는 시간. 보다 특별해진 글로벌리더학부의 밤에 여러분을 초대합니다.</p>
-    </div>
   </div>
+
+  <div class="invite-body">
+    <p>안녕하십니까, 성균관대학교 글로벌리더학부 제15대 학생회 끌림입니다.</p>
+
+    <p>어느덧 우리 성균관대학교 글로벌리더학부가 출범 15주년을 맞이하게 되었습니다. 그간 사회의 각 분야에서 학부의 위상을 높여주신 졸업생 선배님들과, 그 뒤를 잇기 위해 정진하는 재학생들이 한 자리에 모이는 연말 행사 &lt;글리의 밤&gt;에 여러분들을 모시고자 합니다.</p>
+
+    <p>이번 15주년 글리의 밤에서는 단순한 송년회, 안부 인사가 아닌 동문 상호 간, 동문과 재학생 간 교류와 네트워킹을 다지는 장으로 구성될 예정입니다.</p>
+
+    <p>각자의 자리에서 쌓아 온 이야기를 나누고, 서로의 오늘을 만나는 시간. 보다 특별해진 글로벌리더학부의 밤에 여러분을 초대합니다.</p>
+  </div>
+</div>
 </div>
 
 <!-- THE PROGRAM -->
@@ -549,8 +670,9 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   function layout(){
     var W = main.clientWidth, Hm = main.offsetHeight;
     var mobile = innerWidth <= 700;
-    var cx = mobile ? 12 : W / 2;
-    var amp = mobile ? 4 : 24;
+    // 모바일은 중앙 직선형, PC는 기존 곡선형
+    var cx = W / 2;
+    var amp = mobile ? 0 : 24;
     var mTop = main.getBoundingClientRect().top + scrollY;
 
     pinY = stops.map(function(s){
@@ -576,7 +698,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
       var x = xAt(pinY[i], cx, amp);
       pin.style.left = x + 'px';
       var side = s.classList.contains('c') ? 'c' : (mobile ? 'r' : (s.classList.contains('r') ? 'r' : 'l'));
-      var edge = mobile ? 48 : (side === 'r' ? cx + 62 : cx - 62);
+      var edge = mobile ? x : (side === 'r' ? cx + 62 : cx - 62);
       if(side === 'c') edge = x;
       pin.style.setProperty('--cl', Math.max(14, Math.abs(edge - x) - 14) + 'px');
     });
