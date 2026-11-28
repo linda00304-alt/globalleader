@@ -100,7 +100,7 @@ body {
   pointer-events:none;
   background:
     radial-gradient(ellipse at 50% 45%,
-      rgba(33,21,47,.26),
+      rgba(33,21,47,.24),
       transparent 65%),
     #08070B;
 }
@@ -883,7 +883,7 @@ footer .small {
 <div class="progress" id="progress"></div>
 
 <!-- =====================================================
-     CONTINUOUS CURVED SURFACE & PARTICLE FIELD
+     CONTINUOUS PARTICLE LINE STAGE
 ===================================================== -->
 
 <div class="stage" aria-hidden="true">
@@ -1294,7 +1294,7 @@ footer .small {
 </footer>
 
 <!-- =====================================================
-15. CONTINUOUS CONTOUR PARTICLE FIELD ENGINE
+15. PARTICLE-BUILT CONTOUR LINE ENGINE
 ===================================================== -->
 
 <script>
@@ -1316,7 +1316,6 @@ footer .small {
   let targetScroll = scrollY;
   let tick = 0;
 
-  // 결정론적 의사난수(스크롤/리사이즈 시 입자 위치가 튀지 않도록 고정 시드 사용)
   function mulberry32(seed){
     let a = seed >>> 0;
     return function(){
@@ -1330,28 +1329,81 @@ footer .small {
 
   const rand = mulberry32(20261223);
 
-  // 월드 좌표(0 ~ 5600px)에 분포하는 자연스러운 딥 퍼플 입자 풀
+  /* -----------------------------------------------
+     연속 곡선 궤적 (실선은 그리지 않고 입자의 뼈대로만 사용)
+  ------------------------------------------------ */
+
+  function lineXAtWorld(worldY){
+
+    const wave1 = Math.sin(worldY * .00125) * .30;
+    const wave2 = Math.sin(worldY * .00049 + 1.4) * .16;
+    const wave3 = Math.sin(worldY * .0021) * .035;
+
+    const center = .5 + wave1 + wave2 + wave3;
+
+    return W * center;
+
+  }
+
+  function lineSlopeAtWorld(worldY){
+
+    const eps = 6;
+    return (lineXAtWorld(worldY + eps) - lineXAtWorld(worldY - eps)) / (eps * 2);
+
+  }
+
+  /* -----------------------------------------------
+     입자들로 이루어진 2가닥의 곡선 라인
+     - main strand: 중심 궤적을 촘촘히 따라가는 입자 선
+     - twin strand: 중심에서 살짝 어긋나며 교차/호흡하는 보조 입자 선
+  ------------------------------------------------ */
+
   const WORLD_SPAN = 5600;
-  const PARTICLE_COUNT = 420;
   const particles = [];
 
-  for(let i = 0; i < PARTICLE_COUNT; i++){
+  // 1) 중심 궤적을 따라 조밀하게 이어지는 입자들 (선 형태 형성)
+  const CORE_COUNT = 680;
+  for(let i = 0; i < CORE_COUNT; i++){
 
-    const worldY = rand() * WORLD_SPAN;
-    // 중심선 근처에 더 많이 모이고 바깥쪽으로 부드럽게 퍼지는 가우시안형 분포
+    const worldY = (i / CORE_COUNT) * WORLD_SPAN + (rand() - 0.5) * 8;
     const u1 = Math.max(1e-4, rand());
     const u2 = rand();
     const gauss = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
 
     particles.push({
+      kind: 'core',
       worldY,
-      spread: gauss * 0.42, // 곡면 폭 대비 상대 위치(-1 ~ +1 부근)
-      radius: 0.7 + rand() * 1.9,
-      alpha: 0.08 + rand() * 0.28,
-      driftAmp: 2 + rand() * 8,
-      driftPhase: rand() * Math.PI * 2,
-      driftSpeed: 0.008 + rand() * 0.015,
-      tone: rand() // 0~0.55: 딥 퍼플, 0.55~0.88: 미디엄 퍼플, 0.88~1: 소프트 라벤더
+      // 선 두께: 기본은 좁게(0~14px) 모이고, 굴곡 구간에서만 약간 숨 쉬듯 벌어짐
+      spreadPx: gauss * 6.5,
+      alongOffset: (rand() - 0.5) * 6,
+      radius: 0.75 + rand() * 1.45,
+      baseAlpha: 0.24 + rand() * 0.42,
+      phase: rand() * Math.PI * 2,
+      speed: 0.01 + rand() * 0.015,
+      tone: rand()
+    });
+
+  }
+
+  // 2) 곡선 주변을 감싸며 흐르는 미세 입자들
+  const HALO_COUNT = 220;
+  for(let i = 0; i < HALO_COUNT; i++){
+
+    const worldY = rand() * WORLD_SPAN;
+    const u1 = Math.max(1e-4, rand());
+    const u2 = rand();
+    const gauss = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
+
+    particles.push({
+      kind: 'halo',
+      worldY,
+      spreadPx: gauss * 24,
+      alongOffset: (rand() - 0.5) * 14,
+      radius: 0.55 + rand() * 1.15,
+      baseAlpha: 0.08 + rand() * 0.18,
+      phase: rand() * Math.PI * 2,
+      speed: 0.008 + rand() * 0.012,
+      tone: rand()
     });
 
   }
@@ -1377,96 +1429,10 @@ footer .small {
   resize();
 
   /* -----------------------------------------------
-     연속 곡면 중심선 (월드 좌표 기반)
+     입자 선 렌더링 (실선 stroke 없이 오직 입자 집합으로 선 표현)
   ------------------------------------------------ */
 
-  function curveXAtWorld(worldY){
-
-    const wave1 = Math.sin(worldY * .00125) * .30;
-    const wave2 = Math.sin(worldY * .00049 + 1.4) * .16;
-    const wave3 = Math.sin(worldY * .0021) * .035;
-
-    const center = .5 + wave1 + wave2 + wave3;
-
-    return W * center;
-
-  }
-
-  function curveWidthAtWorld(worldY){
-
-    const wave = Math.sin(worldY * .0011 + .7);
-
-    return Math.min(W * .72, 320 + W * .14 + wave * W * .14);
-
-  }
-
-  function curveSlopeAtWorld(worldY){
-
-    const eps = 6;
-    return (curveXAtWorld(worldY + eps) - curveXAtWorld(worldY - eps)) / (eps * 2);
-
-  }
-
-  /* -----------------------------------------------
-     1. 부드러운 보라색 안개(실선·하이라이트 띠 없음)
-  ------------------------------------------------ */
-
-  function drawSoftMist(){
-
-    const step = 18;
-    const samples = [];
-
-    for(let y = -120; y <= H + 120; y += step){
-
-      const worldY = y + scrollY;
-      const x = curveXAtWorld(worldY);
-      const width = curveWidthAtWorld(worldY);
-      const slope = curveSlopeAtWorld(worldY);
-
-      samples.push({
-        y,
-        x,
-        width,
-        leftX: x - width * 0.52,
-        rightX: x + width * 0.52,
-        slope
-      });
-
-    }
-
-    for(let i = 0; i < samples.length - 1; i++){
-
-      const a = samples[i];
-      const b = samples[i + 1];
-      const bend = Math.min(1, Math.abs(a.slope) * 0.85);
-      const mistAlpha = (0.06 + bend * 0.07).toFixed(3);
-
-      const grad = ctx.createLinearGradient(a.leftX, a.y, a.rightX, a.y);
-      grad.addColorStop(0, 'rgba(8, 7, 11, 0)');
-      grad.addColorStop(0.22, 'rgba(33, 21, 47, 0.14)');
-      grad.addColorStop(0.5, `rgba(74, 44, 112, ${mistAlpha})`);
-      grad.addColorStop(0.78, 'rgba(33, 21, 47, 0.14)');
-      grad.addColorStop(1, 'rgba(8, 7, 11, 0)');
-
-      ctx.beginPath();
-      ctx.moveTo(a.leftX, a.y);
-      ctx.lineTo(a.rightX, a.y);
-      ctx.lineTo(b.rightX, b.y);
-      ctx.lineTo(b.leftX, b.y);
-      ctx.closePath();
-
-      ctx.fillStyle = grad;
-      ctx.fill();
-
-    }
-
-  }
-
-  /* -----------------------------------------------
-     2. 곡선 굴곡을 따라 흐르는 자연스러운 입자들
-  ------------------------------------------------ */
-
-  function drawParticles(){
+  function drawParticleLine(){
 
     const viewTop = scrollY - 120;
     const viewBottom = scrollY + H + 120;
@@ -1477,7 +1443,6 @@ footer .small {
 
       const p = particles[i];
 
-      // WORLD_SPAN 주기로 화면 높이에 맞춰 루프
       let wy = p.worldY;
       while(wy < viewTop) wy += WORLD_SPAN;
       while(wy > viewBottom) wy -= WORLD_SPAN;
@@ -1485,31 +1450,32 @@ footer .small {
       const screenY = wy - scrollY;
       if(screenY < -100 || screenY > H + 100) continue;
 
-      const cx = curveXAtWorld(wy);
-      const cw = curveWidthAtWorld(wy);
-      const slope = curveSlopeAtWorld(wy);
-      const bend = Math.min(1, Math.abs(slope) * 0.9);
+      const cx = lineXAtWorld(wy);
+      const slope = lineSlopeAtWorld(wy);
+      const bend = Math.min(1, Math.abs(slope) * 0.85);
 
-      // 곡면의 기울기 방향으로 입자 흐름이 살짝 기울어지며 퍼짐
-      const sway = Math.sin(tick * p.driftSpeed + p.driftPhase) * p.driftAmp;
-      const x = cx + p.spread * (cw * 0.55) + sway;
+      // 굴곡(bend)이 커질 때만 입자 간격이 미세하게 퍼지며 빛이 살아남
+      const bendSpreadScale = p.kind === 'core' ? (1 + bend * 0.75) : (1 + bend * 0.45);
+      const drift = Math.sin(tick * p.speed + p.phase) * (p.kind === 'core' ? 1.8 : 4.5);
 
-      // 중심에 가까울수록, 그리고 곡선이 굽이칠수록 입자가 은은하게 살아남
-      const centerFactor = Math.max(0.18, 1 - Math.abs(p.spread) * 0.45);
-      const finalAlpha = Math.min(0.45, p.alpha * centerFactor * (0.78 + bend * 0.45));
+      const x = cx + p.spreadPx * bendSpreadScale + drift;
+      const y = screenY + Math.cos(tick * p.speed + p.phase) * 1.2;
 
-      let fillStyle;
-      if(p.tone < 0.55){
-        fillStyle = `rgba(112, 74, 162, ${finalAlpha.toFixed(3)})`;
-      } else if(p.tone < 0.88){
-        fillStyle = `rgba(148, 108, 202, ${finalAlpha.toFixed(3)})`;
+      const twinkle = 0.78 + 0.22 * Math.sin(tick * (p.speed * 1.6) + p.phase);
+      const alpha = Math.min(0.72, p.baseAlpha * twinkle * (0.85 + bend * 0.35));
+
+      let color;
+      if(p.tone < 0.5){
+        color = `rgba(116, 76, 168, ${alpha.toFixed(3)})`;
+      } else if(p.tone < 0.86){
+        color = `rgba(154, 114, 206, ${alpha.toFixed(3)})`;
       } else {
-        fillStyle = `rgba(190, 162, 232, ${(finalAlpha * 0.85).toFixed(3)})`;
+        color = `rgba(196, 166, 236, ${(alpha * 0.9).toFixed(3)})`;
       }
 
       ctx.beginPath();
-      ctx.arc(x, screenY, p.radius, 0, Math.PI * 2);
-      ctx.fillStyle = fillStyle;
+      ctx.arc(x, y, p.radius, 0, Math.PI * 2);
+      ctx.fillStyle = color;
       ctx.fill();
 
     }
@@ -1518,15 +1484,10 @@ footer .small {
 
   }
 
-  /* -----------------------------------------------
-     RENDER & SMOOTH SCROLL
-  ------------------------------------------------ */
-
   function render(){
 
     ctx.clearRect(0, 0, W, H);
-    drawSoftMist();
-    drawParticles();
+    drawParticleLine();
 
   }
 
