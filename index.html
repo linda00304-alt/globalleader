@@ -53,7 +53,7 @@ body{
 
 /* ---------- 배경: 단색 + 실크 리본 ---------- */
 .stage{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--black)}
-#ribbon{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(22px)}
+#ribbon{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(38px)}
 .grain{
   position:absolute;inset:-50%;width:200%;height:200%;opacity:.08;mix-blend-mode:soft-light;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
@@ -69,8 +69,7 @@ body{
 .hero-parallax{position:relative;z-index:2;will-change:transform,opacity}
 .hero h1{margin:0;line-height:0}
 .hero-title{display:block;margin:0 auto;width:min(74vw,600px);height:auto;max-height:40vh;object-fit:contain;filter:drop-shadow(0 0 22px rgba(235,230,255,.12))}
-.hero-line{width:1px;height:44px;margin:22px auto 14px;background:linear-gradient(180deg,var(--gold-light),transparent)}
-.hero-sub{font-size:17px;font-weight:500;letter-spacing:.06em;color:var(--text)}
+.hero-sub{margin-top:34px;font-size:17px;font-weight:500;letter-spacing:.06em;color:var(--text)}
 .hero-cta{margin-top:32px}
 .scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-family:var(--serif);font-weight:600;font-size:12px;letter-spacing:.4em;color:var(--text-dim)}
 .scroll-hint::after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(180deg,var(--gold-light),transparent)}
@@ -96,7 +95,10 @@ main{max-width:1060px;margin:0 auto;padding:60px 0 40px}
 #routeGold{fill:none;stroke:var(--gold-light);stroke-width:1.4;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(210,174,98,.55))}
 #routeDot{fill:var(--gold-bright);filter:drop-shadow(0 0 8px rgba(233,209,160,.95)) drop-shadow(0 0 18px rgba(210,174,98,.6))}
 
-.stop{position:relative;z-index:2;padding:76px 0}
+.stop{--pt:64px;--pb:64px;position:relative;z-index:2;padding:var(--pt) 0 var(--pb)}
+.stop.g{--pt:24px;--pb:24px}
+.stop.gs{--pt:64px}
+.stop.ge{--pb:64px}
 .cap{position:relative;max-width:100%}
 .stop.r .cap{margin-left:calc(50% + 62px);width:calc(50% - 62px);padding-right:24px}
 .stop.l .cap{margin-right:calc(50% + 62px);width:calc(50% - 62px);padding-left:24px;text-align:right}
@@ -105,7 +107,7 @@ main{max-width:1060px;margin:0 auto;padding:60px 0 40px}
 .stop.c .cap p{margin-left:auto;margin-right:auto}
 
 /* 정거장 핀 */
-.pin{position:absolute;top:30px;left:0;width:0;height:0;z-index:3}
+.pin{position:absolute;top:calc(var(--pt) + 18px);left:0;width:0;height:0;z-index:3}
 .pin::before{
   content:"";position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;
   background:var(--black);border:1px solid rgba(210,174,98,.55);
@@ -159,17 +161,24 @@ p{color:var(--text-dim);font-size:15px;max-width:440px}
 .cloth.purple{--r:1.6deg;background:radial-gradient(ellipse at 30% 10%,#59436b,#301934 48%,#140c20)}
 .sample figcaption{margin-top:16px;font-family:var(--title);font-size:10px;letter-spacing:.2em;color:var(--text-dim);line-height:1.5}
 
-/* ---------- RSVP 티켓 ---------- */
-.ticket{border:1px solid rgba(210,174,98,.5);background:rgba(33,21,47,.3);padding-top:0;text-align:center}
-.ticket .top{padding:50px 28px 36px}
-.ticket .top h2{font-size:clamp(30px,4.2vw,44px)}
-.ticket .top p{margin:0 auto}
-.ticket .stub{position:relative;border-top:1px dashed rgba(210,174,98,.5);padding:34px 28px 40px}
-.ticket .stub::before,.ticket .stub::after{content:"";position:absolute;top:-11px;width:21px;height:21px;border-radius:50%;background:var(--black);border:1px solid rgba(210,174,98,.5)}
-.ticket .stub::before{left:-11px;clip-path:inset(0 0 0 50%)}
-.ticket .stub::after{right:-11px;clip-path:inset(0 50% 0 0)}
-.ticket .note{margin:22px auto 0;font-size:12px}
+/* ---------- RSVP: 박스 없는 엔딩 ---------- */
 .label{display:block;font-family:var(--title);font-weight:700;font-size:13px;letter-spacing:.26em;color:var(--gold-light);margin-bottom:16px}
+.ending{position:relative;text-align:center;padding:30px 0 20px}
+.ending::before{content:"";position:absolute;left:50%;top:-340px;width:980px;height:1100px;margin-left:-490px;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(210,174,98,.17),rgba(210,174,98,.07) 38%,rgba(210,174,98,.02) 68%,rgba(210,174,98,0) 100%);
+  opacity:0;transition:opacity 2.4s var(--ease)}
+.stop.c.on .ending::before{opacity:1}
+.stop.c .pin::before{width:16px;height:16px;left:-8px;top:-8px}
+.ending h2{font-size:clamp(34px,5vw,52px)}
+.ending p{margin:0 auto 34px}
+.cta-wrap{position:relative;display:inline-block}
+.cta-wrap .btn{z-index:2}
+.ring{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;
+  border:1px solid rgba(210,174,98,.38);opacity:0;transform:scale(.45);pointer-events:none;z-index:1}
+.stop.on .ring{animation:ring 7s ease-out 1.2s infinite}
+.stop.on .ring.r2{animation-delay:4.7s}
+@keyframes ring{0%{opacity:0;transform:scale(.45)}12%{opacity:.5}100%{opacity:0;transform:scale(1.9)}}
+.ending .note{margin:30px auto 0;font-size:12px}
 
 /* ---------- FOOTER ---------- */
 footer{text-align:center;padding:75px 24px 65px}
@@ -184,7 +193,10 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   .hero-top{font-size:min(10px,2.7vw);letter-spacing:.16em}
   .hero-title{width:min(82vw,500px)}
   .hero-sub{font-size:15px}
-  .stop{padding:54px 0}
+  .stop{--pt:48px;--pb:48px}
+  .stop.g{--pt:20px;--pb:20px}
+  .stop.gs{--pt:48px}
+  .stop.ge{--pb:48px}
   .stop.r .cap,.stop.l .cap,.stop.c .cap{margin:0 0 0 46px;width:calc(100% - 46px);padding:0 22px 0 0;text-align:left}
   .stop.l .ch-head,.stop.l .case{justify-content:flex-start}
   .stop.l .cap p,.stop.l .cap .mapbox{margin-left:0}
@@ -193,13 +205,14 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   .ch-head{flex-wrap:wrap;gap:4px 14px}
   .case{gap:18px}
   .sample{width:96px}.cloth{height:126px}
-  .ticket .top{padding:38px 20px 28px}
 }
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .cap{opacity:1;transform:none}
+  .ring{display:none}
+  .ending::before{opacity:1}
 }
 </style>
 </head>
@@ -218,7 +231,6 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   <div class="hero-top">SUNGKYUNKWAN UNIVERSITY · GLOBALLEADER</div>
   <div class="hero-parallax" id="heroContent">
     <h1><img class="hero-title" src="gld-title.png" alt="GLD Annual Night"></h1>
-    <div class="hero-line"></div>
     <div class="hero-sub">출범 15주년 글로벌리더학부의 밤 안내</div>
     <div class="hero-cta"><a class="btn" href="#join">참석하기</a></div>
   </div>
@@ -250,7 +262,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 </div>
 
 <!-- THE PROGRAM -->
-<div class="stop l" id="chapters">
+<div class="stop l g gs" id="chapters">
   <i class="pin"></i>
   <div class="cap">
     <h2>The Program</h2>
@@ -258,7 +270,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   </div>
 </div>
 
-<div class="stop r">
+<div class="stop r g">
   <i class="pin"></i>
   <div class="cap">
     <div class="ch-head"><span class="ch-label">CHAPTER 01</span><span class="ch-time">19:00 – 19:40</span></div>
@@ -267,7 +279,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   </div>
 </div>
 
-<div class="stop l">
+<div class="stop l g">
   <i class="pin"></i>
   <div class="cap">
     <div class="ch-head"><span class="ch-label">CHAPTER 02</span><span class="ch-time">19:50 – 20:30</span></div>
@@ -276,7 +288,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   </div>
 </div>
 
-<div class="stop r">
+<div class="stop r g ge">
   <i class="pin"></i>
   <div class="cap">
     <div class="ch-head"><span class="ch-label">CHAPTER 03</span><span class="ch-time">20:40 – 22:00</span></div>
@@ -300,7 +312,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 </div>
 
 <!-- THE DETAILS -->
-<div class="stop r" id="plan">
+<div class="stop r g gs" id="plan">
   <i class="pin"></i>
   <div class="cap">
     <h2>The Details</h2>
@@ -309,7 +321,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   </div>
 </div>
 
-<div class="stop l">
+<div class="stop l g">
   <i class="pin"></i>
   <div class="cap">
     <span class="k">TIME</span>
@@ -317,7 +329,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   </div>
 </div>
 
-<div class="stop r">
+<div class="stop r g">
   <i class="pin"></i>
   <div class="cap">
     <span class="k">VENUE</span>
@@ -361,7 +373,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   </div>
 </div>
 
-<div class="stop l">
+<div class="stop l g">
   <i class="pin"></i>
   <div class="cap">
     <span class="k">PARKING</span>
@@ -369,7 +381,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   </div>
 </div>
 
-<div class="stop r">
+<div class="stop r g">
   <i class="pin"></i>
   <div class="cap">
     <span class="k">DRESS CODE</span>
@@ -377,7 +389,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   </div>
 </div>
 
-<div class="stop l">
+<div class="stop l g ge">
   <i class="pin"></i>
   <div class="cap">
     <span class="k">AFTER PARTY</span>
@@ -393,16 +405,15 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 <div class="stop c" id="join">
   <i class="pin"></i>
   <div class="cap" style="padding-top:50px">
-    <div class="ticket">
-      <div class="top">
-        <span class="label">RSVP</span>
-        <h2>GLD 15th Anniversary</h2>
-        <p>12월 23일 글로벌리더학부의 밤에서 만나요.</p>
-      </div>
-      <div class="stub">
+    <div class="ending">
+      <span class="label">RSVP</span>
+      <h2>GLD 15th Anniversary</h2>
+      <p>12월 23일 글로벌리더학부의 밤에서 만나요.</p>
+      <div class="cta-wrap">
+        <i class="ring"></i><i class="ring r2"></i>
         <a class="btn" href="https://forms.gle/gJevdEoDQZoAzVLM9" target="_blank" rel="noopener noreferrer">참석하기</a>
-        <p class="note">재학생과 졸업생의 신청폼이 동일합니다.</p>
       </div>
+      <p class="note">재학생과 졸업생의 신청폼이 동일합니다.</p>
     </div>
   </div>
 </div>
@@ -433,21 +444,21 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   addEventListener('resize', resize); resize();
 
   var bands = [
-    {ph:0,   w:.34, a:[60,32,76,.55],  off:0},
-    {ph:1.3, w:.26, a:[38,20,52,.6],   off:.06},
-    {ph:2.4, w:.14, a:[110,66,128,.2], off:-.04}
+    {ph:0,   w:.34, a:[60,32,76,.26],  off:0},
+    {ph:1.3, w:.26, a:[38,20,52,.28],   off:.06},
+    {ph:2.4, w:.14, a:[110,66,128,.09], off:-.04}
   ];
 
   function center(y, b){
     var wy = y + sy;
     return W * (.5 + b.off
-      + Math.sin(wy*.00115 + b.ph + t*.25 + vel*.02) * .27
-      + Math.sin(wy*.00046 + 1.4 + b.ph) * .15);
+      + Math.sin(wy*.00115 + b.ph + t*.08 + vel*.006) * .2
+      + Math.sin(wy*.00046 + 1.4 + b.ph) * .1);
   }
   function half(y, b){
     var wy = y + sy;
-    var tw = .5 + .5*Math.sin(wy*.0017 + b.ph*2 + t*.2);   // 꼬임: 폭이 좁아졌다 넓어짐
-    return (W * b.w * (.35 + .65*tw)) * .5 + 14;
+    var tw = .5 + .5*Math.sin(wy*.0017 + b.ph*2 + t*.05);   // 꼬임: 폭이 좁아졌다 넓어짐
+    return (W * b.w * (.62 + .38*tw)) * .5 + 14;
   }
 
   function draw(){
@@ -474,7 +485,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 
   function loop(){
     var d = ty - sy;
-    sy += d * .06; vel += (d - vel) * .08; t += .004;
+    sy += d * .035; vel += (d - vel) * .05; t += .0015;
     draw();
     if(!reduce) requestAnimationFrame(loop);
   }
@@ -506,7 +517,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
     var mTop = main.getBoundingClientRect().top + scrollY;
 
     pinY = stops.map(function(s){
-      return s.getBoundingClientRect().top + scrollY - mTop + 30;
+      return s.getBoundingClientRect().top + scrollY - mTop + s.querySelector('.pin').offsetTop;
     });
     endY = pinY[pinY.length - 1];
 
