@@ -251,7 +251,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 /* =====================================================
    [수정 1] 섹션 간격 + 섹션 제목 왼쪽 시작 (PC 전용, 701px 이상)
 ===================================================== */
-#routeMist{display:none;fill:none}
+#routeParticles{display:none}
 
 @media(min-width:701px){
   /* 섹션 사이 간격을 Invitation→Program 수준으로 통일 */
@@ -312,12 +312,11 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   #join{--pt:70px}
   .stop.ge{--pb:90px}
 
-  /* 동선: 앞길을 미리 보여주던 점선은 숨기고,
-     지나온 구간만 입자 + 옅은 안개로 스크롤에 따라 생겨난다 */
-  #routeBase{display:none}
-  #routeMist{display:block;stroke:url(#mistGrad);stroke-width:100;stroke-linecap:butt;stroke-linejoin:round}
-  #routeGold{stroke:rgba(210,174,98,.34);stroke-width:1.6;stroke-dasharray:.1 4.9;stroke-linecap:round;filter:none}
-  #routeDot{display:none}
+  /* 동선: 입자들이 현재 위치 주변에서만 또렷하고(앞은 번지듯 나타나고 뒤는 서서히 사라짐),
+     글자 블록 사이 여백에서는 옅게 남는다. 점선·안개 없음 */
+  #routeBase,#routeGold,#routeDot{display:none}
+  #routeParticles{display:block}
+  #routeParticles path{fill:none;stroke:#D2AE62;stroke-linecap:round}
 
   /* 글자 주변은 선이 더 흐려지도록 아주 옅은 어두운 번짐 (박스 없음) */
   .cap{text-shadow:0 0 10px rgba(14,9,22,.95),0 0 4px rgba(14,9,22,.8)}
@@ -368,14 +367,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 <main id="route">
 
 <svg id="routeSvg" aria-hidden="true">
-  <defs>
-    <linearGradient id="mistGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#D2AE62" stop-opacity="0"/>
-      <stop offset=".5" stop-color="#D2AE62" stop-opacity=".055"/>
-      <stop offset="1" stop-color="#D2AE62" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <path id="routeMist"/>
+  <g id="routeParticles"></g>
   <path id="routeBase"/>
   <path id="routeGold"/>
   <circle id="routeDot" r="4.5"/>
@@ -639,8 +631,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   var base = document.getElementById('routeBase');
   var gold = document.getElementById('routeGold');
   var dot = document.getElementById('routeDot');
-  var mist = document.getElementById('routeMist');
-  var mg = document.getElementById('mistGrad');
+  var parts = [], pg = document.getElementById('routeParticles'), pb = [], PS = 5, LV = 12;
   var stops = [].slice.call(main.querySelectorAll('.stop'));
 
   var STEP = 8, samples = [], total = 0, pinY = [], endY = 0, segs = [], lastI = -1;
@@ -676,7 +667,6 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
       px = x; py = yy;
     }
     svg.setAttribute('width', W); svg.setAttribute('height', Hm);
-    if(mg){ mg.setAttribute('x1', cx - 26); mg.setAttribute('x2', cx + 26); }
     segs = samples.map(function(p,k){ return (k ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); });
     lastI = -1;
 
@@ -690,6 +680,41 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
       pin.style.setProperty('--cl', Math.max(14, Math.abs(edge - x) - 14) + 'px');
     });
 
+    // 모바일: 입자 동선 데이터 (글자 블록과의 거리로 '여백 정도' g를 미리 계산)
+    parts = [];
+    if(mobile){
+      var zones = stops.map(function(s){
+        var c = s.querySelector('.cap');
+        var st = s.getBoundingClientRect().top + scrollY - mTop;
+        return c ? [st + c.offsetTop, st + c.offsetTop + c.offsetHeight] : null;
+      }).filter(Boolean);
+      var sm = function(t){ return t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t); };
+      var rnd = function(n){ var v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+      for(var n = 0; n * PS <= endY; n++){
+        var py0 = n * PS, g = 1;
+        for(var z = 0; z < zones.length; z++){
+          var dd = py0 < zones[z][0] ? zones[z][0] - py0 : (py0 > zones[z][1] ? py0 - zones[z][1] : 0);
+          g = Math.min(g, sm(dd / 90));
+        }
+        var spread = rnd(n + .5) < .15 ? 18 : 7;
+        parts.push({
+          x: xAt(py0, cx, amp, fq) + (rnd(n + .1) - .5) * spread,
+          y: py0 + (rnd(n + .3) - .5) * 5,
+          a: .45 + rnd(n + .7) * .55,
+          s: rnd(n + .9) < .22 ? 1 : 0,
+          g: g
+        });
+      }
+      if(!pb.length){
+        for(var q = 0; q < 2 * LV; q++){
+          var el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          el.setAttribute('stroke-width', q < LV ? 1.2 : 2);
+          el.setAttribute('stroke-opacity', (((q % LV) + .5) / LV * .4).toFixed(3));
+          pg.appendChild(el); pb.push(el);
+        }
+      }
+    }
+
     // 모바일 RSVP 그라데이션이 푸터 끝까지 이어지도록 높이를 계산
     var endEl = main.querySelector('.ending'), ft = document.querySelector('footer');
     if(endEl && ft){
@@ -700,6 +725,32 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
     update();
   }
 
+  // 모바일: 현재 위치(anchor) 앞은 번지듯 나타나고, 뒤는 서서히 사라진다.
+  // 글자 블록 사이 여백(g)에서는 지나온 입자가 옅게 남고, 글자 구간에서는 더 흐려진다.
+  // 모든 변화는 연속 함수라 가로로 끊기는 경계가 생기지 않는다.
+  function drawParticles(anchor, top){
+    if(!parts.length || !pb.length) return;
+    var HEAD = 110, TAIL = 320, MEM = .3;
+    var i0 = Math.max(0, Math.floor((-top - 80) / PS));
+    var i1 = Math.min(parts.length - 1, Math.ceil((-top + innerHeight + 80) / PS));
+    var out = [];
+    for(var q = 0; q < pb.length; q++) out.push('');
+    for(var k = i0; k <= i1; k++){
+      var p = parts[k], d = anchor - p.y, ht = 0, mem = 0, x;
+      if(d < 0){
+        x = 1 + d / HEAD; ht = x > 0 ? x * x * (3 - 2 * x) : 0;
+      } else {
+        x = 1 - d / TAIL; ht = x > 0 ? x * x * (3 - 2 * x) : 0;
+        mem = MEM * p.g;
+      }
+      var al = Math.max(ht * (.2 + .8 * p.g), mem) * p.a;
+      var lv = Math.min(11, Math.floor(al * 12));
+      if(al <= 0 || (lv === 0 && al < .04)) continue;
+      out[p.s * 12 + lv] += 'M' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + 'h.01';
+    }
+    for(var j = 0; j < pb.length; j++) pb[j].setAttribute('d', out[j]);
+  }
+
   function update(){
     if(!samples.length) return;
     var mobile = innerWidth <= 700;
@@ -708,15 +759,17 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
     anchor = Math.max(0, Math.min(anchor, endY));
     var i = Math.min(samples.length - 1, Math.round(anchor / STEP));
     var s = samples[i];
-    if(i !== lastI){
-      // 지나간 구간 = 실선, 아직 안 간 구간 = 점선 (서로 겹치지 않게 경로를 나눠서 그린다)
-      gold.setAttribute('d', segs.slice(0, i + 1).join(''));
-      if(mobile && mist) mist.setAttribute('d', segs.slice(0, i + 1).join(''));
-      base.setAttribute('d', 'M' + segs[i].slice(1) + segs.slice(i + 1).join(''));
-      lastI = i;
+    if(mobile){
+      drawParticles(anchor, top);
+    } else {
+      if(i !== lastI){
+        // 지나간 구간 = 실선, 아직 안 간 구간 = 점선 (서로 겹치지 않게 경로를 나눠서 그린다)
+        gold.setAttribute('d', segs.slice(0, i + 1).join(''));
+        base.setAttribute('d', 'M' + segs[i].slice(1) + segs.slice(i + 1).join(''));
+        lastI = i;
+      }
+      base.style.strokeDashoffset = (s.len % 9);
     }
-    // 모바일 입자 패턴(주기 7px)은 이어지는 위상을 맞춘다
-    base.style.strokeDashoffset = (s.len % (mobile ? 7 : 9));
     dot.setAttribute('cx', s.x); dot.setAttribute('cy', s.y);
     stops.forEach(function(el, k){
       if(anchor >= pinY[k] - 4) el.classList.add('on');
