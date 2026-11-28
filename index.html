@@ -34,7 +34,7 @@ document.documentElement.classList.add('js');
 <style>
 
 /* =====================================================
-1. DESIGN SYSTEM (DARK PURPLE PALETTE)
+1. DESIGN SYSTEM
 ===================================================== */
 
 :root {
@@ -43,9 +43,9 @@ document.documentElement.classList.add('js');
   --purple:#21152F;
 
   --ivory:#F1EBE1;
-  --accent:#7A56A8;
-  --accent-light:#9D78CE;
-  --accent-bright:#C4A6EC;
+  --gold:#301934;
+  --gold-light:#57305E;
+  --gold-bright:#7F4C8A;
 
   --text:#E4DEEE;
   --text-dim:#BDB5C2;
@@ -84,12 +84,12 @@ body {
 }
 
 ::selection {
-  background:rgba(122,86,168,.35);
+  background:rgba(48,25,52,.55);
   color:var(--ivory);
 }
 
 /* =====================================================
-02. CONTINUOUS SURFACE ENVIRONMENT
+02. CONTINUOUS 3D ENVIRONMENT
 ===================================================== */
 
 .stage {
@@ -100,7 +100,7 @@ body {
   pointer-events:none;
   background:
     radial-gradient(ellipse at 50% 45%,
-      rgba(33,21,47,.24),
+      rgba(48,25,52,.28),
       transparent 65%),
     #08070B;
 }
@@ -119,7 +119,7 @@ body {
   inset:-50%;
   width:200%;
   height:200%;
-  opacity:.11;
+  opacity:.115;
   pointer-events:none;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
   mix-blend-mode:soft-light;
@@ -142,9 +142,9 @@ body {
   background:
     radial-gradient(
       ellipse at center,
-      transparent 28%,
-      rgba(0,0,0,.22) 68%,
-      rgba(0,0,0,.78) 120%
+      transparent 25%,
+      rgba(0,0,0,.18) 65%,
+      rgba(0,0,0,.75) 120%
     );
 }
 
@@ -161,9 +161,9 @@ body {
   z-index:100;
   background:linear-gradient(
     90deg,
-    var(--purple),
-    var(--accent),
-    var(--accent-light)
+    var(--gold),
+    var(--gold-light),
+    var(--gold-bright)
   );
   transform:scaleX(0);
   transform-origin:left;
@@ -190,7 +190,7 @@ section {
   font-weight:500;
   font-size:12px;
   letter-spacing:.28em;
-  color:var(--accent-light);
+  color:var(--gold-bright);
 }
 
 .label {
@@ -217,6 +217,8 @@ p {
 04. ORGANIC INFORMATION CONNECTORS
 ===================================================== */
 
+/* 각 전시 공간의 연결점 */
+
 section::before {
   content:"";
   position:absolute;
@@ -225,10 +227,10 @@ section::before {
   width:7px;
   height:7px;
   border-radius:50%;
-  background:var(--accent-bright);
+  background:var(--ivory);
   box-shadow:
-    0 0 12px rgba(157,120,206,.75),
-    0 0 32px rgba(92,58,138,.45);
+    0 0 12px rgba(241,235,225,.8),
+    0 0 35px rgba(87,48,94,.55);
   opacity:.85;
 }
 
@@ -241,7 +243,7 @@ section::after {
   height:1px;
   background:repeating-linear-gradient(
     90deg,
-    rgba(157,120,206,.55) 0 2px,
+    rgba(241,235,225,.6) 0 2px,
     transparent 2px 6px
   );
   transform:rotate(18deg);
@@ -257,7 +259,7 @@ section::after {
   top:18%;
   background:repeating-linear-gradient(
     90deg,
-    rgba(157,120,206,.5) 0 2px,
+    rgba(241,235,225,.55) 0 2px,
     transparent 2px 6px
   );
   transform:rotate(-32deg);
@@ -272,8 +274,8 @@ section::after {
   width:7px;
   height:7px;
   border-radius:50%;
-  background:var(--accent-bright);
-  box-shadow:0 0 14px rgba(157,120,206,.65);
+  background:var(--ivory);
+  box-shadow:0 0 15px rgba(241,235,225,.7);
 }
 
 /* =====================================================
@@ -319,7 +321,7 @@ section::after {
   font-weight:600;
   font-size:16px;
   letter-spacing:.45em;
-  color:var(--accent-light);
+  color:var(--gold-bright);
   margin-bottom:34px;
 }
 
@@ -335,7 +337,7 @@ section::after {
   height:auto;
   max-height:40vh;
   object-fit:contain;
-  filter:drop-shadow(0 0 22px rgba(157,120,206,.16));
+  filter:drop-shadow(0 0 22px rgba(235,230,255,.12));
 }
 
 .hero-line {
@@ -344,7 +346,7 @@ section::after {
   margin:22px auto 14px;
   background:linear-gradient(
     180deg,
-    var(--accent-light),
+    var(--gold-bright),
     transparent
   );
 }
@@ -380,7 +382,7 @@ section::after {
   margin:10px auto 0;
   background:linear-gradient(
     180deg,
-    var(--accent-light),
+    var(--gold-bright),
     transparent
   );
 }
@@ -413,7 +415,7 @@ section::after {
   margin:0 0 32px;
   background:linear-gradient(
     90deg,
-    var(--accent-light),
+    var(--gold-bright),
     transparent
   );
   transition:width 1.2s var(--ease);
@@ -438,7 +440,7 @@ section::after {
 
 #beginning .invite-tag b {
   font-weight:600;
-  color:var(--accent-bright);
+  color:var(--gold-bright);
 }
 
 #beginning .sub {
@@ -464,11 +466,11 @@ section::after {
 .chapter {
   position:relative;
   padding:38px 0;
-  border-top:1px solid rgba(157,120,206,.22);
+  border-top:1px solid rgba(87,48,94,.35);
 }
 
 .chapter:last-of-type {
-  border-bottom:1px solid rgba(157,120,206,.22);
+  border-bottom:1px solid rgba(87,48,94,.35);
 }
 
 .ch-head {
@@ -484,7 +486,7 @@ section::after {
   font-weight:500;
   font-size:14px;
   letter-spacing:.12em;
-  color:var(--accent-bright);
+  color:var(--gold-bright);
 }
 
 .chapter h3 {
@@ -518,7 +520,7 @@ section::after {
   height:150px;
   position:relative;
   overflow:hidden;
-  border:1px solid rgba(157,120,206,.32);
+  border:1px solid rgba(87,48,94,.45);
   box-shadow:0 15px 50px rgba(0,0,0,.4);
 }
 
@@ -529,9 +531,9 @@ section::after {
   background:
     linear-gradient(
       145deg,
-      rgba(255,255,255,.1),
+      rgba(255,255,255,.12),
       transparent 45%,
-      rgba(0,0,0,.32)
+      rgba(0,0,0,.3)
     );
 }
 
@@ -539,8 +541,8 @@ section::after {
   background:
     radial-gradient(
       ellipse at 30% 10%,
-      #342f3d,
-      #16121d 48%,
+      #39333c,
+      #17141c 48%,
       #050407
     );
 }
@@ -549,9 +551,9 @@ section::after {
   background:
     radial-gradient(
       ellipse at 30% 10%,
-      #5b3e7a,
-      #2e1b44 48%,
-      #12091e
+      #59436b,
+      #301934 48%,
+      #140c20
     );
 }
 
@@ -565,6 +567,27 @@ section::after {
   margin-bottom:40px;
 }
 
+.dress-card {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(48,25,52,.65),
+      rgba(14,10,28,.75)
+    );
+  border:1px solid rgba(87,48,94,.4);
+  padding:36px 32px;
+  margin-bottom:20px;
+  backdrop-filter:blur(15px);
+}
+
+.dress-card .label {
+  margin-bottom:12px;
+}
+
+.dress-card p {
+  font-size:14px;
+}
+
 /* =====================================================
 10. THE DETAILS
 ===================================================== */
@@ -574,11 +597,11 @@ section::after {
   grid-template-columns:160px 1fr;
   gap:24px;
   padding:26px 0;
-  border-top:1px solid rgba(157,120,206,.22);
+  border-top:1px solid rgba(87,48,94,.35);
 }
 
 .plan-item:last-child {
-  border-bottom:1px solid rgba(157,120,206,.22);
+  border-bottom:1px solid rgba(87,48,94,.35);
 }
 
 .plan-item .v {
@@ -587,9 +610,9 @@ section::after {
 }
 
 .plan-item .v a {
-  color:var(--accent-light);
+  color:var(--gold-bright);
   text-decoration:none;
-  border-bottom:1px solid rgba(157,120,206,.45);
+  border-bottom:1px solid rgba(127,76,138,.5);
 }
 
 .plan-item .v small {
@@ -603,7 +626,7 @@ section::after {
 .map-wrap {
   margin-top:20px;
   max-width:640px;
-  border:1px solid rgba(157,120,206,.35);
+  border:1px solid rgba(87,48,94,.45);
   overflow:hidden;
   background:#111;
 }
@@ -651,12 +674,12 @@ section::after {
   padding:0;
 
   text-align:center;
-  border:1px solid rgba(176,138,226,.55);
+  border:1px solid rgba(127,76,138,.65);
 
   background:linear-gradient(
     180deg,
-    rgba(138,98,194,.26),
-    rgba(56,32,90,.22)
+    rgba(87,48,94,.32),
+    rgba(48,25,52,.24)
   );
 
   backdrop-filter:blur(12px);
@@ -665,9 +688,9 @@ section::after {
     inset 0 1px 0 rgba(255,255,255,.22),
     inset 0 -12px 20px rgba(0,0,0,.32),
     0 10px 26px rgba(0,0,0,.5),
-    0 0 28px rgba(107,68,163,.18);
+    0 0 28px rgba(48,25,52,.28);
 
-  color:var(--accent-bright);
+  color:var(--ivory);
   text-decoration:none;
   text-shadow:0 1px 8px rgba(0,0,0,.65);
 
@@ -688,8 +711,8 @@ section::after {
   inset:0;
   background:linear-gradient(
     180deg,
-    #b691e8,
-    #7850ad
+    #6d3f75,
+    #301934
   );
   transform:translateY(101%);
   transition:transform .5s var(--ease);
@@ -720,7 +743,7 @@ section::after {
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.35),
     0 14px 32px rgba(0,0,0,.55),
-    0 0 36px rgba(122,86,168,.35);
+    0 0 36px rgba(87,48,94,.45);
 }
 
 .btn:hover::before,
@@ -769,16 +792,16 @@ footer .small {
   font-weight:500;
   font-size:14px;
   letter-spacing:.02em;
-  color:var(--accent-light);
+  color:var(--gold-bright);
   text-decoration:none;
-  border-bottom:1px solid rgba(157,120,206,.45);
+  border-bottom:1px solid rgba(127,76,138,.5);
   transition:all .4s var(--ease);
 }
 
 .insta-link:hover,
 .insta-link:focus-visible {
-  color:var(--accent-bright);
-  border-bottom-color:var(--accent-bright);
+  color:var(--ivory);
+  border-bottom-color:var(--ivory);
   outline:none;
 }
 
@@ -824,6 +847,10 @@ footer .small {
 
   .swatch {
     height:115px;
+  }
+
+  .dress-card {
+    padding:28px 22px;
   }
 
   .chapter {
@@ -883,7 +910,7 @@ footer .small {
 <div class="progress" id="progress"></div>
 
 <!-- =====================================================
-     CONTINUOUS PARTICLE LINE STAGE
+     CONTINUOUS 3D SURFACE
 ===================================================== -->
 
 <div class="stage" aria-hidden="true">
@@ -1294,7 +1321,7 @@ footer .small {
 </footer>
 
 <!-- =====================================================
-15. PARTICLE-BUILT CONTOUR LINE ENGINE
+15. CONTINUOUS ORGANIC SURFACE ENGINE
 ===================================================== -->
 
 <script>
@@ -1314,26 +1341,33 @@ footer .small {
 
   let scrollY = window.scrollY;
   let targetScroll = scrollY;
-  let tick = 0;
+  let progress = 0;
 
-  function mulberry32(seed){
-    let a = seed >>> 0;
-    return function(){
-      a |= 0;
-      a = a + 0x6D2B79F5 | 0;
-      let t = Math.imul(a ^ a >>> 15, 1 | a);
-      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
-    };
+  let time = 0;
+
+  function resize(){
+
+    DPR = Math.min(window.devicePixelRatio || 1,2);
+
+    W = window.innerWidth;
+    H = window.innerHeight;
+
+    canvas.width = W * DPR;
+    canvas.height = H * DPR;
+
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+
   }
 
-  const rand = mulberry32(20261223);
+  window.addEventListener('resize',resize);
+  resize();
 
-  /* -----------------------------------------------
-     연속 곡선 궤적 (실선은 그리지 않고 입자의 뼈대로만 사용)
-  ------------------------------------------------ */
+  function curveX(y){
 
-  function lineXAtWorld(worldY){
+    const worldY = y + scrollY;
 
     const wave1 = Math.sin(worldY * .00125) * .30;
     const wave2 = Math.sin(worldY * .00049 + 1.4) * .16;
@@ -1345,138 +1379,145 @@ footer .small {
 
   }
 
-  function lineSlopeAtWorld(worldY){
+  function curveWidth(y){
 
-    const eps = 6;
-    return (lineXAtWorld(worldY + eps) - lineXAtWorld(worldY - eps)) / (eps * 2);
+    const worldY = y + scrollY;
+
+    const wave = Math.sin(worldY * .0011 + .7);
+
+    return Math.min(W * .68, 300 + W * .12 + wave * W * .12);
 
   }
 
-  /* -----------------------------------------------
-     입자들로 이루어진 2가닥의 곡선 라인
-     - main strand: 중심 궤적을 촘촘히 따라가는 입자 선
-     - twin strand: 중심에서 살짝 어긋나며 교차/호흡하는 보조 입자 선
-  ------------------------------------------------ */
+  function drawSurface(){
 
-  const WORLD_SPAN = 5600;
-  const particles = [];
+    const step = 5;
 
-  // 1) 중심 궤적을 따라 조밀하게 이어지는 입자들 (선 형태 형성)
-  const CORE_COUNT = 680;
-  for(let i = 0; i < CORE_COUNT; i++){
+    const left = [];
+    const right = [];
 
-    const worldY = (i / CORE_COUNT) * WORLD_SPAN + (rand() - 0.5) * 8;
-    const u1 = Math.max(1e-4, rand());
-    const u2 = rand();
-    const gauss = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
+    for(let y = -100; y <= H + 100; y += step){
 
-    particles.push({
-      kind: 'core',
-      worldY,
-      // 선 두께: 기본은 좁게(0~14px) 모이고, 굴곡 구간에서만 약간 숨 쉬듯 벌어짐
-      spreadPx: gauss * 6.5,
-      alongOffset: (rand() - 0.5) * 6,
-      radius: 0.75 + rand() * 1.45,
-      baseAlpha: 0.24 + rand() * 0.42,
-      phase: rand() * Math.PI * 2,
-      speed: 0.01 + rand() * 0.015,
-      tone: rand()
+      const x = curveX(y);
+      const width = curveWidth(y);
+
+      const leftX = x - width * .5;
+      const rightX = x + width * .5;
+
+      left.push([leftX,y]);
+      right.push([rightX,y]);
+
+    }
+
+    ctx.beginPath();
+
+    left.forEach((p,i)=>{
+      if(i===0) ctx.moveTo(p[0],p[1]);
+      else ctx.lineTo(p[0],p[1]);
     });
 
-  }
+    for(let i=right.length-1;i>=0;i--){
+      ctx.lineTo(right[i][0],right[i][1]);
+    }
 
-  // 2) 곡선 주변을 감싸며 흐르는 미세 입자들
-  const HALO_COUNT = 220;
-  for(let i = 0; i < HALO_COUNT; i++){
+    ctx.closePath();
 
-    const worldY = rand() * WORLD_SPAN;
-    const u1 = Math.max(1e-4, rand());
-    const u2 = rand();
-    const gauss = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
+    const base = ctx.createLinearGradient(0,0,W,0);
 
-    particles.push({
-      kind: 'halo',
-      worldY,
-      spreadPx: gauss * 24,
-      alongOffset: (rand() - 0.5) * 14,
-      radius: 0.55 + rand() * 1.15,
-      baseAlpha: 0.08 + rand() * 0.18,
-      phase: rand() * Math.PI * 2,
-      speed: 0.008 + rand() * 0.012,
-      tone: rand()
-    });
+    base.addColorStop(0,'rgba(5,4,7,.98)');
+    base.addColorStop(.16,'rgba(22,12,26,.94)');
+    base.addColorStop(.34,'rgba(48,25,52,.82)');
+    base.addColorStop(.47,'rgba(82,43,89,.88)');
+    base.addColorStop(.51,'rgba(112,60,122,.96)');
+    base.addColorStop(.57,'rgba(64,33,70,.9)');
+    base.addColorStop(.75,'rgba(26,14,30,.92)');
+    base.addColorStop(1,'rgba(5,4,7,.99)');
 
-  }
-
-  function resize(){
-
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
-
-    W = window.innerWidth;
-    H = window.innerHeight;
-
-    canvas.width = W * DPR;
-    canvas.height = H * DPR;
-
-    canvas.style.width = W + 'px';
-    canvas.style.height = H + 'px';
-
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-
-  }
-
-  window.addEventListener('resize', resize);
-  resize();
-
-  /* -----------------------------------------------
-     입자 선 렌더링 (실선 stroke 없이 오직 입자 집합으로 선 표현)
-  ------------------------------------------------ */
-
-  function drawParticleLine(){
-
-    const viewTop = scrollY - 120;
-    const viewBottom = scrollY + H + 120;
+    ctx.fillStyle = base;
+    ctx.fill();
 
     ctx.save();
 
-    for(let i = 0; i < particles.length; i++){
+    ctx.globalCompositeOperation = 'screen';
 
-      const p = particles[i];
+    const glow = ctx.createRadialGradient(
+      W * (.35 + Math.sin(scrollY*.0004)*.08),
+      H * .43,
+      0,
+      W * .4,
+      H * .5,
+      W * .65
+    );
 
-      let wy = p.worldY;
-      while(wy < viewTop) wy += WORLD_SPAN;
-      while(wy > viewBottom) wy -= WORLD_SPAN;
+    glow.addColorStop(0,'rgba(127,76,138,.24)');
+    glow.addColorStop(.3,'rgba(87,48,94,.13)');
+    glow.addColorStop(.65,'rgba(48,25,52,.04)');
+    glow.addColorStop(1,'rgba(0,0,0,0)');
 
-      const screenY = wy - scrollY;
-      if(screenY < -100 || screenY > H + 100) continue;
+    ctx.fillStyle = glow;
+    ctx.fillRect(0,0,W,H);
 
-      const cx = lineXAtWorld(wy);
-      const slope = lineSlopeAtWorld(wy);
-      const bend = Math.min(1, Math.abs(slope) * 0.85);
+    ctx.restore();
 
-      // 굴곡(bend)이 커질 때만 입자 간격이 미세하게 퍼지며 빛이 살아남
-      const bendSpreadScale = p.kind === 'core' ? (1 + bend * 0.75) : (1 + bend * 0.45);
-      const drift = Math.sin(tick * p.speed + p.phase) * (p.kind === 'core' ? 1.8 : 4.5);
+    ctx.save();
 
-      const x = cx + p.spreadPx * bendSpreadScale + drift;
-      const y = screenY + Math.cos(tick * p.speed + p.phase) * 1.2;
+    ctx.beginPath();
 
-      const twinkle = 0.78 + 0.22 * Math.sin(tick * (p.speed * 1.6) + p.phase);
-      const alpha = Math.min(0.72, p.baseAlpha * twinkle * (0.85 + bend * 0.35));
+    left.forEach((p,i)=>{
+      if(i===0) ctx.moveTo(p[0],p[1]);
+      else ctx.lineTo(p[0],p[1]);
+    });
 
-      let color;
-      if(p.tone < 0.5){
-        color = `rgba(116, 76, 168, ${alpha.toFixed(3)})`;
-      } else if(p.tone < 0.86){
-        color = `rgba(154, 114, 206, ${alpha.toFixed(3)})`;
-      } else {
-        color = `rgba(196, 166, 236, ${(alpha * 0.9).toFixed(3)})`;
-      }
+    ctx.strokeStyle = 'rgba(127,76,138,.36)';
+    ctx.lineWidth = 1.2;
+    ctx.shadowColor = 'rgba(87,48,94,.55)';
+    ctx.shadowBlur = 24;
+    ctx.stroke();
 
-      ctx.beginPath();
-      ctx.arc(x, y, p.radius, 0, Math.PI * 2);
-      ctx.fillStyle = color;
-      ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+
+    ctx.beginPath();
+
+    right.forEach((p,i)=>{
+      if(i===0) ctx.moveTo(p[0],p[1]);
+      else ctx.lineTo(p[0],p[1]);
+    });
+
+    ctx.strokeStyle = 'rgba(0,0,0,.48)';
+    ctx.lineWidth = 2;
+    ctx.shadowColor = 'rgba(0,0,0,.8)';
+    ctx.shadowBlur = 30;
+    ctx.stroke();
+
+    ctx.restore();
+
+    ctx.save();
+
+    ctx.globalCompositeOperation = 'screen';
+
+    for(let i=0;i<3;i++){
+
+      const y = H * (.18 + i*.31);
+
+      const x = curveX(y);
+
+      const reflection = ctx.createRadialGradient(
+        x - W*.08,
+        y,
+        0,
+        x,
+        y,
+        W*.43
+      );
+
+      reflection.addColorStop(0,'rgba(127,76,138,.14)');
+      reflection.addColorStop(.4,'rgba(48,25,52,.05)');
+      reflection.addColorStop(1,'rgba(0,0,0,0)');
+
+      ctx.fillStyle = reflection;
+      ctx.fillRect(0,0,W,H);
 
     }
 
@@ -1484,10 +1525,34 @@ footer .small {
 
   }
 
+  function drawAmbient(){
+
+    const shift = Math.sin(scrollY*.00035);
+
+    const ambient = ctx.createRadialGradient(
+      W*(.5 + shift*.2),
+      H*(.35 + shift*.1),
+      0,
+      W*.5,
+      H*.5,
+      W*.85
+    );
+
+    ambient.addColorStop(0,'rgba(48,25,52,.22)');
+    ambient.addColorStop(.5,'rgba(33,21,47,.06)');
+    ambient.addColorStop(1,'rgba(0,0,0,0)');
+
+    ctx.fillStyle = ambient;
+    ctx.fillRect(0,0,W,H);
+
+  }
+
   function render(){
 
-    ctx.clearRect(0, 0, W, H);
-    drawParticleLine();
+    ctx.clearRect(0,0,W,H);
+
+    drawAmbient();
+    drawSurface();
 
   }
 
@@ -1495,13 +1560,13 @@ footer .small {
 
     if(!reduce){
 
-      scrollY += (targetScroll - scrollY) * 0.065;
+      scrollY += (targetScroll-scrollY)*.065;
 
-      if(Math.abs(targetScroll - scrollY) < 0.05){
+      if(Math.abs(targetScroll-scrollY)<.05){
         scrollY = targetScroll;
       }
 
-      tick += 1;
+      time += .004;
 
     } else {
 
@@ -1517,9 +1582,11 @@ footer .small {
 
   }
 
-  window.addEventListener('scroll', () => {
+  window.addEventListener('scroll',()=>{
+
     targetScroll = window.scrollY;
-  }, { passive: true });
+
+  },{passive:true});
 
   targetScroll = window.scrollY;
 
@@ -1550,13 +1617,14 @@ footer .small {
 
     const observer = new IntersectionObserver(
 
-      entries => {
+      entries=>{
 
-        entries.forEach(entry => {
+        entries.forEach(entry=>{
 
           if(entry.isIntersecting){
 
             entry.target.classList.add('in');
+
             observer.unobserve(entry.target);
 
           }
@@ -1566,25 +1634,27 @@ footer .small {
       },
 
       {
-        threshold: .15,
-        rootMargin: '0px 0px -5% 0px'
+        threshold:.15,
+        rootMargin:'0px 0px -5% 0px'
       }
 
     );
 
-    targets.forEach(target => {
+    targets.forEach(target=>{
       observer.observe(target);
     });
 
   } else {
 
-    targets.forEach(target => {
+    targets.forEach(target=>{
       target.classList.add('in');
     });
 
   }
 
+
   const bar = document.getElementById('progress');
+
   const hero = document.getElementById('heroContent');
 
   let ticking = false;
@@ -1595,20 +1665,20 @@ footer .small {
     const vh = window.innerHeight;
 
     const total =
-      document.documentElement.scrollHeight - vh;
+      document.documentElement.scrollHeight-vh;
 
-    const p = total > 0 ? y / total : 0;
+    const p = total>0 ? y/total : 0;
 
     bar.style.transform =
-      'scaleX(' + p + ')';
+      'scaleX('+p+')';
 
-    if(!reduce && y < vh){
+    if(!reduce && y<vh){
 
       hero.style.transform =
-        'translateY(' + (y * .18) + 'px)';
+        'translateY('+(y*.18)+'px)';
 
       hero.style.opacity =
-        Math.max(0, 1 - y / vh * 1.35);
+        Math.max(0,1-y/vh*1.35);
 
     }
 
@@ -1616,16 +1686,17 @@ footer .small {
 
   }
 
-  window.addEventListener('scroll', () => {
+  window.addEventListener('scroll',()=>{
 
     if(!ticking){
 
       requestAnimationFrame(onScroll);
+
       ticking = true;
 
     }
 
-  }, { passive: true });
+  },{passive:true});
 
   onScroll();
 
