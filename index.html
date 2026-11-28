@@ -540,7 +540,12 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 
   var STEP = 8, samples = [], total = 0, pinY = [], endY = 0, segs = [], lastI = -1;
 
-  function xAt(y, cx, amp){ return cx + amp * Math.sin(y * .006); }
+  function xAt(y, cx, amp){
+    // 끝에 가까워질수록 흔들림이 0으로 수렴 → RSVP 정중앙에 도착
+    var k = Math.max(0, Math.min(1, (endY - y) / 420));
+    k = k * k * (3 - 2 * k);
+    return cx + amp * Math.sin(y * .006) * k;
+  }
 
   function layout(){
     var W = main.clientWidth, Hm = main.offsetHeight;
