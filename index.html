@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#06050a">
 <meta name="description" content="출범 15주년 글로벌리더학부의 밤 | 2026.12.23(수) 19:00 · 600주년기념관 5층 조병두홀">
 
@@ -42,7 +42,7 @@
   --ease:cubic-bezier(.22,.8,.24,1);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--black)}
+html{scroll-behavior:smooth;background:var(--black);touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 body{
   background:var(--black);color:var(--text);
   font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.8;
@@ -197,7 +197,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   .stop.g{--pt:20px;--pb:20px}
   .stop.gs{--pt:48px}
   .stop.ge{--pb:48px}
-  .stop.r .cap,.stop.l .cap,.stop.c .cap{margin:0 0 0 46px;width:calc(100% - 46px);padding:0 22px 0 0;text-align:left}
+  .stop.r .cap,.stop.l .cap,.stop.c .cap{margin:0 0 0 48px;width:calc(100% - 48px);padding:0 18px 0 0;text-align:left}
   .stop.l .ch-head,.stop.l .case{justify-content:flex-start}
   .stop.l .cap p,.stop.l .cap .mapbox{margin-left:0}
   .stop.l .pin::after{left:6px;right:auto;transform-origin:left;background:linear-gradient(90deg,rgba(210,174,98,.7),rgba(210,174,98,0))}
@@ -205,6 +205,34 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   .ch-head{flex-wrap:wrap;gap:4px 14px}
   .case{gap:18px}
   .sample{width:96px}.cloth{height:126px}
+}
+
+@media(max-width:700px){
+  body{font-size:14px}
+  p{font-size:13.5px;max-width:none}
+  .k,.ch-label,.label{font-size:11px;letter-spacing:.22em;margin-bottom:8px}
+  h2{font-size:30px;margin-bottom:16px}
+  .cap .v{font-size:14.5px;line-height:1.85}
+  .cap .v small{font-size:12px}
+  .invite-tag{font-size:17px}
+  .sub{font-size:14px;margin-bottom:20px}
+  .invite-body p{line-height:1.9;margin-bottom:13px}
+  .ch-time{font-size:12.5px}
+  .cap h3{font-size:16.5px}
+  .cap .mapnote{font-size:12px}
+  .hero-top{font-size:min(9px,2.4vw)}
+  .hero-title{width:min(66vw,400px)}
+  .hero-sub{font-size:13.5px;margin-top:26px}
+  .btn{width:150px;height:40px;line-height:38px;font-size:13.5px}
+  .sample{width:84px}.cloth{height:112px}.sample figcaption{font-size:9px;margin-top:12px}
+  .ending h2{font-size:28px}.ending p{margin-bottom:26px}.ending .note{font-size:11.5px}
+  .ring{width:190px;height:190px;margin:-95px 0 0 -95px}
+  .pin{top:calc(var(--pt) + 14px)}
+  .pin::before{width:10px;height:10px;left:-5px;top:-5px}
+  .stop.c .pin::before{width:13px;height:13px;left:-6.5px;top:-6.5px}
+  .insta-link{font-size:13px}
+  footer .small{font-size:11px}
+  .footer-logo{height:40px}
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -450,14 +478,14 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   ];
 
   function center(y, b){
-    var wy = y + sy;
+    var wy = y + sy * .22;
     return W * (.5 + b.off
-      + Math.sin(wy*.00115 + b.ph + t*.08 + vel*.006) * .2
+      + Math.sin(wy*.00115 + b.ph + t*.05) * .2
       + Math.sin(wy*.00046 + 1.4 + b.ph) * .1);
   }
   function half(y, b){
-    var wy = y + sy;
-    var tw = .5 + .5*Math.sin(wy*.0017 + b.ph*2 + t*.05);   // 꼬임: 폭이 좁아졌다 넓어짐
+    var wy = y + sy * .22;
+    var tw = .5 + .5*Math.sin(wy*.0017 + b.ph*2 + t*.03);   // 꼬임: 폭이 좁아졌다 넓어짐
     return (W * b.w * (.62 + .38*tw)) * .5 + 14;
   }
 
@@ -485,7 +513,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 
   function loop(){
     var d = ty - sy;
-    sy += d * .035; vel += (d - vel) * .05; t += .0015;
+    sy += d * .02; t += .001;
     draw();
     if(!reduce) requestAnimationFrame(loop);
   }
@@ -512,8 +540,8 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   function layout(){
     var W = main.clientWidth, Hm = main.offsetHeight;
     var mobile = innerWidth <= 700;
-    var cx = mobile ? 20 : W / 2;
-    var amp = mobile ? 5 : 24;
+    var cx = mobile ? 12 : W / 2;
+    var amp = mobile ? 4 : 24;
     var mTop = main.getBoundingClientRect().top + scrollY;
 
     pinY = stops.map(function(s){
@@ -539,7 +567,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
       var x = xAt(pinY[i], cx, amp);
       pin.style.left = x + 'px';
       var side = s.classList.contains('c') ? 'c' : (mobile ? 'r' : (s.classList.contains('r') ? 'r' : 'l'));
-      var edge = mobile ? 46 : (side === 'r' ? cx + 62 : cx - 62);
+      var edge = mobile ? 48 : (side === 'r' ? cx + 62 : cx - 62);
       if(side === 'c') edge = x;
       pin.style.setProperty('--cl', Math.max(14, Math.abs(edge - x) - 14) + 'px');
     });
@@ -591,6 +619,10 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   addEventListener('scroll', function(){ if(!ticking){ requestAnimationFrame(onScroll); ticking = true; } }, {passive:true});
   onScroll();
 })();
+</script>
+<script>
+document.addEventListener('gesturestart',function(e){e.preventDefault()});
+document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preventDefault()},{passive:false});
 </script>
 </body>
 </html>
