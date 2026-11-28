@@ -5,28 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#06050a">
 <meta name="description" content="출범 15주년 글로벌리더학부의 밤 | 2026.12.23(수) 19:00 · 600주년기념관 5층 조병두홀">
- 
-<!-- 링크 미리보기(카카오톡·문자·SNS 썸네일) 설정
-     ★ 아래 "https://여기에-본인주소.vercel.app" 부분을 실제 Vercel 주소로 바꾸세요 (og-image.jpg 파일도 같이 올려야 합니다) -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="GLD ANNUAL NIGHT">
-<meta property="og:title" content="GLD ANNUAL NIGHT">
-<meta property="og:description" content="출범 15주년 글로벌리더학부의 밤 | 2026.12.23(수) 19:00 · 600주년기념관 5층 조병두홀">
-<meta property="og:url" content="https://globalleader-annualnight.vercel.app/">
-<meta property="og:image" content="https://globalleader-annualnight.vercel.app/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="gld-logo.png"><!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#06050a">
-<meta name="description" content="출범 15주년 글로벌리더학부의 밤 | 2026.12.23(수) 19:00 · 600주년기념관 5층 조병두홀">
- 
-<!-- 링크 미리보기(카카오톡·문자·SNS 썸네일) 설정
-     ★ 아래 "https://여기에-본인주소.vercel.app" 부분을 실제 Vercel 주소로 바꾸세요 (og-image.jpg 파일도 같이 올려야 합니다) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GLD ANNUAL NIGHT">
 <meta property="og:title" content="GLD ANNUAL NIGHT">
@@ -38,33 +16,20 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="gld-logo.png">
 <title>GLD ANNUAL NIGHT</title>
- 
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<!-- 메인 제목은 이미지(gld-title.png) / 라벨: Cinzel (숫자가 또렷한 격식체) / 소제목: Cormorant Garamond -->
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<!-- 한글/본문: Pretendard -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
- 
-<!-- JS가 켜져 있을 때만 '숨김 → 등장' 효과 적용 (JS가 꺼져도 내용은 보이게) -->
 <script>document.documentElement.classList.add('js');</script>
- 
+
 <style>
-/* =========================================================
-   디자인 토큰 (색상/폰트는 여기서 한 번에 수정)
-   ========================================================= */
 :root{
-  --black:#06050a;
-  --deep-purple:#1a1030;
-  --purple-mid:#2a1a4a;
-  --ivory:#f1ebe1;
-  --gold:#d2ae62;
-  --gold-light:#f0d891;
-  --gold-dark:#9a7a35;
-  --gold-soft:rgba(210,174,98,.4);
-  --text:#e4deee;
-  --text-dim:#c6bfd6;
+  --black:#06050a;--deep-purple:#1a1030;--purple-mid:#2a1a4a;
+  --ivory:#f1ebe1;--gold:#d2ae62;--gold-light:#f0d891;--gold-dark:#9a7a35;
+  --gold-soft:rgba(210,174,98,.4);--text:#e4deee;--text-dim:#c6bfd6;
+  --lav:#b79cff;--lav-light:#e8dcff;--lav-deep:#6d4bd1;
   --title:'Cinzel','Noto Serif KR',serif;
   --serif:'Cormorant Garamond','Noto Serif KR',serif;
   --display:'Playfair Display','Cormorant Garamond',serif;
@@ -73,582 +38,352 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-  background:var(--black);
-  color:var(--text);
-  font-family:var(--sans);
-  font-weight:400;
-  font-size:16px;
-  line-height:1.8;
-  letter-spacing:-0.01em;
-  word-break:keep-all;
-  font-variant-numeric:lining-nums;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
- 
-/* 화면 전체를 비추는 고정 조명 무대 위에 내용이 올라감 */
-.hero,main,footer{position:relative;z-index:2}
- 
-section{padding:130px 24px;max-width:960px;margin:0 auto;position:relative}
- 
-/* 라벨: 숫자가 깨지지 않도록 Cinzel 사용 */
-.label,.ch-label,.plan-item .k{
-  font-family:var(--title);
-  font-weight:500;
-  font-size:12px;letter-spacing:.28em;
-  color:var(--gold);
-}
+body{background:var(--black);color:var(--text);font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.8;letter-spacing:-0.01em;word-break:keep-all;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+main,footer{position:relative;z-index:2}
+
+.label,.ch-label,.plan-item .k{font-family:var(--title);font-weight:500;font-size:12px;letter-spacing:.28em;color:var(--gold)}
 .label{margin-bottom:20px;display:block}
-h2{
-  font-family:var(--serif);
-  font-weight:600;
-  font-size:clamp(34px,5vw,54px);
-  color:var(--ivory);
-  line-height:1.2;
-  margin-bottom:28px;
-}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(34px,5vw,54px);color:var(--ivory);line-height:1.2;margin-bottom:28px}
 p{color:var(--text-dim);font-size:15px;max-width:640px}
- 
-/* 상단 스크롤 진행 바 */
-.progress{
-  position:fixed;top:0;left:0;height:3px;width:100%;
-  background:linear-gradient(90deg,var(--gold-dark),var(--gold-light));
-  transform-origin:0 50%;transform:scaleX(0);
-  z-index:50;
-}
- 
+.room p,.room h2,.room h3,.room .v,.room .k{text-shadow:0 1px 16px rgba(0,0,0,.8),0 0 4px rgba(0,0,0,.5)}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--lav-deep),var(--lav-light));transform-origin:0 50%;transform:scaleX(0);z-index:50}
+
 /* =========================================================
-   STAGE — 스크롤할 때마다 전시장(방)의 조명 연출이 바뀜
-   각 .scene 이 하나의 전시실이고, 섹션에 도달하면 부드럽게 교체됨
+   STAGE (고정 배경)
+   #room  : 첫 화면 — 어두운 방과 보라빛 틈 (레퍼런스 1)
+   #glow  : 선 주변으로 번지는 보라빛 명암 (레퍼런스 2)
+   #parts : 위에서 떨어져 선을 만드는 입자
    ========================================================= */
-.stage{
-  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
-  background:
-    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(42,26,74,.5), transparent 70%),
-    linear-gradient(180deg,#0a0714 0%, var(--black) 70%);
-}
-.track{
-  position:absolute;top:0;left:0;right:0;height:3px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.12) 20%,rgba(255,255,255,.12) 80%,transparent);
-  z-index:4;
-}
-/* 바닥(전시장 마루) 느낌: 아래쪽이 살짝 밝아짐 */
-.floor{
-  position:absolute;left:0;right:0;bottom:0;height:30%;
-  background:linear-gradient(180deg,transparent,rgba(255,255,255,.035));
-}
-.vignette{
-  position:absolute;inset:0;z-index:5;
-  background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(0,0,0,.75) 100%);
-}
- 
-/* 전시실(장면) 하나 */
-.scene{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
-.scene.active{opacity:1}
- 
-/* 조명 기구 */
-.lamp{
-  position:absolute;top:3px;left:var(--x,50%);
-  width:34px;height:20px;transform:translateX(-50%) rotate(var(--rot,0deg));
-  transform-origin:50% 0;
-  background:linear-gradient(180deg,#1b1727,#0d0a15);
-  border-radius:3px 3px 17px 17px;
-  border:1px solid rgba(255,255,255,.08);
-  z-index:3;
-}
-.lamp::after{
-  content:"";position:absolute;bottom:-3px;left:50%;
-  width:14px;height:7px;transform:translateX(-50%);
-  border-radius:50%;
-  background:#fff8e6;
-  box-shadow:0 0 14px 6px rgba(255,240,200,.85),0 0 60px 24px rgba(255,230,170,.35);
-}
-/* 빛줄기: --x 위치, --w 너비, --o 밝기, --c 색(R,G,B) */
-.cone{
-  position:absolute;top:20px;left:var(--x,50%);
-  width:var(--w,1100px);max-width:150vw;height:var(--h,calc(100% - 20px));
-  transform:translateX(-50%) rotate(var(--rot,0deg));
-  transform-origin:50% 0;
-  background:linear-gradient(180deg,
-    rgba(var(--c,255,244,215),.34) 0%,
-    rgba(var(--c,255,244,215),.14) 45%,
-    rgba(var(--c,255,244,215),.07) 85%,
-    rgba(var(--c,255,244,215),.04) 100%);
-  clip-path:polygon(48.5% 0,51.5% 0,86% 100%,14% 100%);
-  filter:blur(10px);
-  opacity:var(--o,1);
-}
-.cone::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(255,250,235,.22),transparent 70%);
-  clip-path:polygon(49.4% 0,50.6% 0,66% 100%,34% 100%);
-}
-.cone.narrow{clip-path:polygon(47% 0,53% 0,75% 100%,25% 100%)}
-/* 바닥에 떨어지는 빛 웅덩이 */
-.pool{
-  position:absolute;bottom:-60px;left:var(--x,50%);
-  width:var(--w,900px);max-width:140vw;height:260px;
-  transform:translateX(-50%);
-  background:radial-gradient(ellipse at center,rgba(var(--c,255,238,200),.30),rgba(var(--c,255,238,200),.08) 45%,transparent 70%);
-  opacity:var(--o,1);
-}
-/* 벽면을 훑는 옆 조명 (딥퍼플 방) */
-.wash{position:absolute;top:0;bottom:0;width:40%}
-.wash.l{left:0;background:linear-gradient(90deg,rgba(120,80,200,.24),transparent)}
-.wash.r{right:0;background:linear-gradient(270deg,rgba(120,80,200,.24),transparent)}
-#dust{position:absolute;inset:0;width:100%;height:100%}
- 
+.stage{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#050409}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#glow{filter:blur(9px)}
+.grain{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.5;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(0,0,0,.6) 100%)}
+.js .stage{opacity:0}
+.is-lit .stage{animation:fadeIn 2.2s ease .1s forwards}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
 /* =========================================================
-   1. HERO (첫 화면 글자 크기는 그대로)
+   1. HERO (글자는 왼쪽 벽 위에, 빛은 오른쪽)
    ========================================================= */
-.hero{
-  height:100vh;min-height:660px;
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  text-align:center;
-  padding:0 24px;
-}
-.hero-parallax{position:relative;z-index:2;will-change:transform,opacity}
+.hero-wrap{position:relative;height:300vh;--gx:63%;--gw:9.5vw}
+.hero{position:sticky;top:0;height:100vh;height:100svh;min-height:660px;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  text-align:left;padding:0 7vw;z-index:2}
+.hero-top{position:absolute;top:34px;left:7vw;z-index:2;font-family:var(--serif);font-weight:600;font-size:14px;letter-spacing:.4em;color:var(--text-dim);white-space:nowrap}
+.hero-parallax{position:relative;z-index:2;will-change:transform;max-width:calc(var(--gx) - 11vw)}
 .hero-content{position:relative}
-.hero-top{
-  position:absolute;top:34px;left:0;right:0;z-index:2;
-  font-family:var(--serif);font-weight:600;font-size:14px;letter-spacing:.4em;
-  color:var(--text-dim);
-  white-space:nowrap;
-}
-.hero-eyebrow{
-  font-family:var(--serif);font-weight:600;font-size:16px;letter-spacing:.45em;
-  color:var(--gold);margin-bottom:34px;
-}
-/* 메인 제목: 직접 만드신 이미지(gld-title.png) */
 .hero h1{margin:0;line-height:0}
-.hero-title{
-  display:block;margin:0 auto;
-  width:min(74vw,600px);height:auto;max-height:40vh;object-fit:contain;
-  filter:drop-shadow(0 0 28px rgba(235,230,255,.22));
-}
-.hero-line{
-  width:1px;height:44px;margin:22px auto 14px;
-  background:linear-gradient(180deg,var(--gold),transparent);
-}
+.hero-title{display:block;margin:0;width:min(40vw,560px);height:auto;max-height:40vh;object-fit:contain;filter:drop-shadow(0 0 28px rgba(200,185,255,.22))}
+.hero-line{width:1px;height:44px;margin:22px 0 14px;background:linear-gradient(180deg,var(--lav),transparent)}
 .hero-sub{font-size:17px;font-weight:500;letter-spacing:.06em;color:var(--text)}
 .hero-cta{margin-top:32px}
-.scroll-hint{
-  position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;
-  font-family:var(--serif);font-weight:600;font-size:12px;letter-spacing:.4em;color:var(--text-dim);
-}
-.scroll-hint::after{
-  content:"";display:block;width:1px;height:34px;margin:10px auto 0;
-  background:linear-gradient(180deg,var(--gold),transparent);
-}
- 
-/* ---- 오프닝: 부드럽게 켜지기만 함 (깜박임 없음) ---- */
+.scroll-hint{position:absolute;bottom:34px;left:7vw;z-index:2;font-family:var(--serif);font-weight:600;font-size:12px;letter-spacing:.4em;color:var(--text-dim)}
+.scroll-hint::after{content:"";display:block;width:1px;height:34px;margin:10px 0 0;background:linear-gradient(180deg,var(--lav),transparent)}
 .js .hero-content,.js .hero-top,.js .scroll-hint{opacity:0}
-.scene-hero .lamp::after{opacity:0}
-.is-lit .scene-hero .lamp::after{animation:fadeIn 1.4s ease .1s forwards}
-.scene-hero .cone,.scene-hero .pool{opacity:0}
-.is-lit .scene-hero .cone{animation:fadeIn 2.4s var(--ease) .6s forwards}
-.is-lit .scene-hero .pool{animation:fadeIn 2.8s var(--ease) 1s forwards}
-.is-lit .hero-content{animation:fadeIn 1.8s var(--ease) 1.5s forwards}
-.is-lit .hero-top,.is-lit .scroll-hint{animation:fadeIn 1.4s ease 2.6s forwards}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
- 
-/* =========================================================
-   스크롤 등장 효과
-   ========================================================= */
-.js .reveal{
-  opacity:0;
-  transform:translateY(46px);
-  filter:blur(8px);
-  transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease);
-  transition-delay:var(--d,0s);
-}
+.is-lit .hero-content{animation:fadeIn 1.8s var(--ease) 1.4s forwards}
+.is-lit .hero-top,.is-lit .scroll-hint{animation:fadeIn 1.4s ease 2.4s forwards}
+
+/* 스크롤 등장 효과 */
+.js .reveal{opacity:0;transform:translateY(46px);filter:blur(8px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease);transition-delay:var(--d,0s)}
 .js .reveal.in{opacity:1;transform:none;filter:none}
- 
-.draw{display:block;height:1px;background:var(--gold);width:0;margin:0 0 32px;
-  transition:width 1.2s var(--ease) .1s}
+.draw{display:block;height:1px;background:var(--lav);width:0;margin:0 0 32px;transition:width 1.2s var(--ease) .1s}
 .draw.in{width:56px}
- 
+
 /* =========================================================
-   2. The Invitation
+   전시실 : 배경 없이 빛만. 글은 정면, 좌우 번갈아 배치
    ========================================================= */
-#beginning .invite-tag{
-  font-size:clamp(20px,3.4vw,27px);font-weight:500;line-height:1.5;
-  color:var(--ivory);max-width:none;margin-bottom:10px;
-}
-#beginning .invite-tag b{font-weight:600;color:var(--gold-light)}
+.room{position:relative;min-height:100vh}
+.room-in{max-width:1120px;margin:0 auto;padding:150px 28px}
+.col{position:relative;isolation:isolate;max-width:560px}
+.col::before{content:"";position:absolute;inset:-70px -80px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,rgba(4,3,8,.6),transparent 72%)}
+.col.r{margin-left:auto}
+.col.wide{max-width:760px}
+
+#beginning .invite-tag{font-size:clamp(20px,3.4vw,27px);font-weight:500;line-height:1.5;color:var(--ivory);max-width:none;margin-bottom:10px}
 #beginning .sub{font-size:17px;font-weight:500;color:var(--text-dim);margin-bottom:30px}
-/* 본문 문단 */
 .invite-body p{line-height:1.95;margin-bottom:18px}
 .invite-body p:last-child{margin-bottom:0}
- 
-/* =========================================================
-   3. The Program
-   ========================================================= */
-.chapter{padding:32px 0;border-top:1px solid rgba(210,174,98,.25)}
-.chapter:last-of-type{border-bottom:1px solid rgba(210,174,98,.25)}
+
+/* 곁가지 캡션: 흰 점 + 꺾이는 점선 (레퍼런스 2의 주석 방식) */
+.trunk{position:relative;padding-left:30px}
+.trail{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.trail path{fill:none;stroke:rgba(255,255,255,.7);stroke-width:2;stroke-linecap:round;stroke-dasharray:.1 7}
+.js .trail{opacity:0;transition:opacity 1.4s ease .3s}
+.js .trail.in{opacity:1}
+.chapter,.plan-item{position:relative;padding:22px 0}
+.trunk>:nth-child(even){margin-left:28px}
+.dot{position:absolute;left:-30px;top:27px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 16px rgba(190,165,255,.9)}
+
 .ch-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:10px}
 .ch-time{font-family:var(--title);font-weight:500;font-size:14px;letter-spacing:.12em;color:var(--gold-light)}
 .chapter h3{font-weight:500;font-size:19px;color:var(--ivory);margin-bottom:6px}
 .chapter p{font-size:14px}
-.chapters-note{margin-top:28px;font-size:13px}
- 
-/* =========================================================
-   4. Dress Code
-   ========================================================= */
-.swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:36px 0 12px}
-.swatch{height:120px;border:1px solid rgba(210,174,98,.55);box-shadow:0 10px 30px rgba(0,0,0,.45)}
-.sw-black{background:linear-gradient(160deg,#1c1925,#050407)}
-.sw-purple{background:linear-gradient(160deg,#3d2574,#241347)}
-.swatch-names{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:16px;
-  font-size:12px;color:var(--text-dim);letter-spacing:.1em;margin-bottom:40px;
-}
-.dress-card{
-  background:linear-gradient(160deg,rgba(26,16,48,.85),rgba(14,10,28,.85));
-  border:1px solid rgba(210,174,98,.3);
-  padding:36px 32px;margin-bottom:20px;
-}
-.dress-card .label{margin-bottom:12px}
-.dress-card p{font-size:14px}
- 
-/* =========================================================
-   5. The Details
-   ========================================================= */
-.plan-item{
-  display:grid;grid-template-columns:160px 1fr;gap:24px;
-  padding:22px 0;border-top:1px solid rgba(210,174,98,.25);
-}
-.plan-item:last-child{border-bottom:1px solid rgba(210,174,98,.25)}
+.chapters-note{margin-top:28px;font-size:13px;padding-left:30px}
+
+.swatches,.swatch-names{display:grid;grid-template-columns:repeat(2,minmax(0,140px));gap:16px}
+.swatches{margin:36px 0 14px}
+.swatch{width:68px;height:68px;border-radius:50%;border:1px solid rgba(255,255,255,.6);box-shadow:0 0 30px rgba(160,125,250,.4)}
+.sw-black{background:radial-gradient(circle at 35% 30%,#2a2634,#050407)}
+.sw-purple{background:radial-gradient(circle at 35% 30%,#5b3aa8,#241347)}
+.swatch-names{font-size:12px;color:var(--text-dim);letter-spacing:.1em;margin-bottom:40px}
+
+.plan-item{display:grid;grid-template-columns:130px 1fr;gap:24px}
 .plan-item .v{color:var(--ivory);font-size:15px}
 .plan-item .v a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-soft)}
-/* 지도 (카카오맵 약도). 컴퓨터에서는 최대 640px 폭 */
-.map-wrap{margin-top:16px;max-width:640px;border:1px solid rgba(210,174,98,.4);overflow:hidden;background:#111}
+.map-wrap{margin-top:16px;max-width:640px;border:1px solid rgba(190,165,255,.4);overflow:hidden;background:#111}
 .map-wrap .root_daum_roughmap{max-width:100%}
-/* 지도 아래에 붙는 장소 정보(주소·전화·교통 등)는 숨김 */
 .map-wrap .cont{display:none!important}
 .plan-item .v small{display:block;margin-top:6px;font-size:13px;font-weight:400;color:var(--text-dim)}
- 
-/* =========================================================
-   6. Be part of the evening (CTA)
-   ========================================================= */
-.cta{text-align:center;max-width:none}
-#join{padding:90px 24px 24px}
-.cta .inner{max-width:640px;margin:0 auto}
+
+/* 마지막: 선이 한 점으로 모이며 터져 나오는 빛 */
+.cta{text-align:center}
+#join .room-in{max-width:640px;padding:max(330px,40vh) 24px 90px}
 .cta p{margin:0 auto 28px}
-/* 참석하기 버튼: 첫 화면과 마지막 페이지 동일 크기 (가로 180 × 세로 46) */
 .btn{
-  position:relative;z-index:0;
-  display:inline-block;overflow:hidden;cursor:pointer;
-  width:180px;height:46px;line-height:44px;padding:0;
-  text-align:center;
+  position:relative;z-index:0;display:inline-block;overflow:hidden;cursor:pointer;
+  width:180px;height:46px;line-height:44px;padding:0;text-align:center;
   border:1px solid rgba(240,216,145,.55);
-  /* 반투명 금빛 유리 + 위쪽 광택 + 아래쪽 음영으로 입체감 */
   background:linear-gradient(180deg,rgba(240,216,145,.26),rgba(210,174,98,.10));
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.35),
-    inset 0 -12px 20px rgba(0,0,0,.28),
-    0 10px 26px rgba(0,0,0,.5),
-    0 0 28px rgba(210,174,98,.16);
-  color:var(--gold-light);text-decoration:none;
-  text-shadow:0 1px 8px rgba(0,0,0,.6);
-  font-family:var(--sans);font-weight:500;
-  font-size:15px;letter-spacing:.06em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -12px 20px rgba(0,0,0,.28),0 10px 26px rgba(0,0,0,.5),0 0 28px rgba(210,174,98,.16);
+  color:var(--gold-light);text-decoration:none;text-shadow:0 1px 8px rgba(0,0,0,.6);
+  font-family:var(--sans);font-weight:500;font-size:15px;letter-spacing:.06em;
   transition:color .5s var(--ease),transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease);
 }
-.btn::before{ /* 마우스를 올리면 금색이 아래에서 차오름 */
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,#f6e3a8,#d2ae62);
-  transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1;
-}
-.btn::after{ /* 윗면 유리 광택 */
-  content:"";position:absolute;left:0;right:0;top:0;height:50%;
-  background:linear-gradient(180deg,rgba(255,255,255,.16),transparent);
-  pointer-events:none;
-}
-.btn:hover,.btn:focus-visible{
-  color:var(--black);text-shadow:none;outline:none;
-  transform:translateY(-2px);
-  border-color:var(--gold-light);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.5),
-    0 14px 32px rgba(0,0,0,.55),
-    0 0 36px rgba(210,174,98,.38);
-}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#f6e3a8,#d2ae62);transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1}
+.btn::after{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,.16),transparent);pointer-events:none}
+.btn:hover,.btn:focus-visible{color:var(--black);text-shadow:none;outline:none;transform:translateY(-2px);border-color:var(--gold-light);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 32px rgba(0,0,0,.55),0 0 36px rgba(210,174,98,.38)}
 .btn:hover::before,.btn:focus-visible::before{transform:none}
 .btn:active{transform:translateY(0)}
 .cta .note{margin:22px auto 0;font-size:12px}
- 
-/* =========================================================
-   Footer (구분선 없음)
-   ========================================================= */
+
 footer{text-align:center;padding:56px 24px 56px}
 .footer-logo{display:block;height:48px;width:auto;margin:0 auto 14px;opacity:.9}
 footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0 auto}
-.insta-link{
-  display:inline-block;margin-top:22px;padding-bottom:2px;
-  font-family:var(--sans);font-weight:500;
-  font-size:14px;letter-spacing:.02em;
-  color:var(--gold);text-decoration:none;
-  border-bottom:1px solid var(--gold-soft);
-  transition:border-color .4s var(--ease),color .4s var(--ease);
-}
+.insta-link{display:inline-block;margin-top:22px;padding-bottom:2px;font-family:var(--sans);font-weight:500;font-size:14px;letter-spacing:.02em;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-soft);transition:border-color .4s var(--ease),color .4s var(--ease)}
 .insta-link:hover,.insta-link:focus-visible{color:var(--gold-light);border-bottom-color:var(--gold-light);outline:none}
- 
+
+@media (max-width:900px){.col,.col.wide{max-width:none}.room-in{padding:120px 24px}}
 @media (max-width:600px){
-  section{padding:90px 20px}
+  .hero-wrap{--gx:68%;--gw:15vw}
+  .hero{padding:0 6vw}
+  .hero-top{left:6vw;font-size:min(10px,2.5vw);letter-spacing:.16em}
+  .hero-parallax{max-width:calc(var(--gx) - 9vw)}
+  .hero-title{width:58vw}
+  .hero-sub{font-size:15px}
+  .scroll-hint{left:6vw}
+  .room-in{padding:100px 20px}
+  #join .room-in{padding:max(300px,38vh) 20px 70px}
+  .col::before{inset:-50px -30px}
+  .trunk>:nth-child(even){margin-left:12px}
   .plan-item{grid-template-columns:1fr;gap:6px}
-  .cone{clip-path:polygon(46% 0,54% 0,100% 100%,0 100%)}
-  .hero-top{font-size:min(10px,2.7vw);letter-spacing:.16em}
   .btn{width:min(180px,100%)}
 }
- 
-/* 움직임 줄이기 설정 존중 */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .js .reveal{opacity:1;transform:none;filter:none;clip-path:none;transition:none}
+  .hero-wrap{height:auto}
+  .hero{position:relative}
+  .js .reveal{opacity:1;transform:none;filter:none;transition:none}
   .draw{width:56px;transition:none}
-  .js .hero-content,.js .hero-top,.js .scroll-hint{opacity:1}
-  .scene{transition:none}
-  .scene-hero .cone,.scene-hero .pool,.scene-hero .lamp::after{opacity:1!important;animation:none!important}
+  .js .stage,.js .hero-content,.js .hero-top,.js .scroll-hint,.js .trail{opacity:1!important;animation:none!important}
 }
 </style>
 </head>
- 
+
 <body>
 <div class="progress" id="progress"></div>
- 
-<!-- =========================================================
-     STAGE: 조명 장면은 3개뿐 (통일감 있게)
-       장면 0 · 첫 화면            : 중앙 위에서 비추는 단독 조명
-       장면 1 · 중간 페이지 전부   : 양 사이드 상단에서 안쪽으로 비추는 조명 2개
-       장면 2 · 마지막 페이지      : 다시 중앙 단독 조명
-     --x 위치 / --w 너비 / --o 밝기(0~1) / --rot 기울기(deg) / --c 빛 색(R,G,B)
-     ========================================================= -->
+
 <div class="stage" aria-hidden="true">
-  <div class="track"></div>
-  <div class="floor"></div>
- 
-  <!-- 장면 0 -->
-  <div class="scene scene-hero active" data-scene="0">
-    <i class="lamp" style="--x:50%"></i>
-    <i class="cone" style="--x:50%;--w:1100px"></i>
-    <i class="pool" style="--x:50%;--w:900px"></i>
-    <canvas id="dust"></canvas>
-  </div>
- 
-  <!-- 장면 1 : 좌우 사이드 상단 조명 -->
-  <div class="scene" data-scene="1">
-    <i class="lamp" style="--x:7%;--rot:-30deg"></i>
-    <i class="lamp" style="--x:93%;--rot:30deg"></i>
-    <i class="cone" style="--x:7%;--w:640px;--h:135%;--rot:-30deg;--o:.5"></i>
-    <i class="cone" style="--x:93%;--w:640px;--h:135%;--rot:30deg;--o:.5"></i>
-    <i class="pool" style="--x:30%;--w:520px;--o:.35"></i>
-    <i class="pool" style="--x:70%;--w:520px;--o:.35"></i>
-  </div>
- 
-  <!-- 장면 2 : 마지막 페이지 -->
-  <div class="scene" data-scene="2">
-    <i class="lamp" style="--x:50%"></i>
-    <i class="cone" style="--x:50%;--w:1000px;--o:.65"></i>
-    <i class="pool" style="--x:50%;--w:1100px;--o:.85"></i>
-  </div>
- 
+  <canvas id="room"></canvas>
+  <canvas id="glow"></canvas>
+  <canvas id="parts"></canvas>
+  <div class="grain"></div>
   <div class="vignette"></div>
 </div>
- 
+
 <!-- =========================================================
      1. HERO
      ========================================================= -->
-<header class="hero" id="hero" data-room="0">
+<div class="hero-wrap" id="heroWrap">
+<header class="hero" id="hero">
   <div class="hero-top">SUNGKYUNKWAN UNIVERSITY · GLOBALLEADER</div> <!-- ★ 임시 문구: 위 영어 글자를 직접 고치세요 -->
- 
+
   <div class="hero-parallax" id="heroContent">
     <div class="hero-content">
       <!-- 제목 이미지: gld-title.png 파일이 index.html과 같은 폴더에 있어야 합니다 -->
       <h1><img class="hero-title" src="gld-title.png" alt="GLD Annual Night"></h1>
       <div class="hero-line"></div>
       <div class="hero-sub">출범 15주년 글로벌리더학부의 밤 안내</div> <!-- ★ 임시 문구 -->
-      <!-- 누르면 맨 아래 참석하기 페이지(#join)로 이동 -->
       <div class="hero-cta"><a class="btn btn-primary" href="#join">참석하기</a></div>
     </div>
   </div>
- 
+
   <div class="scroll-hint">SCROLL</div>
 </header>
- 
+</div>
+
 <main>
- 
-<!-- =========================================================
-     2. The Invitation
-     ========================================================= -->
-<section id="beginning" data-room="1">
-  <h2 class="reveal" style="--d:.1s">The Invitation</h2>
-  <span class="draw"></span>
-  <!-- 행사 성격(졸업생·재학생이 만나는 자리)을 강조하는 큰 문구 (본문보다 큼) -->
-  <p class="invite-tag reveal" style="--d:.2s">졸업생과 재학생이 만나는 시간</p>
-  <p class="sub reveal" style="--d:.3s">출범 15주년 글로벌리더학부의 밤</p>
- 
-  <!-- 본문: 문단별로 나눔 (문단을 고치거나 추가하려면 <p> 한 줄 단위로 수정하세요) -->
-  <div class="invite-body">
-    <p class="reveal" style="--d:.4s">안녕하십니까, 성균관대학교 글로벌리더학부 제15대 학생회 끌림입니다.</p>
-    <p class="reveal" style="--d:.5s">어느덧 우리 성균관대학교 글로벌리더학부가 출범 15주년을 맞이하게 되었습니다. 그간 사회의 각 분야에서 학부의 위상을 높여주신 졸업생 선배님들과, 그 뒤를 잇기 위해 정진하는 재학생들이 한 자리에 모이는 연말 행사 &lt;글리의 밤&gt;에 여러분들을 모시고자 합니다.</p>
-    <p class="reveal" style="--d:.6s">이번 15주년 글리의 밤에서는 단순한 송년회, 안부 인사가 아닌 동문 상호 간, 동문과 재학생 간 교류와 네트워킹을 다지는 장으로 구성될 예정입니다.</p>
-    <p class="reveal" style="--d:.7s">각자의 자리에서 쌓아 온 이야기를 나누고, 서로의 오늘을 만나는 시간. 보다 특별해진 글로벌리더학부의 밤에 여러분을 초대합니다.</p>
-  </div>
+
+<!-- 2. The Invitation -->
+<section id="beginning" class="room">
+  <div class="room-in"><div class="col">
+    <h2 class="reveal" style="--d:.1s">The Invitation</h2>
+    <span class="draw"></span>
+    <p class="invite-tag reveal" style="--d:.2s">출범 15주년 글로벌리더학부의 밤</p>
+    <p class="sub reveal" style="--d:.3s">졸업생과 재학생이 만나는 시간</p>
+
+    <div class="invite-body">
+      <p class="reveal" style="--d:.4s">안녕하십니까, 성균관대학교 글로벌리더학부 제15대 학생회 끌림입니다.</p>
+      <p class="reveal" style="--d:.5s">어느덧 우리 성균관대학교 글로벌리더학부가 출범 15주년을 맞이하게 되었습니다. 그간 사회의 각 분야에서 학부의 위상을 높여주신 졸업생 선배님들과, 그 뒤를 잇기 위해 정진하는 재학생들이 한 자리에 모이는 연말 행사 &lt;글리의 밤&gt;에 여러분들을 모시고자 합니다.</p>
+      <p class="reveal" style="--d:.6s">이번 15주년 글리의 밤에서는 단순한 송년회, 안부 인사가 아닌 동문 상호 간, 동문과 재학생 간 교류와 네트워킹을 다지는 장으로 구성될 예정입니다.</p>
+      <p class="reveal" style="--d:.7s">각자의 자리에서 쌓아 온 이야기를 나누고, 서로의 오늘을 만나는 시간. 보다 특별해진 글로벌리더학부의 밤에 여러분을 초대합니다.</p>
+    </div>
+  </div></div>
 </section>
- 
- 
-<!-- =========================================================
-     3. The Program
-     ========================================================= -->
-<section id="chapters" data-room="1">
-  <h2 class="reveal" style="--d:.1s">The Program</h2>
-  <p class="reveal" style="--d:.2s;margin-bottom:40px">성균관대학교 글로벌리더학부 동문 행사</p>
- 
-  <div class="chapter reveal">
-    <div class="ch-head"><span class="ch-label">CHAPTER 01</span><span class="ch-time">19:00 – 19:40</span></div> <!-- ★ 오른쪽 시간을 직접 고치세요 -->
-    <h3>공식 행사</h3>
-    <p>개회사 및 교수님 축사를 시작으로, 올해 학생회 주요 사업 보고 및 동문회 출범 안내, 학부의 발자취를 담은 아카이브 영상 상영 순으로 진행. 1부 행사의 마지막 순서로 럭키드로우(경품 추첨) 진행</p>
-  </div>
-  <div class="chapter reveal" style="--d:.15s">
-    <div class="ch-head"><span class="ch-label">CHAPTER 02</span><span class="ch-time">19:50 – 20:30</span></div> <!-- ★ 오른쪽 시간을 직접 고치세요 -->
-    <h3>케이터링 리셉션</h3>
-    <p>풍성한 식사와 함께 자유롭게 소통하는 네트워킹 시간</p>
-  </div>
-  <div class="chapter reveal" style="--d:.3s">
-    <div class="ch-head"><span class="ch-label">CHAPTER 03</span><span class="ch-time">20:40 – 22:00</span></div> <!-- ★ 오른쪽 시간을 직접 고치세요 -->
-    <h3>교류 행사</h3>
-    <p>선후배 간의 활발한 교류와 소통을 위한 참여형 네트워킹 시간. 두 번째 럭키드로우 및 학생회장단 퇴임사 취임사</p>
-  </div>
- 
-  <p class="chapters-note reveal">당일 진행 상황에 따라 행사 종료 시간이 변동될 수 있습니다.</p>
-</section>
- 
- 
-<!-- =========================================================
-     4. Dress Code
-     ========================================================= -->
-<section id="dresscode" data-room="1">
-  <h2 class="reveal" style="--d:.1s">Dress Code</h2>
-  <p class="reveal" style="--d:.2s">Black & Deep Purple</p>
- 
-  <div class="swatches">
-    <div class="swatch sw-black reveal"></div>
-    <div class="swatch sw-purple reveal" style="--d:.2s"></div>
-  </div>
-  <div class="swatch-names reveal" style="--d:.4s">
-    <span>BLACK</span>
-    <span>DEEP PURPLE</span>
-  </div>
-</section>
- 
- 
-<!-- =========================================================
-     5. The Details
-     ========================================================= -->
-<section id="plan" data-room="1">
-  <h2 class="reveal" style="--d:.1s">The Details</h2>
- 
-  <div class="plan-item reveal">
-    <span class="k">DATE</span>
-    <span class="v">2026년 12월 23일 수요일</span>
-  </div>
-  <div class="plan-item reveal" style="--d:.1s">
-    <span class="k">TIME</span>
-    <span class="v">19:00 - 22:00</span>
-  </div>
-  <div class="plan-item reveal" style="--d:.2s">
-    <span class="k">VENUE</span>
-    <div class="v">성균관대학교 인문사회과학캠퍼스 600주년기념관 5층 조병두홀 (<a href="https://place.map.kakao.com/24633581" target="_blank" rel="noopener noreferrer">지도 보기</a>) <!-- ★ href 자리에 지도 링크 -->
-      <!-- 카카오맵 약도 (카카오맵 '퍼가기'로 만든 코드). 아래 key 값은 바꾸지 마세요 -->
-      <div class="map-wrap">
-        <div id="daumRoughmapContainer1794376952224" class="root_daum_roughmap root_daum_roughmap_landing"></div>
-        <script charset="UTF-8" class="daum_roughmap_loader_script" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
-        <script charset="UTF-8">
-          (function(){
-            /* 화면 폭에 맞춰 지도 크기를 정함 (컴퓨터 최대 640 × 360, 모바일은 폭에 맞춰 줄어듦) */
-            var box = document.getElementById('daumRoughmapContainer1794376952224').parentNode;
-            var w = Math.min(640, box.clientWidth || 640);
-            var h = w < 500 ? 260 : 360;
-            box.style.height = (h + 2) + 'px';   /* 지도 부분만 보이도록 높이를 고정 (아래 정보 영역은 잘림) */
-            new daum.roughmap.Lander({
-              "timestamp" : "1794376952224",
-              "key" : "4tm4fypvzvv",
-              "mapWidth" : String(w),
-              "mapHeight" : String(h)
-            }).render();
-          })();
-        </script>
+
+<!-- 3. The Program -->
+<section id="chapters" class="room">
+  <div class="room-in"><div class="col r">
+    <h2 class="reveal" style="--d:.1s">The Program</h2>
+    <p class="reveal" style="--d:.2s;margin-bottom:40px">성균관대학교 글로벌리더학부 동문 행사</p>
+
+    <div class="trunk">
+      <div class="chapter reveal">
+        <div class="ch-head"><span class="ch-label">CHAPTER 01</span><span class="ch-time">19:00 – 19:40</span></div> <!-- ★ 오른쪽 시간을 직접 고치세요 -->
+        <h3>공식 행사</h3>
+        <p>개회사 및 교수님 축사를 시작으로, 올해 학생회 주요 사업 보고 및 동문회 출범 안내, 학부의 발자취를 담은 아카이브 영상 상영 순으로 진행. 1부 행사의 마지막 순서로 럭키드로우(경품 추첨) 진행</p>
+      </div>
+      <div class="chapter reveal" style="--d:.15s">
+        <div class="ch-head"><span class="ch-label">CHAPTER 02</span><span class="ch-time">19:50 – 20:30</span></div> <!-- ★ 오른쪽 시간을 직접 고치세요 -->
+        <h3>케이터링 리셉션</h3>
+        <p>풍성한 식사와 함께 자유롭게 소통하는 네트워킹 시간</p>
+      </div>
+      <div class="chapter reveal" style="--d:.3s">
+        <div class="ch-head"><span class="ch-label">CHAPTER 03</span><span class="ch-time">20:40 – 22:00</span></div> <!-- ★ 오른쪽 시간을 직접 고치세요 -->
+        <h3>교류 행사</h3>
+        <p>선후배 간의 활발한 교류와 소통을 위한 참여형 네트워킹 시간. 두 번째 럭키드로우 및 학생회장단 퇴임사 취임사</p>
       </div>
     </div>
-  </div>
-  <div class="plan-item reveal" style="--d:.3s">
-    <span class="k">PARKING</span>
-    <span class="v">600주년기념관 지하주차장 이용
-      <small>주차권이 제공됩니다.</small>
-    </span>
-  </div>
-  <div class="plan-item reveal" style="--d:.4s">
-    <span class="k">DRESS CODE</span>
-    <span class="v">Black & Deep Purple</span>
-  </div>
-  <div class="plan-item reveal" style="--d:.5s">
-    <span class="k">AFTER PARTY</span>
-    <span class="v">느린마을 양조장 대학로점 (<a href="https://map.kakao.com/link/search/%EB%8A%90%EB%A6%B0%EB%A7%88%EC%9D%84%20%EC%96%91%EC%A1%B0%EC%9E%A5%20%EB%8C%80%ED%95%99%EB%A1%9C%EC%A0%90" target="_blank" rel="noopener noreferrer">지도 보기</a>) <!-- ★ 카카오맵 검색 링크입니다. 장소 상세 페이지 링크(place.map.kakao.com/숫자)로 바꾸면 더 정확합니다 -->
-      <small>회식은 자율 참석입니다. 부담 없이 편하게 결정해 주세요.</small>
-    </span>
-  </div>
+
+    <p class="chapters-note reveal">당일 진행 상황에 따라 행사 종료 시간이 변동될 수 있습니다.</p>
+  </div></div>
 </section>
- 
- 
-<!-- =========================================================
-     6. Be part of the evening (CTA)
-     ========================================================= -->
-<section class="cta" id="join" data-room="2">
-  <div class="inner">
+
+<!-- 4. Dress Code -->
+<section id="dresscode" class="room">
+  <div class="room-in"><div class="col">
+    <h2 class="reveal" style="--d:.1s">Dress Code</h2>
+    <p class="reveal" style="--d:.2s">Black & Deep Purple</p>
+
+    <div class="swatches">
+      <div class="swatch sw-black reveal"></div>
+      <div class="swatch sw-purple reveal" style="--d:.2s"></div>
+    </div>
+    <div class="swatch-names reveal" style="--d:.4s">
+      <span>BLACK</span>
+      <span>DEEP PURPLE</span>
+    </div>
+  </div></div>
+</section>
+
+<!-- 5. The Details -->
+<section id="plan" class="room">
+  <div class="room-in"><div class="col r wide">
+    <h2 class="reveal" style="--d:.1s">The Details</h2>
+
+    <div class="trunk">
+      <div class="plan-item reveal">
+        <span class="k">DATE</span>
+        <span class="v">2026년 12월 23일 수요일</span>
+      </div>
+      <div class="plan-item reveal" style="--d:.1s">
+        <span class="k">TIME</span>
+        <span class="v">19:00 - 22:00</span>
+      </div>
+      <div class="plan-item reveal" style="--d:.2s">
+        <span class="k">VENUE</span>
+        <div class="v">성균관대학교 인문사회과학캠퍼스 600주년기념관 5층 조병두홀 (<a href="https://place.map.kakao.com/24633581" target="_blank" rel="noopener noreferrer">지도 보기</a>) <!-- ★ href 자리에 지도 링크 -->
+          <!-- 카카오맵 약도 (카카오맵 '퍼가기'로 만든 코드). 아래 key 값은 바꾸지 마세요 -->
+          <div class="map-wrap">
+            <div id="daumRoughmapContainer1794376952224" class="root_daum_roughmap root_daum_roughmap_landing"></div>
+            <script charset="UTF-8" class="daum_roughmap_loader_script" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
+            <script charset="UTF-8">
+              (function(){
+                /* 화면 폭에 맞춰 지도 크기를 정함 (컴퓨터 최대 640 × 360, 모바일은 폭에 맞춰 줄어듦) */
+                var box = document.getElementById('daumRoughmapContainer1794376952224').parentNode;
+                var w = Math.min(640, box.clientWidth || 640);
+                var h = w < 500 ? 260 : 360;
+                box.style.height = (h + 2) + 'px';   /* 지도 부분만 보이도록 높이를 고정 (아래 정보 영역은 잘림) */
+                new daum.roughmap.Lander({
+                  "timestamp" : "1794376952224",
+                  "key" : "4tm4fypvzvv",
+                  "mapWidth" : String(w),
+                  "mapHeight" : String(h)
+                }).render();
+              })();
+            </script>
+          </div>
+        </div>
+      </div>
+      <div class="plan-item reveal" style="--d:.3s">
+        <span class="k">PARKING</span>
+        <span class="v">600주년기념관 지하주차장 이용
+          <small>주차권이 제공됩니다.</small>
+        </span>
+      </div>
+      <div class="plan-item reveal" style="--d:.4s">
+        <span class="k">DRESS CODE</span>
+        <span class="v">Black & Deep Purple</span>
+      </div>
+      <div class="plan-item reveal" style="--d:.5s">
+        <span class="k">AFTER PARTY</span>
+        <span class="v">느린마을 양조장 대학로점 (<a href="https://map.kakao.com/link/search/%EB%8A%90%EB%A6%B0%EB%A7%88%EC%9D%84%20%EC%96%91%EC%A1%B0%EC%9E%A5%20%EB%8C%80%ED%95%99%EB%A1%9C%EC%A0%90" target="_blank" rel="noopener noreferrer">지도 보기</a>) <!-- ★ 카카오맵 검색 링크입니다. 장소 상세 페이지 링크(place.map.kakao.com/숫자)로 바꾸면 더 정확합니다 -->
+          <small>회식은 자율 참석입니다. 부담 없이 편하게 결정해 주세요.</small>
+        </span>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 6. RSVP -->
+<section class="room cta" id="join">
+  <div class="room-in">
     <span class="label reveal">RSVP</span> <!-- ★ 임시 라벨 -->
     <h2 class="reveal" style="--d:.1s">GLD 15th Anniversary</h2>
     <p class="reveal" style="--d:.2s">12월 23일 글로벌리더학부의 밤에서 만나요.</p>
- 
+
     <div class="reveal" style="--d:.3s">
-      <!-- 참석하기: 누르면 구글폼으로 바로 이동합니다 (새 창).
-           ★ href 안의 주소를 실제 구글폼 [보내기] > [링크] 주소로 바꾸세요.
-           같은 창에서 이동시키려면 target="_blank" rel="noopener noreferrer" 부분을 지우세요 -->
+      <!-- ★ href 안의 주소를 실제 구글폼 주소로 바꾸세요 (같은 창 이동: target="_blank" rel="noopener noreferrer" 삭제) -->
       <a class="btn btn-primary" href="https://forms.gle/gJevdEoDQZoAzVLM9" target="_blank" rel="noopener noreferrer">참석하기</a>
     </div>
- 
-    <p class="note reveal" style="--d:.4s">재학생과 졸업생의 신청폼이 동일합니다.</p>
+
+    <p class="note reveal" style="--d:.4s">졸업생과 재학생의 신청폼이 동일합니다.</p>
   </div>
 </section>
- 
+
 </main>
- 
- 
-<!-- =========================================================
-     Footer
-     ========================================================= -->
-<footer data-room="2">
+
+<footer>
   <!-- 로고: gld-logo.png 파일이 index.html과 같은 폴더에 있어야 합니다 -->
   <img class="footer-logo" src="gld-logo.png" alt="School of Global Leader 로고" onerror="this.style.display='none'">
   <div class="small">SUNGKYUNKWAN UNIVERSITY · GLOBALLEADER</div>
   <!-- 인스타그램: href 안의 주소를 본인 계정으로 바꾸세요 -->
   <a class="insta-link" href="https://www.instagram.com/globalleader_skku?obrf=MXcybmk4ZDhyczRlZQ%3D%3D&utm_source=qr">Visit our Instagram</a>
 </footer>
- 
- 
+
 <script>
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- 
-  /* 1) 오프닝: 조명이 부드럽게 켜짐 */
-  requestAnimationFrame(function(){
-    document.body.classList.add('is-lit');
-  });
- 
-  /* 2) 스크롤 등장 효과 */
+  function $(id){ return document.getElementById(id); }
+  function clamp(v,a,b){ a = a||0; b = (b===undefined)?1:b; return Math.min(b, Math.max(a, v)); }
+  function sm(t){ t = clamp(t); return t*t*(3-2*t); }
+
+  requestAnimationFrame(function(){ document.body.classList.add('is-lit'); });
+
+  /* 스크롤 등장 효과 */
   var targets = document.querySelectorAll('.reveal, .draw');
   if('IntersectionObserver' in window && !reduce){
     var io = new IntersectionObserver(function(entries){
@@ -660,81 +395,307 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   } else {
     targets.forEach(function(t){ t.classList.add('in'); });
   }
- 
-  /* 3) 스크롤 진행 바 + 히어로 패럴랙스 */
-  var bar = document.getElementById('progress');
-  var hc  = document.getElementById('heroContent');
-  var ticking = false;
-  function onScroll(){
-    var y = window.scrollY, vh = window.innerHeight;
-    var h = document.documentElement.scrollHeight - vh;
-    bar.style.transform = 'scaleX(' + (h > 0 ? y/h : 0) + ')';
-    if(!reduce && y < vh){
-      var p = y / vh;
-      hc.style.transform = 'translateY(' + (y*0.25) + 'px)';
-      hc.style.opacity = Math.max(0, 1 - p*1.4);
-    }
-    ticking = false;
+
+  var bar = $('progress'), wrap = $('heroWrap'), hero = $('hero'), hc = $('heroContent'), join = $('join');
+  var cRoom = $('room'), cGlow = $('glow'), cParts = $('parts');
+  var rc = cRoom.getContext('2d'), gc = cGlow.getContext('2d'), pc = cParts.getContext('2d');
+  var W = 0, H = 0, DPR = 1, GK = .4;
+  var slitL, slitW, slitX, y0, A, Lp, finalY, pinLen = 0;
+  var pts = [], burst = [];
+  var pC = 0, sC = 0;
+
+  /* ---------- 선(곡선) : 틈에서 시작해 S자로 화면을 가로지르며 내려가고, 마지막에 한 점으로 모임 ---------- */
+  function pathX(y){
+    var t = y - y0;
+    var bx = W*.5 + A*Math.sin(6.2832*t/Lp) + (slitX - W*.5)*Math.exp(-Math.max(0,t)/(.45*H));
+    var s = sm((y - (finalY - .9*H)) / (.9*H));
+    return bx + (W*.5 - bx)*s;
   }
-  window.addEventListener('scroll', function(){
-    if(!ticking){ requestAnimationFrame(onScroll); ticking = true; }
-  },{passive:true});
-  onScroll();
- 
-  /* 3-2) 스크롤 위치에 따라 전시실(배경 장면) 교체 */
-  var scenes = document.querySelectorAll('.scene');
-  function setScene(n){
-    scenes.forEach(function(sc){
-      sc.classList.toggle('active', sc.getAttribute('data-scene') === String(n));
-    });
+
+  function measure(){
+    var mob = W <= 600;
+    slitW = mob ? W*.15 : W*.095;
+    slitL = mob ? W*.68 : W*.63;
+    slitX = slitL + slitW/2;
+    y0 = .10*H;
+    pinLen = Math.max(0, wrap.offsetHeight - hero.offsetHeight);
+    var jr = join.getBoundingClientRect();
+    finalY = jr.top + window.scrollY + (mob ? 110 : 150) - pinLen;
+    A = W*(mob ? .30 : .32);
+    Lp = Math.max(.9*H, Math.min(1.8*H, 2.2*W));
   }
-  if('IntersectionObserver' in window){
-    var so = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting) setScene(e.target.getAttribute('data-room'));
-      });
-    },{rootMargin:'-48% 0px -48% 0px'});
-    document.querySelectorAll('[data-room]').forEach(function(el){ so.observe(el); });
+
+  /* ---------- 첫 화면: 레퍼런스 1 (어두운 벽 사이로 새어 나오는 빛) ---------- */
+  function drawRoom(){
+    var w = W, h = H, c = rc;
+    c.setTransform(DPR,0,0,DPR,0,0); c.clearRect(0,0,w,h);
+    var sx0 = slitL, sx1 = slitL + slitW, yT = .10*h, yF = .69*h, g;
+
+    // 왼쪽 벽
+    g = c.createLinearGradient(0,0,sx0,0);
+    g.addColorStop(0,'#060509'); g.addColorStop(.7,'#0f0b17'); g.addColorStop(1,'#1d1530');
+    c.fillStyle = g; c.fillRect(0,0,sx0,yF);
+    g = c.createLinearGradient(0,0,0,yF);
+    g.addColorStop(0,'rgba(0,0,0,.7)'); g.addColorStop(.5,'rgba(0,0,0,.05)'); g.addColorStop(1,'rgba(0,0,0,0)');
+    c.fillStyle = g; c.fillRect(0,0,sx0,yF);
+    c.save(); c.beginPath(); c.rect(0,0,sx0,yF); c.clip();
+    g = c.createRadialGradient(sx0,yF*.55,0,sx0,yF*.55,w*.42);
+    g.addColorStop(0,'rgba(165,128,255,.36)'); g.addColorStop(.5,'rgba(110,80,200,.12)'); g.addColorStop(1,'rgba(0,0,0,0)');
+    c.fillStyle = g; c.fillRect(0,0,sx0,yF); c.restore();
+
+    // 오른쪽 벽
+    g = c.createLinearGradient(sx1,0,w,0);
+    g.addColorStop(0,'#1b1330'); g.addColorStop(.35,'#0d0914'); g.addColorStop(1,'#050408');
+    c.fillStyle = g; c.fillRect(sx1,0,w-sx1,yF);
+    c.save(); c.beginPath(); c.rect(sx1,0,w-sx1,yF); c.clip();
+    g = c.createRadialGradient(sx1,yF*.55,0,sx1,yF*.55,w*.22);
+    g.addColorStop(0,'rgba(165,128,255,.28)'); g.addColorStop(1,'rgba(0,0,0,0)');
+    c.fillStyle = g; c.fillRect(sx1,0,w-sx1,yF); c.restore();
+
+    // 천장 모서리
+    g = c.createLinearGradient(0,0,0,yT);
+    g.addColorStop(0,'#08060e'); g.addColorStop(1,'rgba(105,78,185,.65)');
+    c.fillStyle = g; c.beginPath();
+    c.moveTo(sx0 - .05*w,0); c.lineTo(sx1 + .08*w,0); c.lineTo(sx1,yT); c.lineTo(sx0,yT); c.closePath(); c.fill();
+
+    // 바닥
+    g = c.createLinearGradient(0,yF,0,h);
+    g.addColorStop(0,'#0f0b1a'); g.addColorStop(1,'#030208');
+    c.fillStyle = g; c.fillRect(0,yF,w,h-yF);
+
+    // 바닥에 길게 번지는 반사
+    c.save(); c.shadowColor = 'rgba(160,120,255,.8)'; c.shadowBlur = 50;
+    g = c.createLinearGradient(0,yF,0,h);
+    g.addColorStop(0,'rgba(200,175,255,.75)'); g.addColorStop(.5,'rgba(125,90,225,.25)'); g.addColorStop(1,'rgba(80,50,170,0)');
+    c.fillStyle = g; c.beginPath();
+    c.moveTo(sx0,yF); c.lineTo(sx1,yF); c.lineTo(sx1 + .05*w,h); c.lineTo(sx0 - .05*w,h); c.closePath(); c.fill(); c.restore();
+    g = c.createRadialGradient(slitX,yF,0,slitX,yF,w*.28);
+    g.addColorStop(0,'rgba(200,175,255,.4)'); g.addColorStop(1,'rgba(0,0,0,0)');
+    c.save(); c.scale(1,.35); c.translate(0,yF/.35 - yF); c.fillStyle = g; c.fillRect(0,yF - w*.28,w,w*.56); c.restore();
+
+    // 빛이 새어 나오는 틈
+    c.save(); c.shadowColor = 'rgba(150,110,255,.85)'; c.shadowBlur = 70;
+    g = c.createLinearGradient(0,yT,0,yF);
+    g.addColorStop(0,'rgba(120,88,215,.8)'); g.addColorStop(.35,'rgba(208,188,255,.95)'); g.addColorStop(1,'#fbf7ff');
+    c.fillStyle = g; c.fillRect(sx0,yT,sx1-sx0,yF-yT); c.restore();
+    g = c.createLinearGradient(sx0,0,sx1,0);
+    g.addColorStop(0,'rgba(60,35,140,.55)'); g.addColorStop(.22,'rgba(60,35,140,0)'); g.addColorStop(.8,'rgba(60,35,140,0)'); g.addColorStop(1,'rgba(60,35,140,.5)');
+    c.fillStyle = g; c.fillRect(sx0,yT,sx1-sx0,yF-yT);
+    g = c.createRadialGradient(slitX,yF,0,slitX,yF,(yF-yT)*.7);
+    g.addColorStop(0,'rgba(255,250,255,.7)'); g.addColorStop(1,'rgba(255,250,255,0)');
+    c.save(); c.beginPath(); c.rect(sx0,yT,sx1-sx0,yF-yT); c.clip(); c.fillStyle = g; c.fillRect(sx0,yT,sx1-sx0,yF-yT); c.restore();
   }
- 
-  /* 4) 빛줄기 속에 떠다니는 먼지 입자 */
-  var cv = document.getElementById('dust');
-  if(!cv || reduce) return;
-  var ctx = cv.getContext('2d'), W, H, dots = [];
-  function size(){
-    W = cv.width  = cv.offsetWidth;
-    H = cv.height = cv.offsetHeight;
-  }
-  size(); window.addEventListener('resize', size);
-  for(var i=0;i<70;i++){
-    dots.push({
-      x: Math.random(), y: Math.random(),
-      r: Math.random()*1.4+.3,
-      vy: Math.random()*.00022+.00006,
-      vx: (Math.random()-.5)*.00012,
-      a: Math.random()*.5+.2
-    });
-  }
-  function draw(){
-    ctx.clearRect(0,0,W,H);
-    dots.forEach(function(d){
-      d.y += d.vy; d.x += d.vx;
-      if(d.y > 1){ d.y = 0; d.x = Math.random(); }
-      var spread = 0.04 + d.y*0.36;
-      var dx = Math.abs(d.x - .5);
-      if(dx < spread){
-        var fade = 1 - dx/spread;
-        ctx.beginPath();
-        ctx.arc(d.x*W, d.y*H, d.r, 0, 6.283);
-        ctx.fillStyle = 'rgba(255,240,205,' + (d.a*fade*.9) + ')';
-        ctx.fill();
+
+  /* ---------- 입자: 선 위의 점들이 위에서 떨어져 내려와 선을 만듦 ---------- */
+  var seed = 12345;
+  function rnd(){ seed = (seed*16807) % 2147483647; return seed/2147483647; }
+  function gauss(){ return (rnd()+rnd()+rnd()-1.5)*2; }
+
+  function build(){
+    pts = []; seed = 12345;
+    var yEnd = finalY + 30, step = 3, spacing = 1.3, acc = 0;
+    var y = y0, px_ = pathX(y0);
+    while(y < yEnd){
+      var ny = y + step, nx = pathX(ny), dx = nx - px_, seg = Math.sqrt(dx*dx + step*step);
+      acc += seg;
+      while(acc >= spacing){
+        acc -= spacing;
+        var f = 1 - acc/seg, dust = rnd() < .2;
+        pts.push({
+          x: px_ + dx*f, y: y + step*f,
+          nx: step/seg, ny: -dx/seg,
+          o: dust ? gauss()*16 : gauss()*1.2,
+          sz: dust ? .5 + rnd()*.8 : .7 + rnd()*.9,
+          fall: 90 + rnd()*400,
+          ph: rnd()*6.28,
+          a: dust ? .25 + rnd()*.35 : .45 + rnd()*.55,
+          d: dust
+        });
       }
-    });
-    requestAnimationFrame(draw);
+      px_ = nx; y = ny;
+    }
+    burst = [];
+    for(var i=0;i<280;i++){
+      burst.push({ang: rnd()*6.2832, spd: .25 + rnd()*.75, ph: rnd(), len: 6 + rnd()*26});
+    }
   }
-  draw();
+
+  function lowerBound(v){
+    var lo = 0, hi = pts.length;
+    while(lo < hi){ var m = (lo+hi)>>1; if(pts[m].y < v) lo = m+1; else hi = m; }
+    return lo;
+  }
+
+  function getTip(){
+    return Math.min(finalY, y0 + pC*(.88*H - y0) + sC);
+  }
+  function finalAmt(){
+    var fy = finalY - sC;
+    return sm((1.35*H - fy) / (.85*H));
+  }
+
+  var PASSES = [
+    [620,'90,63,176',.05],[420,'109,75,209',.06],[280,'130,96,225',.08],
+    [180,'152,120,238',.10],[110,'174,142,248',.13],[64,'192,164,252',.18],
+    [34,'212,190,255',.24],[16,'230,216,255',.34],[7,'242,234,255',.5]
+  ];
+
+  /* ---------- 선 주변의 명암 (레퍼런스 2의 부드러운 곡면 조명) ---------- */
+  function drawGlow(){
+    gc.setTransform(1,0,0,1,0,0);
+    gc.clearRect(0,0,cGlow.width,cGlow.height);
+    gc.globalCompositeOperation = 'lighter';
+    var k = GK, tip = getTip();
+    var ya = Math.max(y0, sC - 300), yb = Math.min(tip, sC + H + 300);
+    var fa = finalAmt();
+
+    if(yb > ya){
+      // 곡면의 볼륨: 선의 양쪽에 번갈아 놓이는 큰 빛덩어리
+      for(var yy = Math.floor(ya/380)*380; yy < yb; yy += 380){
+        var side = (Math.round(yy/380) % 2) ? 1 : -1;
+        var form = clamp((tip - yy) / (.7*H));
+        if(form <= 0) continue;
+        var cx = (pathX(yy) + side*W*.22)*k, cy = (yy - sC)*k, r = Math.max(W,H*.7)*.55*k;
+        var g = gc.createRadialGradient(cx,cy,0,cx,cy,r);
+        g.addColorStop(0,'rgba(165,138,240,' + (.12*form).toFixed(3) + ')');
+        g.addColorStop(1,'rgba(165,138,240,0)');
+        gc.fillStyle = g; gc.fillRect(cx-r,cy-r,r*2,r*2);
+      }
+      // 선을 따라 번지는 빛
+      var path = [];
+      for(var y = ya; y <= yb; y += 14){ path.push([pathX(y)*k, (y - sC)*k]); }
+      path.push([pathX(yb)*k, (yb - sC)*k]);
+      var tipS = (tip - sC)*k, boost = 1 + fa*.6;
+      gc.lineJoin = 'round'; gc.lineCap = 'round';
+      PASSES.forEach(function(ps){
+        var gr = gc.createLinearGradient(0, tipS - .65*H*k, 0, tipS);
+        gr.addColorStop(0,'rgba(' + ps[1] + ',' + Math.min(1, ps[2]*.9*boost).toFixed(3) + ')');
+        gr.addColorStop(1,'rgba(' + ps[1] + ',0)');
+        gc.strokeStyle = gr; gc.lineWidth = ps[0]*k*(1 + fa*.5);
+        gc.beginPath(); gc.moveTo(path[0][0], path[0][1]);
+        for(var i=1;i<path.length;i++) gc.lineTo(path[i][0], path[i][1]);
+        gc.stroke();
+      });
+    }
+
+    // 마지막: 선이 모이는 지점에서 빛이 크게 번짐
+    if(fa > .01){
+      var bx = W*.5*k, by = (finalY - sC)*k, R = Math.max(W,H)*1.05*fa*k;
+      var bg = gc.createRadialGradient(bx,by,0,bx,by,R);
+      bg.addColorStop(0,'rgba(246,240,255,' + (.9*fa).toFixed(3) + ')');
+      bg.addColorStop(.16,'rgba(196,168,252,' + (.6*fa).toFixed(3) + ')');
+      bg.addColorStop(.5,'rgba(120,86,220,' + (.28*fa).toFixed(3) + ')');
+      bg.addColorStop(1,'rgba(120,86,220,0)');
+      gc.fillStyle = bg; gc.fillRect(0,0,cGlow.width,cGlow.height);
+    }
+    gc.globalCompositeOperation = 'source-over';
+  }
+
+  function drawParts(t){
+    pc.setTransform(DPR,0,0,DPR,0,0);
+    pc.clearRect(0,0,W,H);
+    pc.globalCompositeOperation = 'lighter';
+    var tip = getTip(), lo = lowerBound(sC - 420), i, p;
+    for(var pass = 0; pass < 2; pass++){
+      pc.fillStyle = pass ? 'rgb(206,178,255)' : 'rgb(246,238,255)';
+      for(i = lo; i < pts.length; i++){
+        p = pts[i];
+        if(p.y > tip || p.y - sC > H + 420) break;
+        if((pass === 1) !== p.d) continue;
+        var a = clamp((tip - p.y) / (.55*H));
+        if(a <= 0) continue;
+        var e = 1 - (1-a)*(1-a)*(1-a);
+        var sh = .85 + .15*Math.sin(t*.002 + p.ph);
+        var dx = p.d ? Math.sin(t*.0006 + p.ph)*3 : 0, dy = p.d ? Math.cos(t*.0005 + p.ph)*3 : 0;
+        pc.globalAlpha = Math.min(1, a*p.a*sh);
+        pc.fillRect(p.x + p.nx*p.o + dx, p.y - sC + p.ny*p.o - (1-e)*p.fall + dy, p.sz, p.sz);
+      }
+    }
+    // 마지막: 한 점에서 사방으로 퍼져 나가는 빛 입자
+    var fa = finalAmt();
+    if(fa > .01){
+      var cx = W*.5, cy = finalY - sC, R = Math.max(W,H)*.65;
+      pc.strokeStyle = 'rgb(236,226,255)'; pc.lineCap = 'round'; pc.lineWidth = 1;
+      for(i = 0; i < burst.length; i++){
+        var b = burst[i], ring = (t*.00018*(.6 + b.spd) + b.ph) % 1;
+        var d = ring*R*b.spd*(.4 + fa*.6), cs = Math.cos(b.ang), sn = Math.sin(b.ang);
+        pc.globalAlpha = fa*(1-ring)*(.3 + .5*b.spd);
+        pc.beginPath(); pc.moveTo(cx + cs*(d - b.len), cy + sn*(d - b.len)); pc.lineTo(cx + cs*d, cy + sn*d); pc.stroke();
+      }
+    }
+    pc.globalAlpha = 1; pc.globalCompositeOperation = 'source-over';
+  }
+
+  /* ---------- 점선 주석 : 점과 점을 꺾이는 점선으로 연결 ---------- */
+  var NS = 'http://www.w3.org/2000/svg';
+  document.querySelectorAll('.chapter, .plan-item').forEach(function(it){
+    var d = document.createElement('i'); d.className = 'dot'; it.insertBefore(d, it.firstChild);
+  });
+  var trunks = document.querySelectorAll('.trunk');
+  function trails(){
+    trunks.forEach(function(tr){
+      var old = tr.querySelector('.trail'), was = old && old.classList.contains('in');
+      if(old) old.remove();
+      var its = tr.querySelectorAll(':scope > .chapter, :scope > .plan-item');
+      if(its.length < 2) return;
+      var P = [];
+      its.forEach(function(it){ P.push([it.offsetLeft - 23, it.offsetTop + 34]); });
+      var d = 'M' + P[0][0] + ' ' + P[0][1];
+      for(var i=1;i<P.length;i++){
+        var a = P[i-1], b = P[i], dy = b[1] - a[1], mx = (a[0] + b[0])/2 + (i%2 ? 10 : -10);
+        d += ' L' + mx + ' ' + (a[1] + dy*.3) + ' L' + mx + ' ' + (a[1] + dy*.7) + ' L' + b[0] + ' ' + b[1];
+      }
+      var svg = document.createElementNS(NS,'svg'); svg.setAttribute('class', 'trail' + (was ? ' in' : ''));
+      var path = document.createElementNS(NS,'path'); path.setAttribute('d', d);
+      svg.appendChild(path); tr.appendChild(svg);
+      if(!was && 'IntersectionObserver' in window && !reduce){
+        var o = new IntersectionObserver(function(es){
+          es.forEach(function(e){ if(e.isIntersecting){ svg.classList.add('in'); o.disconnect(); } });
+        },{threshold:.2});
+        o.observe(tr);
+      } else { svg.classList.add('in'); }
+    });
+  }
+
+  /* ---------- 크기 계산 / 메인 루프 ---------- */
+  function setup(force){
+    var nw = window.innerWidth, nh = window.innerHeight;
+    if(!force && W === nw && Math.abs(nh - H) < 140 && pts.length) return;
+    W = nw; H = nh; DPR = Math.min(2, window.devicePixelRatio || 1);
+    cRoom.width = W*DPR; cRoom.height = H*DPR;
+    cParts.width = W*DPR; cParts.height = H*DPR;
+    cGlow.width = Math.ceil(W*GK); cGlow.height = Math.ceil(H*GK);
+    measure(); drawRoom(); build(); trails();
+  }
+  function refresh(){ measure(); build(); trails(); }
+  setup(true);
+  window.addEventListener('resize', function(){ setup(false); });
+  window.addEventListener('load', function(){ setTimeout(refresh, 300); });
+  if('ResizeObserver' in window){
+    var rt, ro = new ResizeObserver(function(){ clearTimeout(rt); rt = setTimeout(refresh, 200); });
+    ro.observe(document.body);
+  }
+
+  function loop(t){
+    var y = window.scrollY;
+    var pT = pinLen > 0 ? clamp(y/pinLen) : clamp(y/(H*.8));
+    var sT = pinLen > 0 ? Math.max(0, y - pinLen) : y;
+    if(reduce){ pC = pT; sC = sT; }
+    else { pC += (pT - pC)*.12; sC += (sT - sC)*.2; }
+
+    var heroAmt = 1 - sm((pC - .05)/.6);
+    cRoom.style.opacity = heroAmt.toFixed(3);
+    hero.style.opacity = Math.max(0, 1 - pC*3.5).toFixed(3);
+    hc.style.transform = 'translateY(' + (-pC*60) + 'px)';
+    bar.style.transform = 'scaleX(' + (function(){
+      var h = document.documentElement.scrollHeight - window.innerHeight; return h > 0 ? y/h : 0; })() + ')';
+
+    drawGlow(); drawParts(t);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
 })();
 </script>
- 
+
 </body>
 </html>
