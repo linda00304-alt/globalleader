@@ -249,36 +249,48 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 }
 
 /* =====================================================
-   [수정 1] PC 전용: Invitation 좌우 레이아웃 + 섹션 간격
-   (701px 이상에서만 적용 — 모바일에는 영향 없음)
+   [수정 1] 섹션 간격 + 섹션 제목 왼쪽 시작 (PC 전용, 701px 이상)
 ===================================================== */
+#routeMist{display:none;fill:none}
+
 @media(min-width:701px){
-  /* Invitation → Program 사이를 넓혀 독립된 장면으로 마무리 */
+  /* 섹션 사이 간격을 Invitation→Program 수준으로 통일 */
   #beginning{--pb:200px}
   #chapters{--pt:140px}
+  #dresscode{--pt:120px;--pb:150px}
+  #plan{--pt:120px}
+  #join{--pt:120px}
+  .stop.ge{--pb:150px}
 
-  /* 왼쪽: 제목 그룹(중앙 동선 쪽으로 정렬) / 오른쪽: 본문 */
-  #beginning .cap{
-    margin:0;width:100%;padding:0;
-    display:grid;
-    grid-template-columns:calc(50% - 62px) 1fr;
-    grid-template-rows:auto auto auto 1fr;
-    align-items:start;
+  /* 각 섹션 제목 그룹은 왼쪽부터 시작 */
+  #beginning .cap,#chapters .cap,#dresscode .cap,#plan .cap{
+    margin:0;width:100%;padding:0 0 0 24px;text-align:left;
+    display:grid;grid-template-columns:calc(50% - 62px) 1fr;align-items:start;
   }
-  #beginning .cap h2,
-  #beginning .cap .invite-tag,
-  #beginning .cap .sub{grid-column:1}
+  #beginning .cap > *,#chapters .cap > *,#dresscode .cap > *,#plan .cap > *{grid-column:1}
+  #beginning .cap p,#chapters .cap p,#dresscode .cap p{margin-left:0}
+  #dresscode .case{justify-content:flex-start}
+
+  /* Invitation: 왼쪽 제목 그룹 / 오른쪽 본문 */
+  #beginning .cap{grid-template-rows:auto auto auto 1fr}
   #beginning .invite-body{
     grid-column:2;grid-row:1 / span 4;
-    text-align:left;
     padding:14px 24px 0 clamp(100px,14.5vw,154px);
   }
   #beginning .invite-body p{margin-left:0}
+
+  /* Details: 왼쪽 제목 / 오른쪽 DATE */
+  #plan .cap{grid-template-rows:auto 1fr}
+  #plan .cap h2{grid-row:1 / span 2}
+  #plan .cap .k{grid-column:2;grid-row:1;margin-left:140px;padding-top:14px}
+  #plan .cap .v{grid-column:2;grid-row:2;margin-left:140px}
 }
 
 /* =====================================================
-   [수정 2] 모바일 전용: 입자형 곡선 동선 / 핀 / RSVP 그라데이션
-   (700px 이하에서만 적용 — PC 동선·핀에는 영향 없음)
+   [수정 2] 모바일 전용 (700px 이하)
+   - 연결선 제거, 제목 왼쪽 시작, 섹션 간격
+   - 스크롤하면 입자·옅은 안개로 선이 만들어지는 동선
+   - RSVP 그라데이션이 푸터까지 이어지도록
 ===================================================== */
 @media(max-width:700px){
   /* 핀에서 텍스트로 이어지는 연결선 전부 제거 (핀 자체는 유지) */
@@ -286,12 +298,25 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   .stop.l .pin::after,
   .stop.c .pin::after{display:none!important}
 
+  /* 본문은 왼쪽부터 시작 (동선이 중앙으로 옮겨져 48px 여백 불필요) */
+  .stop.r .cap,.stop.l .cap{margin-left:24px;width:calc(100% - 24px);padding-right:24px}
+
   /* 중앙 핀이 제목 글자와 겹치지 않도록 주요 섹션 캡션을 핀 아래로 */
   #beginning .cap,#chapters .cap,#dresscode .cap,#plan .cap{padding-top:34px}
 
-  /* 동선: 선명한 실선 → 아주 흐린 입자 */
-  #routeBase{stroke:rgba(210,174,98,.16);stroke-width:1.4;stroke-dasharray:.1 6.9;stroke-linecap:round}
-  #routeGold{stroke:rgba(210,174,98,.3);stroke-width:1.5;stroke-dasharray:.1 6.9;stroke-linecap:round;filter:none}
+  /* 섹션 간격 확대 */
+  #beginning{--pb:90px}
+  #chapters{--pt:70px}
+  #dresscode{--pt:70px;--pb:90px}
+  #plan{--pt:70px}
+  #join{--pt:70px}
+  .stop.ge{--pb:90px}
+
+  /* 동선: 앞길을 미리 보여주던 점선은 숨기고,
+     지나온 구간만 입자 + 옅은 안개로 스크롤에 따라 생겨난다 */
+  #routeBase{display:none}
+  #routeMist{display:block;stroke:url(#mistGrad);stroke-width:100;stroke-linecap:butt;stroke-linejoin:round}
+  #routeGold{stroke:rgba(210,174,98,.34);stroke-width:1.6;stroke-dasharray:.1 4.9;stroke-linecap:round;filter:none}
   #routeDot{display:none}
 
   /* 글자 주변은 선이 더 흐려지도록 아주 옅은 어두운 번짐 (박스 없음) */
@@ -343,6 +368,14 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 <main id="route">
 
 <svg id="routeSvg" aria-hidden="true">
+  <defs>
+    <linearGradient id="mistGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D2AE62" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#D2AE62" stop-opacity=".055"/>
+      <stop offset="1" stop-color="#D2AE62" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path id="routeMist"/>
   <path id="routeBase"/>
   <path id="routeGold"/>
   <circle id="routeDot" r="4.5"/>
@@ -606,6 +639,8 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   var base = document.getElementById('routeBase');
   var gold = document.getElementById('routeGold');
   var dot = document.getElementById('routeDot');
+  var mist = document.getElementById('routeMist');
+  var mg = document.getElementById('mistGrad');
   var stops = [].slice.call(main.querySelectorAll('.stop'));
 
   var STEP = 8, samples = [], total = 0, pinY = [], endY = 0, segs = [], lastI = -1;
@@ -641,6 +676,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
       px = x; py = yy;
     }
     svg.setAttribute('width', W); svg.setAttribute('height', Hm);
+    if(mg){ mg.setAttribute('x1', cx - 26); mg.setAttribute('x2', cx + 26); }
     segs = samples.map(function(p,k){ return (k ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); });
     lastI = -1;
 
@@ -675,6 +711,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
     if(i !== lastI){
       // 지나간 구간 = 실선, 아직 안 간 구간 = 점선 (서로 겹치지 않게 경로를 나눠서 그린다)
       gold.setAttribute('d', segs.slice(0, i + 1).join(''));
+      if(mobile && mist) mist.setAttribute('d', segs.slice(0, i + 1).join(''));
       base.setAttribute('d', 'M' + segs[i].slice(1) + segs.slice(i + 1).join(''));
       lastI = i;
     }
