@@ -89,7 +89,7 @@ body {
 }
 
 /* =====================================================
-02. CONTINUOUS 3D DRAPED SILK ENVIRONMENT
+02. CONTINUOUS 3D ENVIRONMENT
 ===================================================== */
 
 .stage {
@@ -99,13 +99,10 @@ body {
   overflow:hidden;
   pointer-events:none;
   background:
-    radial-gradient(ellipse at 72% 38%,
-      rgba(38,21,54,.32),
-      transparent 62%),
-    radial-gradient(ellipse at 25% 78%,
-      rgba(25,13,38,.26),
-      transparent 65%),
-    #07060A;
+    radial-gradient(ellipse at 50% 45%,
+      rgba(33,21,47,.22),
+      transparent 68%),
+    #08070B;
 }
 
 #surface {
@@ -117,16 +114,17 @@ body {
 }
 
 /* 미세한 필름 그레인 */
+
 .grain {
   position:absolute;
   inset:-50%;
   width:200%;
   height:200%;
-  opacity:.095;
+  opacity:.115;
   pointer-events:none;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
   mix-blend-mode:soft-light;
-  animation:grainMove .35s steps(2) infinite;
+  animation:grainMove .3s steps(2) infinite;
 }
 
 @keyframes grainMove {
@@ -137,16 +135,17 @@ body {
   100% {transform:translate(-1%,-1%)}
 }
 
-/* 가장자리 그림자 (중앙 세로 광선 없음) */
+/* 가장자리의 깊은 그림자 */
+
 .vignette {
   position:absolute;
   inset:0;
   background:
     radial-gradient(
-      ellipse at 50% 50%,
+      ellipse at center,
       transparent 35%,
-      rgba(5,4,8,.28) 72%,
-      rgba(4,3,7,.82) 122%
+      rgba(0,0,0,.22) 72%,
+      rgba(0,0,0,.78) 122%
     );
 }
 
@@ -847,7 +846,7 @@ footer .small {
 <div class="progress" id="progress"></div>
 
 <!-- =====================================================
-     CONTINUOUS 3D DRAPED SILK SURFACE
+     CONTINUOUS 3D ENVIRONMENT
 ===================================================== -->
 
 <div class="stage" aria-hidden="true">
@@ -1250,7 +1249,7 @@ footer .small {
 </footer>
 
 <!-- =====================================================
-15. SCULPTED SILK FOLDS ENGINE (MULTI-LAYER DRAPE)
+15. CONTINUOUS VERTICAL SILK SURFACE ENGINE
 ===================================================== -->
 
 <script>
@@ -1293,209 +1292,144 @@ footer .small {
   resize();
 
   /*
-    여러 겹의 주름(fold)이 대각선/유기적 곡선으로 교차하며
-    채도 낮은 딥 퍼플(#21152F 계열)과 딥 블랙 위에서 빛과 그림자를 만듭니다.
+    세로 방향으로 이어지면서도[cite: 1]
+    사진 속 곡선처럼 부드럽게 굽이치고 명암·주름이 겹치는 형태
   */
-  const folds = [
-    {
-      yBase: .16,
-      amp1: .13,
-      amp2: .06,
-      freq1: .0013,
-      freq2: .0024,
-      phase: .2,
-      slope: -.22,
-      thickness: .26,
-      hiAlpha: .14,
-      midAlpha: .44,
-      shadowAlpha: .84
-    },
-    {
-      yBase: .36,
-      amp1: .16,
-      amp2: .07,
-      freq1: .0011,
-      freq2: .0021,
-      phase: 1.5,
-      slope: -.18,
-      thickness: .30,
-      hiAlpha: .18,
-      midAlpha: .52,
-      shadowAlpha: .88
-    },
-    {
-      yBase: .56,
-      amp1: .15,
-      amp2: .065,
-      freq1: .00125,
-      freq2: .0019,
-      phase: 2.9,
-      slope: -.20,
-      thickness: .32,
-      hiAlpha: .15,
-      midAlpha: .48,
-      shadowAlpha: .90
-    },
-    {
-      yBase: .78,
-      amp1: .14,
-      amp2: .055,
-      freq1: .00105,
-      freq2: .0022,
-      phase: 4.3,
-      slope: -.16,
-      thickness: .28,
-      hiAlpha: .11,
-      midAlpha: .38,
-      shadowAlpha: .92
-    }
-  ];
+  function spineX(y, layerOffset, phase){
 
-  function foldCenterY(x, fold, sY, t){
+    const worldY = y + scrollY;
 
-    const normX = x / Math.max(W, 1);
-    const worldShift = sY * .14 + t * 26;
+    const w1 = Math.sin(worldY * .0012 + phase) * .24;
+    const w2 = Math.sin(worldY * .00048 + phase * 1.7 + 1.1) * .13;
+    const w3 = Math.cos(worldY * .0021 - phase * .8) * .045;
 
-    const w1 = Math.sin(x * fold.freq1 + sY * .00085 + fold.phase + t * .45) * H * fold.amp1;
-    const w2 = Math.cos(x * fold.freq2 - sY * .0006 + fold.phase * 1.4 - t * .3) * H * fold.amp2;
-    const diagonal = (normX - .5) * H * fold.slope;
-    const drift = Math.sin((x * .00055) + worldShift * .002 + fold.phase) * H * .045;
-
-    return H * fold.yBase + diagonal + w1 + w2 + drift;
+    return W * (.5 + w1 + w2 + w3) + layerOffset;
 
   }
 
-  function drawFold(fold, idx){
+  function halfSpan(y, baseSpan, ampSpan, phase){
 
-    const step = W < 600 ? 10 : 7;
-    const pts = [];
-
-    for(let x = -80; x <= W + 80; x += step){
-      pts.push({
-        x,
-        cy: foldCenterY(x, fold, scrollY, time)
-      });
-    }
-
-    const halfH = H * fold.thickness * .5;
-
-    // 1. 주름 아래쪽 그림자 레이어 (앞선 주름과의 깊이감/겹침 표현)
-    ctx.save();
-    ctx.beginPath();
-
-    for(let i = 0; i < pts.length; i++){
-      const p = pts[i];
-      const yTop = p.cy - halfH * .35;
-      if(i === 0) ctx.moveTo(p.x, yTop);
-      else ctx.lineTo(p.x, yTop);
-    }
-
-    for(let i = pts.length - 1; i >= 0; i--){
-      const p = pts[i];
-      const yBot = p.cy + halfH * 1.45;
-      ctx.lineTo(p.x, yBot);
-    }
-
-    ctx.closePath();
-
-    const shadowGrad = ctx.createLinearGradient(
-      0,
-      H * fold.yBase - halfH * .4,
-      0,
-      H * fold.yBase + halfH * 1.5
-    );
-    shadowGrad.addColorStop(0, 'rgba(18, 10, 28, 0)');
-    shadowGrad.addColorStop(.45, `rgba(14, 8, 22, ${fold.shadowAlpha * .65})`);
-    shadowGrad.addColorStop(1, `rgba(6, 5, 10, ${fold.shadowAlpha})`);
-
-    ctx.fillStyle = shadowGrad;
-    ctx.fill();
-    ctx.restore();
-
-    // 2. 주름 몸체 (채도 낮춘 딥 퍼플 + 딥 차콜 그라데이션)
-    ctx.save();
-    ctx.beginPath();
-
-    for(let i = 0; i < pts.length; i++){
-      const p = pts[i];
-      const yTop = p.cy - halfH;
-      if(i === 0) ctx.moveTo(p.x, yTop);
-      else ctx.lineTo(p.x, yTop);
-    }
-
-    for(let i = pts.length - 1; i >= 0; i--){
-      const p = pts[i];
-      const yBot = p.cy + halfH;
-      ctx.lineTo(p.x, yBot);
-    }
-
-    ctx.closePath();
-
-    const bodyGrad = ctx.createLinearGradient(
-      W * .15,
-      H * (fold.yBase - fold.thickness * .5),
-      W * .88,
-      H * (fold.yBase + fold.thickness * .5)
-    );
-
-    // 채도를 낮춘 묵직한 퍼플(RGB 58, 36, 78 / 38, 22, 52)
-    bodyGrad.addColorStop(0, 'rgba(10, 8, 15, .92)');
-    bodyGrad.addColorStop(.28, `rgba(34, 20, 48, ${fold.midAlpha * .78})`);
-    bodyGrad.addColorStop(.55, `rgba(56, 35, 76, ${fold.midAlpha})`);
-    bodyGrad.addColorStop(.82, `rgba(28, 16, 40, ${fold.midAlpha * .72})`);
-    bodyGrad.addColorStop(1, 'rgba(8, 7, 11, .95)');
-
-    ctx.fillStyle = bodyGrad;
-    ctx.fill();
-    ctx.restore();
-
-    // 3. 주름 능선(crest)을 따라 흐르는 부드러운 실크 하이라이트
-    ctx.save();
-    ctx.globalCompositeOperation = 'screen';
-
-    ctx.beginPath();
-    for(let i = 0; i < pts.length; i++){
-      const p = pts[i];
-      const crestY = p.cy - halfH * .14;
-      if(i === 0) ctx.moveTo(p.x, crestY);
-      else ctx.lineTo(p.x, crestY);
-    }
-
-    const ridgeGrad = ctx.createLinearGradient(0, 0, W, 0);
-    ridgeGrad.addColorStop(0, 'rgba(92, 66, 118, 0)');
-    ridgeGrad.addColorStop(.25, `rgba(104, 76, 132, ${fold.hiAlpha * .65})`);
-    ridgeGrad.addColorStop(.55, `rgba(122, 92, 152, ${fold.hiAlpha})`);
-    ridgeGrad.addColorStop(.85, `rgba(96, 70, 122, ${fold.hiAlpha * .45})`);
-    ridgeGrad.addColorStop(1, 'rgba(92, 66, 118, 0)');
-
-    ctx.strokeStyle = ridgeGrad;
-    ctx.lineWidth = idx === 1 ? 3.2 : 2.2;
-    ctx.shadowColor = 'rgba(72, 46, 98, .45)';
-    ctx.shadowBlur = 18;
-    ctx.stroke();
-
-    ctx.restore();
+    const worldY = y + scrollY;
+    const m = Math.sin(worldY * .00105 + phase);
+    return Math.max(80, W * baseSpan + m * W * ampSpan);
 
   }
 
-  function drawLowKeyAtmosphere(){
+  function drawVerticalDrapes(){
 
-    // 아주 은은한 저채도 퍼플 안개 (과한 보라빛/가운데 광선 배제)
-    const s = Math.sin(scrollY * .0004 + time * .4);
+    const step = 6;
+    const layers = [
+      {
+        offset: -W * .08,
+        baseSpan: .24,
+        ampSpan: .08,
+        phase: .4,
+        darkEdge: 'rgba(6, 5, 10, .96)',
+        midPurple: 'rgba(28, 17, 42, .42)',
+        ridge: 'rgba(84, 58, 112, .14)'
+      },
+      {
+        offset: W * .04,
+        baseSpan: .27,
+        ampSpan: .09,
+        phase: 2.1,
+        darkEdge: 'rgba(6, 5, 10, .95)',
+        midPurple: 'rgba(38, 23, 56, .48)',
+        ridge: 'rgba(98, 68, 128, .18)'
+      },
+      {
+        offset: W * .15,
+        baseSpan: .21,
+        ampSpan: .07,
+        phase: 3.9,
+        darkEdge: 'rgba(7, 6, 11, .97)',
+        midPurple: 'rgba(24, 14, 36, .36)',
+        ridge: 'rgba(76, 52, 102, .12)'
+      }
+    ];
 
-    const g1 = ctx.createRadialGradient(
-      W * (.68 + s * .08),
-      H * (.36 - s * .05),
+    layers.forEach((L, idx) => {
+
+      const pts = [];
+      for(let y = -120; y <= H + 120; y += step){
+        const cx = spineX(y, L.offset, L.phase);
+        const span = halfSpan(y, L.baseSpan, L.ampSpan, L.phase);
+        pts.push({ y, cx, left: cx - span, right: cx + span });
+      }
+
+      // 부드럽게 퍼지는 세로 곡면 (딱딱한 띠 경계 없이 가장자리로 녹아듦)
+      ctx.save();
+      ctx.beginPath();
+
+      for(let i = 0; i < pts.length; i++){
+        const p = pts[i];
+        if(i === 0) ctx.moveTo(p.left, p.y);
+        else ctx.lineTo(p.left, p.y);
+      }
+
+      for(let i = pts.length - 1; i >= 0; i--){
+        const p = pts[i];
+        ctx.lineTo(p.right, p.y);
+      }
+
+      ctx.closePath();
+
+      const minX = Math.min(...pts.map(p => p.left));
+      const maxX = Math.max(...pts.map(p => p.right));
+
+      const grad = ctx.createLinearGradient(minX, 0, maxX, 0);
+      grad.addColorStop(0, L.darkEdge);
+      grad.addColorStop(.28, 'rgba(13, 8, 20, .82)');
+      grad.addColorStop(.52, L.midPurple);
+      grad.addColorStop(.76, 'rgba(12, 7, 19, .85)');
+      grad.addColorStop(1, L.darkEdge);
+
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.restore();
+
+      // 곡선 안쪽의 부드러운 실크 결/능선 (세로로 흐르며 겹침 표현)
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+
+      ctx.beginPath();
+      for(let i = 0; i < pts.length; i++){
+        const p = pts[i];
+        const innerCurve = p.cx - (p.right - p.left) * (.14 - idx * .06);
+        if(i === 0) ctx.moveTo(innerCurve, p.y);
+        else ctx.lineTo(innerCurve, p.y);
+      }
+
+      ctx.strokeStyle = L.ridge;
+      ctx.lineWidth = idx === 1 ? 2.4 : 1.6;
+      ctx.shadowColor = 'rgba(56, 34, 80, .35)';
+      ctx.shadowBlur = 22;
+      ctx.stroke();
+
+      ctx.restore();
+
+    });
+
+  }
+
+  function drawAmbient(){
+
+    const shift = Math.sin(scrollY * .00035);
+
+    const ambient = ctx.createRadialGradient(
+      W * (.5 + shift * .14),
+      H * (.4 + shift * .08),
       0,
-      W * .65,
-      H * .42,
-      Math.max(W, H) * .62
+      W * .5,
+      H * .5,
+      W * .82
     );
-    g1.addColorStop(0, 'rgba(48, 29, 66, .16)');
-    g1.addColorStop(.55, 'rgba(28, 16, 40, .06)');
-    g1.addColorStop(1, 'rgba(0, 0, 0, 0)');
 
-    ctx.fillStyle = g1;
+    ambient.addColorStop(0, 'rgba(33, 21, 47, .16)');
+    ambient.addColorStop(.55, 'rgba(18, 11, 27, .05)');
+    ambient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+    ctx.fillStyle = ambient;
     ctx.fillRect(0, 0, W, H);
 
   }
@@ -1504,11 +1438,8 @@ footer .small {
 
     ctx.clearRect(0, 0, W, H);
 
-    drawLowKeyAtmosphere();
-
-    for(let i = 0; i < folds.length; i++){
-      drawFold(folds[i], i);
-    }
+    drawAmbient();
+    drawVerticalDrapes();
 
   }
 
@@ -1522,7 +1453,7 @@ footer .small {
         scrollY = targetScroll;
       }
 
-      time += .0045;
+      time += .004;
 
     } else {
 
