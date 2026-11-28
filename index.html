@@ -226,18 +226,17 @@ section::after,
 }
 
 /* =====================================================
-05. HERO
+05. HERO & ENVELOPE TEXTURE
 ===================================================== */
 
 .hero {
   min-height:100svh;
-  height:100vh;
   display:flex;
   flex-direction:column;
   justify-content:center;
   align-items:center;
   text-align:center;
-  padding:0 24px;
+  padding:90px 24px 80px;
   isolation:isolate;
 }
 
@@ -263,15 +262,6 @@ section::after,
   position:relative;
 }
 
-.hero-eyebrow {
-  font-family:var(--serif);
-  font-weight:700;
-  font-size:16px;
-  letter-spacing:.45em;
-  color:var(--gold-light);
-  margin-bottom:34px;
-}
-
 .hero h1 {
   margin:0;
   line-height:0;
@@ -282,15 +272,15 @@ section::after,
   margin:0 auto;
   width:min(74vw,600px);
   height:auto;
-  max-height:40vh;
+  max-height:36vh;
   object-fit:contain;
   filter:drop-shadow(0 0 22px rgba(235,230,255,.12));
 }
 
 .hero-line {
   width:1px;
-  height:44px;
-  margin:22px auto 14px;
+  height:36px;
+  margin:20px auto 12px;
   background:linear-gradient(
     180deg,
     var(--gold-light),
@@ -305,15 +295,49 @@ section::after,
   color:var(--text);
 }
 
+/* 실물 봉투 이미지 영역 */
+
+.envelope-box {
+  margin:28px auto 0;
+  max-width:420px;
+  cursor:pointer;
+}
+
+.envelope-frame {
+  position:relative;
+  border:1px solid rgba(210,174,98,.42);
+  background:rgba(12,8,18,.72);
+  box-shadow:0 20px 55px rgba(0,0,0,.6);
+  overflow:hidden;
+}
+
+.envelope-img {
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:240px;
+  object-fit:cover;
+  transition:opacity .45s var(--ease), transform .5s var(--ease);
+}
+
+.envelope-box:hover .envelope-img {
+  transform:scale(1.015);
+}
+
+.envelope-caption {
+  margin-top:10px;
+  font-size:12px;
+  letter-spacing:.08em;
+  color:var(--gold-bright);
+  font-weight:600;
+}
+
 .hero-cta {
-  margin-top:32px;
+  margin-top:24px;
 }
 
 .scroll-hint {
-  position:absolute;
-  bottom:34px;
-  left:50%;
-  transform:translateX(-50%);
+  margin-top:34px;
   font-family:var(--serif);
   font-weight:600;
   font-size:12px;
@@ -325,7 +349,7 @@ section::after,
   content:"";
   display:block;
   width:1px;
-  height:34px;
+  height:28px;
   margin:10px auto 0;
   background:linear-gradient(
     180deg,
@@ -514,27 +538,6 @@ section::after,
   margin-bottom:40px;
 }
 
-.dress-card {
-  background:
-    linear-gradient(
-      145deg,
-      rgba(48,25,52,.65),
-      rgba(14,10,28,.75)
-    );
-  border:1px solid rgba(87,48,94,.4);
-  padding:36px 32px;
-  margin-bottom:20px;
-  backdrop-filter:blur(15px);
-}
-
-.dress-card .label {
-  margin-bottom:12px;
-}
-
-.dress-card p {
-  font-size:14px;
-}
-
 /* =====================================================
 10. THE DETAILS
 ===================================================== */
@@ -587,7 +590,7 @@ section::after,
 }
 
 /* =====================================================
-11. RSVP
+11. RSVP & TICKET TEXTURE
 ===================================================== */
 
 .cta {
@@ -602,6 +605,63 @@ section::after,
 .cta .inner {
   max-width:640px;
   margin:0 auto;
+}
+
+.ticket-surface {
+  position:relative;
+  margin:0 auto 28px;
+  border:1px solid rgba(210,174,98,.5);
+  background:#0d0914;
+  box-shadow:0 24px 60px rgba(0,0,0,.65);
+  overflow:hidden;
+}
+
+.ticket-img {
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:280px;
+  object-fit:cover;
+  opacity:.42;
+}
+
+.ticket-overlay {
+  position:relative;
+  padding:28px 24px;
+  background:linear-gradient(
+    180deg,
+    rgba(10,7,16,.78),
+    rgba(10,7,16,.92)
+  );
+}
+
+.ticket-surface.has-img .ticket-overlay {
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(
+    180deg,
+    rgba(8,6,13,.62),
+    rgba(8,6,13,.84)
+  );
+}
+
+.ticket-meta {
+  font-family:var(--title);
+  font-weight:700;
+  font-size:12px;
+  letter-spacing:.26em;
+  color:var(--gold-bright);
+  margin-bottom:8px;
+}
+
+.ticket-lines {
+  font-size:14px;
+  color:var(--ivory);
+  line-height:1.7;
 }
 
 .cta p {
@@ -784,10 +844,6 @@ footer .small {
     height:115px;
   }
 
-  .dress-card {
-    padding:28px 22px;
-  }
-
   .chapter {
     padding:30px 0;
   }
@@ -855,7 +911,7 @@ footer .small {
 </div>
 
 <!-- =====================================================
-     HERO
+     HERO & ENVELOPE
 ===================================================== -->
 
 <header class="hero" id="hero">
@@ -880,6 +936,21 @@ footer .small {
 
       <div class="hero-sub">
         출범 15주년 글로벌리더학부의 밤 안내
+      </div>
+
+      <div class="envelope-box" id="envelopeTrigger" role="button" tabindex="0" aria-label="초대장 봉투 열기">
+        <div class="envelope-frame">
+          <img
+            id="envelopeImg"
+            class="envelope-img"
+            src="envelope-closed.png"
+            alt="15주년 초대장 봉투"
+            onerror="this.style.display='none'"
+          >
+        </div>
+        <div class="envelope-caption" id="envelopeCaption">
+          봉투를 클릭하거나 스크롤하여 초대장을 확인하세요
+        </div>
       </div>
 
       <div class="hero-cta">
@@ -1181,7 +1252,7 @@ footer .small {
 </section>
 
 <!-- =====================================================
-     RSVP
+     RSVP & TICKET
 ===================================================== -->
 
 <section class="cta" id="join">
@@ -1195,6 +1266,24 @@ footer .small {
     <h2 class="reveal" style="--d:.1s">
       GLD 15th Anniversary
     </h2>
+
+    <div class="ticket-surface reveal" id="ticketSurface" style="--d:.15s">
+      <img
+        id="ticketImg"
+        class="ticket-img"
+        src="ticket-pass.png"
+        alt="GLD Annual Night 입장 티켓"
+        onload="this.parentElement.classList.add('has-img')"
+        onerror="this.style.display='none'"
+      >
+      <div class="ticket-overlay">
+        <div class="ticket-meta" id="ticketStatus">ADMIT ONE · GLD 15TH ANNUAL NIGHT</div>
+        <div class="ticket-lines">
+          2026.12.23(수) 19:00 – 22:00<br>
+          600주년기념관 5층 조병두홀 · BLACK &amp; DEEP PURPLE
+        </div>
+      </div>
+    </div>
 
     <p class="reveal" style="--d:.2s">
       12월 23일 글로벌리더학부의 밤에서 만나요.
@@ -1268,8 +1357,6 @@ footer .small {
 
   let scrollY = window.scrollY;
   let targetScroll = scrollY;
-  let progress = 0;
-
   let time = 0;
 
   function resize(){
@@ -1527,7 +1614,7 @@ footer .small {
 
 
 /* =====================================================
-16. SCROLL INTERACTIONS
+16. SCROLL INTERACTIONS & ENVELOPE / TICKET STATE
 ===================================================== */
 
 (function(){
@@ -1579,9 +1666,41 @@ footer .small {
 
   }
 
+  const envelopeTrigger = document.getElementById('envelopeTrigger');
+  const envelopeImg = document.getElementById('envelopeImg');
+  const envelopeCaption = document.getElementById('envelopeCaption');
+  const ticketStatus = document.getElementById('ticketStatus');
+  let opened = false;
+
+  function openEnvelope(scrollToInvite){
+    if(!opened && envelopeImg){
+      opened = true;
+      const probe = new Image();
+      probe.onload = function(){
+        envelopeImg.src = 'envelope-open.png';
+      };
+      probe.src = 'envelope-open.png';
+    }
+    if(envelopeCaption){
+      envelopeCaption.textContent = 'INVITATION OPENED · SCROLL TO THE TICKET';
+    }
+    if(scrollToInvite){
+      const inv = document.getElementById('beginning');
+      if(inv) inv.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    }
+  }
+
+  if(envelopeTrigger){
+    envelopeTrigger.addEventListener('click', () => openEnvelope(true));
+    envelopeTrigger.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        openEnvelope(true);
+      }
+    });
+  }
 
   const bar = document.getElementById('progress');
-
   const hero = document.getElementById('heroContent');
 
   let ticking = false;
@@ -1598,6 +1717,16 @@ footer .small {
 
     bar.style.transform =
       'scaleX('+p+')';
+
+    if(y > 60 && !opened){
+      openEnvelope(false);
+    }
+
+    if(ticketStatus){
+      ticketStatus.textContent = p > 0.78
+        ? 'TICKET ARRIVED · READY FOR RSVP'
+        : 'ADMIT ONE · GLD 15TH ANNUAL NIGHT';
+    }
 
     if(!reduce && y<vh){
 
