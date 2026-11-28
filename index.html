@@ -49,7 +49,7 @@ body{
   background:var(--black);color:var(--text);
   font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.8;
   letter-spacing:-.01em;word-break:keep-all;font-variant-numeric:lining-nums;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
 }
 ::selection{background:rgba(178,147,98,.35);color:var(--ivory)}
 
@@ -283,8 +283,8 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   <i class="pin"></i>
   <div class="cap">
     <h2>The Invitation</h2>
-    <p class="invite-tag">출범 15주년 글로벌리더학부의 밤</p>
-    <p class="sub">졸업생과 재학생이 만나는 시간</p>
+    <p class="invite-tag">졸업생과 재학생이 만나는 시간</p>
+    <p class="sub">출범 15주년 글로벌리더학부의 밤</p>
     <div class="invite-body">
       <p>안녕하십니까, 성균관대학교 글로벌리더학부 제15대 학생회 끌림입니다.</p>
       <p>어느덧 우리 성균관대학교 글로벌리더학부가 출범 15주년을 맞이하게 되었습니다. 그간 사회의 각 분야에서 학부의 위상을 높여주신 졸업생 선배님들과, 그 뒤를 잇기 위해 정진하는 재학생들이 한 자리에 모이는 연말 행사 &lt;글리의 밤&gt;에 여러분들을 모시고자 합니다.</p>
@@ -308,7 +308,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   <div class="cap">
     <div class="ch-head"><span class="ch-label">CHAPTER 01</span><span class="ch-time">19:00 – 19:40</span></div>
     <h3>공식 행사</h3>
-    <p>개회사 및 교수님 축사를 시작으로, 올해 학생회 주요 사업 보고 및 동문회 출범 안내, 학부의 발자취를 담은 아카이브 영상 상영, 럭키드로우(경품 추첨) 진행</p>
+    <p>개회사 및 교수님 축사를 시작으로, 올해 학생회 주요 사업 보고 및 동문회 출범 안내, 학부의 발자취를 담은 아카이브 영상 상영 순으로 진행. 1부 행사의 마지막 순서로 럭키드로우(경품 추첨) 진행</p>
   </div>
 </div>
 
@@ -326,7 +326,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   <div class="cap">
     <div class="ch-head"><span class="ch-label">CHAPTER 03</span><span class="ch-time">20:40 – 22:00</span></div>
     <h3>교류 행사</h3>
-    <p>선후배 간의 참여형 네트워킹 시간. 럭키드로우 및 학생회장단 퇴임사, 취임사 진행</p>
+    <p>선후배 간의 활발한 교류와 소통을 위한 참여형 네트워킹 시간. 두 번째 럭키드로우 및 학생회장단 퇴임사 취임사</p>
     <p class="mapnote">당일 진행 상황에 따라 행사 종료 시간이 변동될 수 있습니다.</p>
   </div>
 </div>
@@ -446,7 +446,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
         <i class="ring"></i><i class="ring r2"></i>
         <a class="btn" href="https://forms.gle/gJevdEoDQZoAzVLM9" target="_blank" rel="noopener noreferrer">참석하기</a>
       </div>
-      <p class="note">졸업생과 재학생의 신청폼이 동일합니다.</p>
+      <p class="note">재학생과 졸업생의 신청폼이 동일합니다.</p>
     </div>
   </div>
 </div>
@@ -469,7 +469,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   var W = 0, H = 0, DPR = 1, sy = scrollY, ty = scrollY, vel = 0, t = 0;
 
   function resize(){
-    DPR = Math.min(devicePixelRatio || 1, 1.5);
+    DPR = innerWidth <= 700 ? 1 : Math.min(devicePixelRatio || 1, 1.5);
     W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * DPR; cv.height = H * DPR;
     ctx.setTransform(DPR,0,0,DPR,0,0);
