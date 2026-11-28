@@ -730,7 +730,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   // 모든 변화는 연속 함수라 가로로 끊기는 경계가 생기지 않는다.
   function drawParticles(anchor, top){
     if(!parts.length || !pb.length) return;
-    var HEAD = 110, TAIL = 320, MEM = .3;
+    var HEAD = 110, TAIL = 320, MEM = 3;
     var i0 = Math.max(0, Math.floor((-top - 80) / PS));
     var i1 = Math.min(parts.length - 1, Math.ceil((-top + innerHeight + 80) / PS));
     var out = [];
