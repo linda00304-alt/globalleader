@@ -54,13 +54,13 @@ body{
 ::selection{background:rgba(178,147,98,.35);color:var(--ivory)}
 
 /* ---------- 배경: 단색 + 실크 리본 ---------- */
-.stage{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--black)}
+.stage{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#110c19}
 #ribbon{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(32px)}
 .grain{
   position:absolute;inset:-50%;width:200%;height:200%;opacity:.08;mix-blend-mode:soft-light;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
 }
-.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.2) 65%,rgba(0,0,0,.75) 120%)}
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.1) 68%,rgba(0,0,0,.5) 125%)}
 
 .progress{position:fixed;top:0;left:0;height:1px;width:100%;z-index:100;background:linear-gradient(90deg,var(--gold),var(--gold-light),var(--gold-bright));transform:scaleX(0);transform-origin:left}
 .hero,main,footer{position:relative;z-index:2}
@@ -477,19 +477,19 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   addEventListener('resize', resize); resize();
 
   var bands = [
-    {ph:0,   w:.34, a:[60,32,76,.34],  off:0},
-    {ph:1.3, w:.26, a:[38,20,52,.36],   off:.06},
-    {ph:2.4, w:.14, a:[110,66,128,.14], off:-.04}
+    {ph:0,   w:.34, a:[86,46,108,.5],  off:0},
+    {ph:1.3, w:.26, a:[60,32,82,.5],   off:.06},
+    {ph:2.4, w:.14, a:[140,88,160,.24], off:-.04}
   ];
 
   function center(y, b){
-    var wy = y + sy * .3;
+    var wy = y + sy * .4;
     return W * (.5 + b.off
       + Math.sin(wy*.00115 + b.ph + t*.09) * .22
       + Math.sin(wy*.00046 + 1.4 + b.ph) * .1);
   }
   function half(y, b){
-    var wy = y + sy * .3;
+    var wy = y + sy * .4;
     var tw = .5 + .5*Math.sin(wy*.0017 + b.ph*2 + t*.05);   // 꼬임: 폭이 좁아졌다 넓어짐
     return (W * b.w * (.55 + .45*tw)) * .5 + 14;
   }
