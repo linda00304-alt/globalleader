@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -35,7 +34,7 @@ document.documentElement.classList.add('js');
 <style>
 
 /* =====================================================
-   01. DESIGN SYSTEM
+1. DESIGN SYSTEM (DARK PURPLE PALETTE)
 ===================================================== */
 
 :root {
@@ -44,9 +43,9 @@ document.documentElement.classList.add('js');
   --purple:#21152F;
 
   --ivory:#F1EBE1;
-  --gold:#B29362;
-  --gold-light:#D2AE62;
-  --gold-bright:#E9D1A0;
+  --accent:#7A56A8;
+  --accent-light:#9D78CE;
+  --accent-bright:#C4A6EC;
 
   --text:#E4DEEE;
   --text-dim:#BDB5C2;
@@ -59,7 +58,7 @@ document.documentElement.classList.add('js');
   --ease:cubic-bezier(.22,.8,.24,1);
 }
 
-* {
+*, *::before, *::after {
   box-sizing:border-box;
   margin:0;
   padding:0;
@@ -85,12 +84,12 @@ body {
 }
 
 ::selection {
-  background:rgba(178,147,98,.35);
+  background:rgba(122,86,168,.35);
   color:var(--ivory);
 }
 
 /* =====================================================
-   02. CONTINUOUS 3D ENVIRONMENT
+02. CONTINUOUS SURFACE ENVIRONMENT
 ===================================================== */
 
 .stage {
@@ -101,7 +100,7 @@ body {
   pointer-events:none;
   background:
     radial-gradient(ellipse at 50% 45%,
-      rgba(33,21,47,.25),
+      rgba(33,21,47,.28),
       transparent 65%),
     #08070B;
 }
@@ -143,14 +142,14 @@ body {
   background:
     radial-gradient(
       ellipse at center,
-      transparent 25%,
-      rgba(0,0,0,.18) 65%,
-      rgba(0,0,0,.75) 120%
+      transparent 28%,
+      rgba(0,0,0,.22) 68%,
+      rgba(0,0,0,.78) 120%
     );
 }
 
 /* =====================================================
-   03. GLOBAL STRUCTURE
+03. GLOBAL STRUCTURE
 ===================================================== */
 
 .progress {
@@ -162,9 +161,9 @@ body {
   z-index:100;
   background:linear-gradient(
     90deg,
-    var(--gold),
-    var(--gold-light),
-    var(--ivory)
+    var(--purple),
+    var(--accent),
+    var(--accent-light)
   );
   transform:scaleX(0);
   transform-origin:left;
@@ -191,7 +190,7 @@ section {
   font-weight:500;
   font-size:12px;
   letter-spacing:.28em;
-  color:var(--gold);
+  color:var(--accent-light);
 }
 
 .label {
@@ -215,10 +214,8 @@ p {
 }
 
 /* =====================================================
-   04. ORGANIC INFORMATION CONNECTORS
+04. ORGANIC INFORMATION CONNECTORS
 ===================================================== */
-
-/* 각 전시 공간의 연결점 */
 
 section::before {
   content:"";
@@ -228,10 +225,10 @@ section::before {
   width:7px;
   height:7px;
   border-radius:50%;
-  background:var(--ivory);
+  background:var(--accent-bright);
   box-shadow:
-    0 0 12px rgba(241,235,225,.8),
-    0 0 35px rgba(210,174,98,.45);
+    0 0 12px rgba(157,120,206,.75),
+    0 0 32px rgba(92,58,138,.45);
   opacity:.85;
 }
 
@@ -244,7 +241,7 @@ section::after {
   height:1px;
   background:repeating-linear-gradient(
     90deg,
-    rgba(241,235,225,.6) 0 2px,
+    rgba(157,120,206,.55) 0 2px,
     transparent 2px 6px
   );
   transform:rotate(18deg);
@@ -260,7 +257,7 @@ section::after {
   top:18%;
   background:repeating-linear-gradient(
     90deg,
-    rgba(241,235,225,.55) 0 2px,
+    rgba(157,120,206,.5) 0 2px,
     transparent 2px 6px
   );
   transform:rotate(-32deg);
@@ -275,12 +272,12 @@ section::after {
   width:7px;
   height:7px;
   border-radius:50%;
-  background:var(--ivory);
-  box-shadow:0 0 15px rgba(241,235,225,.7);
+  background:var(--accent-bright);
+  box-shadow:0 0 14px rgba(157,120,206,.65);
 }
 
 /* =====================================================
-   05. HERO
+05. HERO
 ===================================================== */
 
 .hero {
@@ -322,7 +319,7 @@ section::after {
   font-weight:600;
   font-size:16px;
   letter-spacing:.45em;
-  color:var(--gold);
+  color:var(--accent-light);
   margin-bottom:34px;
 }
 
@@ -338,7 +335,7 @@ section::after {
   height:auto;
   max-height:40vh;
   object-fit:contain;
-  filter:drop-shadow(0 0 22px rgba(235,230,255,.12));
+  filter:drop-shadow(0 0 22px rgba(157,120,206,.16));
 }
 
 .hero-line {
@@ -347,7 +344,7 @@ section::after {
   margin:22px auto 14px;
   background:linear-gradient(
     180deg,
-    var(--gold),
+    var(--accent-light),
     transparent
   );
 }
@@ -383,13 +380,13 @@ section::after {
   margin:10px auto 0;
   background:linear-gradient(
     180deg,
-    var(--gold),
+    var(--accent-light),
     transparent
   );
 }
 
 /* =====================================================
-   06. REVEAL
+06. REVEAL
 ===================================================== */
 
 .js .reveal {
@@ -416,7 +413,7 @@ section::after {
   margin:0 0 32px;
   background:linear-gradient(
     90deg,
-    var(--gold),
+    var(--accent-light),
     transparent
   );
   transition:width 1.2s var(--ease);
@@ -427,7 +424,7 @@ section::after {
 }
 
 /* =====================================================
-   07. THE INVITATION
+07. THE INVITATION
 ===================================================== */
 
 #beginning .invite-tag {
@@ -441,7 +438,7 @@ section::after {
 
 #beginning .invite-tag b {
   font-weight:600;
-  color:var(--gold-light);
+  color:var(--accent-bright);
 }
 
 #beginning .sub {
@@ -461,17 +458,17 @@ section::after {
 }
 
 /* =====================================================
-   08. THE PROGRAM
+08. THE PROGRAM
 ===================================================== */
 
 .chapter {
   position:relative;
   padding:38px 0;
-  border-top:1px solid rgba(210,174,98,.2);
+  border-top:1px solid rgba(157,120,206,.22);
 }
 
 .chapter:last-of-type {
-  border-bottom:1px solid rgba(210,174,98,.2);
+  border-bottom:1px solid rgba(157,120,206,.22);
 }
 
 .ch-head {
@@ -487,7 +484,7 @@ section::after {
   font-weight:500;
   font-size:14px;
   letter-spacing:.12em;
-  color:var(--gold-light);
+  color:var(--accent-bright);
 }
 
 .chapter h3 {
@@ -507,7 +504,7 @@ section::after {
 }
 
 /* =====================================================
-   09. DRESS CODE
+09. DRESS CODE
 ===================================================== */
 
 .swatches {
@@ -521,7 +518,7 @@ section::after {
   height:150px;
   position:relative;
   overflow:hidden;
-  border:1px solid rgba(210,174,98,.32);
+  border:1px solid rgba(157,120,206,.32);
   box-shadow:0 15px 50px rgba(0,0,0,.4);
 }
 
@@ -532,9 +529,9 @@ section::after {
   background:
     linear-gradient(
       145deg,
-      rgba(255,255,255,.12),
+      rgba(255,255,255,.1),
       transparent 45%,
-      rgba(0,0,0,.3)
+      rgba(0,0,0,.32)
     );
 }
 
@@ -542,8 +539,8 @@ section::after {
   background:
     radial-gradient(
       ellipse at 30% 10%,
-      #39333c,
-      #17141c 48%,
+      #342f3d,
+      #16121d 48%,
       #050407
     );
 }
@@ -552,9 +549,9 @@ section::after {
   background:
     radial-gradient(
       ellipse at 30% 10%,
-      #59436b,
-      #30203f 48%,
-      #140c20
+      #5b3e7a,
+      #2e1b44 48%,
+      #12091e
     );
 }
 
@@ -568,29 +565,8 @@ section::after {
   margin-bottom:40px;
 }
 
-.dress-card {
-  background:
-    linear-gradient(
-      145deg,
-      rgba(33,21,47,.65),
-      rgba(14,10,28,.75)
-    );
-  border:1px solid rgba(210,174,98,.25);
-  padding:36px 32px;
-  margin-bottom:20px;
-  backdrop-filter:blur(15px);
-}
-
-.dress-card .label {
-  margin-bottom:12px;
-}
-
-.dress-card p {
-  font-size:14px;
-}
-
 /* =====================================================
-   10. THE DETAILS
+10. THE DETAILS
 ===================================================== */
 
 .plan-item {
@@ -598,11 +574,11 @@ section::after {
   grid-template-columns:160px 1fr;
   gap:24px;
   padding:26px 0;
-  border-top:1px solid rgba(210,174,98,.2);
+  border-top:1px solid rgba(157,120,206,.22);
 }
 
 .plan-item:last-child {
-  border-bottom:1px solid rgba(210,174,98,.2);
+  border-bottom:1px solid rgba(157,120,206,.22);
 }
 
 .plan-item .v {
@@ -611,9 +587,9 @@ section::after {
 }
 
 .plan-item .v a {
-  color:var(--gold);
+  color:var(--accent-light);
   text-decoration:none;
-  border-bottom:1px solid rgba(178,147,98,.4);
+  border-bottom:1px solid rgba(157,120,206,.45);
 }
 
 .plan-item .v small {
@@ -627,7 +603,7 @@ section::after {
 .map-wrap {
   margin-top:20px;
   max-width:640px;
-  border:1px solid rgba(210,174,98,.35);
+  border:1px solid rgba(157,120,206,.35);
   overflow:hidden;
   background:#111;
 }
@@ -641,7 +617,7 @@ section::after {
 }
 
 /* =====================================================
-   11. RSVP
+11. RSVP
 ===================================================== */
 
 .cta {
@@ -675,25 +651,25 @@ section::after {
   padding:0;
 
   text-align:center;
-  border:1px solid rgba(240,216,145,.55);
+  border:1px solid rgba(176,138,226,.55);
 
   background:linear-gradient(
     180deg,
-    rgba(240,216,145,.22),
-    rgba(210,174,98,.07)
+    rgba(138,98,194,.26),
+    rgba(56,32,90,.22)
   );
 
   backdrop-filter:blur(12px);
 
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.3),
-    inset 0 -12px 20px rgba(0,0,0,.28),
+    inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 -12px 20px rgba(0,0,0,.32),
     0 10px 26px rgba(0,0,0,.5),
-    0 0 28px rgba(210,174,98,.12);
+    0 0 28px rgba(107,68,163,.18);
 
-  color:var(--gold-light);
+  color:var(--accent-bright);
   text-decoration:none;
-  text-shadow:0 1px 8px rgba(0,0,0,.6);
+  text-shadow:0 1px 8px rgba(0,0,0,.65);
 
   font-family:var(--sans);
   font-weight:500;
@@ -712,8 +688,8 @@ section::after {
   inset:0;
   background:linear-gradient(
     180deg,
-    #f6e3a8,
-    #d2ae62
+    #b691e8,
+    #7850ad
   );
   transform:translateY(101%);
   transition:transform .5s var(--ease);
@@ -729,7 +705,7 @@ section::after {
   height:50%;
   background:linear-gradient(
     180deg,
-    rgba(255,255,255,.16),
+    rgba(255,255,255,.14),
     transparent
   );
   pointer-events:none;
@@ -737,14 +713,14 @@ section::after {
 
 .btn:hover,
 .btn:focus-visible {
-  color:var(--black);
+  color:var(--ivory);
   text-shadow:none;
   outline:none;
   transform:translateY(-2px);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.5),
+    inset 0 1px 0 rgba(255,255,255,.35),
     0 14px 32px rgba(0,0,0,.55),
-    0 0 36px rgba(210,174,98,.3);
+    0 0 36px rgba(122,86,168,.35);
 }
 
 .btn:hover::before,
@@ -762,7 +738,7 @@ section::after {
 }
 
 /* =====================================================
-   12. FOOTER
+12. FOOTER
 ===================================================== */
 
 footer {
@@ -793,21 +769,21 @@ footer .small {
   font-weight:500;
   font-size:14px;
   letter-spacing:.02em;
-  color:var(--gold);
+  color:var(--accent-light);
   text-decoration:none;
-  border-bottom:1px solid rgba(178,147,98,.4);
+  border-bottom:1px solid rgba(157,120,206,.45);
   transition:all .4s var(--ease);
 }
 
 .insta-link:hover,
 .insta-link:focus-visible {
-  color:var(--gold-light);
-  border-bottom-color:var(--gold-light);
+  color:var(--accent-bright);
+  border-bottom-color:var(--accent-bright);
   outline:none;
 }
 
 /* =====================================================
-   13. RESPONSIVE
+13. RESPONSIVE
 ===================================================== */
 
 @media(max-width:700px) {
@@ -850,10 +826,6 @@ footer .small {
     height:115px;
   }
 
-  .dress-card {
-    padding:28px 22px;
-  }
-
   .chapter {
     padding:30px 0;
   }
@@ -872,7 +844,7 @@ footer .small {
 }
 
 /* =====================================================
-   14. REDUCED MOTION
+14. REDUCED MOTION
 ===================================================== */
 
 @media(prefers-reduced-motion:reduce) {
@@ -911,7 +883,7 @@ footer .small {
 <div class="progress" id="progress"></div>
 
 <!-- =====================================================
-     CONTINUOUS 3D SURFACE
+     CONTINUOUS CURVED SURFACE
 ===================================================== -->
 
 <div class="stage" aria-hidden="true">
@@ -1242,7 +1214,7 @@ footer .small {
     <span class="v">
 
       느린마을 양조장 대학로점
-      (<a href="https://map.kakao.com/link/search/%EB%8A%90%EB%A6%B0%EB%A7%88%EC%9D%84%20%EC%96%91%EC%A1%B0%EC%9E%A5%20%EB%8C%80%ED%95%99%EB%A1%9C%EC%A0%90" target="_blank" rel="noopener noreferrer">지도 보기</a>)
+      (<a href="https://map.kakao.com/link/search/%EB%8A%90%EB%A6%B0%EB%A7%88%EC%9A%B8%20%EC%96%91%EC%A1%B0%EC%9E%A5%20%EB%8C%80%ED%95%99%EB%A1%9C%EC%A0%90" target="_blank" rel="noopener noreferrer">지도 보기</a>)
 
       <small>
         회식은 자율 참석입니다. 부담 없이 편하게 결정해 주세요.
@@ -1322,7 +1294,7 @@ footer .small {
 </footer>
 
 <!-- =====================================================
-     15. CONTINUOUS ORGANIC SURFACE ENGINE
+15. CONTINUOUS CONTOUR-FOLLOWING PURPLE SURFACE ENGINE
 ===================================================== -->
 
 <script>
@@ -1342,13 +1314,10 @@ footer .small {
 
   let scrollY = window.scrollY;
   let targetScroll = scrollY;
-  let progress = 0;
-
-  let time = 0;
 
   function resize(){
 
-    DPR = Math.min(window.devicePixelRatio || 1,2);
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
 
     W = window.innerWidth;
     H = window.innerHeight;
@@ -1359,19 +1328,15 @@ footer .small {
     canvas.style.width = W + 'px';
     canvas.style.height = H + 'px';
 
-    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 
   }
 
-  window.addEventListener('resize',resize);
+  window.addEventListener('resize', resize);
   resize();
 
   /* -----------------------------------------------
-     곡면의 중심선
-
-     페이지 전체를 하나의 연속적인 공간으로 취급.
-     scrollY를 월드 좌표로 사용하여 섹션마다
-     곡면이 새로 시작되는 현상을 방지.
+     연속 곡면 중심선 (월드 좌표 기반)
   ------------------------------------------------ */
 
   function curveX(y){
@@ -1388,7 +1353,7 @@ footer .small {
 
   }
 
-  /* 곡면의 두께 */
+  /* 곡면 두께 */
 
   function curveWidth(y){
 
@@ -1400,216 +1365,190 @@ footer .small {
 
   }
 
-  /* -----------------------------------------------
-     MAIN VOLUME
+  /* 곡면 기울기(dx/dy)로 굴곡 각도 계산 */
 
-     중심선을 기준으로 양쪽으로 확장되는
-     유기적인 3D 볼륨을 생성.
+  function curveSlope(y){
+
+    const eps = 4;
+    return (curveX(y + eps) - curveX(y - eps)) / (eps * 2);
+
+  }
+
+  /* -----------------------------------------------
+     CONTOUR-FOLLOWING VOLUME & LIGHT
+     가운데 고정 광원을 없애고, 곡선 기울기와
+     능선(ridge)을 따라 세그먼트 단위로 빛을 입힘
   ------------------------------------------------ */
 
   function drawSurface(){
 
-    const step = 5;
-
-    const left = [];
-    const right = [];
+    const step = 6;
+    const samples = [];
 
     for(let y = -100; y <= H + 100; y += step){
 
       const x = curveX(y);
       const width = curveWidth(y);
+      const slope = curveSlope(y);
 
-      const leftX = x - width * .5;
-      const rightX = x + width * .5;
+      // 곡면이 휘는 방향에 따라 능선(하이라이트 축)이 좌우로 자연스럽게 이동
+      const ridgeOffset = Math.max(-0.26, Math.min(0.26, -slope * 0.24));
 
-      left.push([leftX,y]);
-      right.push([rightX,y]);
+      // 기울기가 커질수록(굽이칠수록) 굴곡면이 빛을 더 받아 은은하게 반응
+      const curvatureLight = Math.min(1, Math.abs(slope) * 0.9);
+
+      samples.push({
+        y,
+        x,
+        width,
+        leftX: x - width * 0.5,
+        rightX: x + width * 0.5,
+        ridgeOffset,
+        curvatureLight
+      });
 
     }
 
-    /* 볼륨 실루엣 */
+    /* 1. 세그먼트별 횡단 그라데이션으로 선의 굴곡을 따라 빛이 흐르게 렌더 */
 
-    ctx.beginPath();
+    for(let i = 0; i < samples.length - 1; i++){
 
-    left.forEach((p,i)=>{
-      if(i===0) ctx.moveTo(p[0],p[1]);
-      else ctx.lineTo(p[0],p[1]);
-    });
+      const a = samples[i];
+      const b = samples[i + 1];
 
-    for(let i=right.length-1;i>=0;i--){
-      ctx.lineTo(right[i][0],right[i][1]);
+      const segGrad = ctx.createLinearGradient(a.leftX, a.y, a.rightX, a.y);
+
+      const tPeak = Math.max(0.18, Math.min(0.82, 0.5 + a.ridgeOffset));
+      const tLead = Math.max(0.06, tPeak - 0.16);
+      const tTrail = Math.min(0.94, tPeak + 0.22);
+
+      const coreAlpha = (0.36 + a.curvatureLight * 0.22).toFixed(3);
+      const midAlpha = (0.20 + a.curvatureLight * 0.14).toFixed(3);
+      const deepAlpha = (0.10 + a.curvatureLight * 0.06).toFixed(3);
+
+      segGrad.addColorStop(0, 'rgba(6, 5, 11, 0.98)');
+      segGrad.addColorStop(0.18, 'rgba(22, 14, 34, 0.95)');
+      segGrad.addColorStop(tLead, `rgba(63, 37, 98, ${deepAlpha})`);
+      segGrad.addColorStop(tPeak, `rgba(122, 82, 173, ${coreAlpha})`);
+      segGrad.addColorStop(tTrail, `rgba(74, 43, 114, ${midAlpha})`);
+      segGrad.addColorStop(0.84, 'rgba(20, 12, 31, 0.94)');
+      segGrad.addColorStop(1, 'rgba(5, 4, 8, 0.99)');
+
+      ctx.beginPath();
+      ctx.moveTo(a.leftX, a.y);
+      ctx.lineTo(a.rightX, a.y);
+      ctx.lineTo(b.rightX, b.y);
+      ctx.lineTo(b.leftX, b.y);
+      ctx.closePath();
+
+      ctx.fillStyle = segGrad;
+      ctx.fill();
+
     }
 
-    ctx.closePath();
-
-    /* 3D 베이스 그라데이션 */
-
-    const base = ctx.createLinearGradient(0,0,W,0);
-
-    base.addColorStop(0,'rgba(5,4,7,.98)');
-    base.addColorStop(.16,'rgba(25,20,23,.94)');
-    base.addColorStop(.34,'rgba(112,91,73,.8)');
-    base.addColorStop(.47,'rgba(222,192,148,.88)');
-    base.addColorStop(.51,'rgba(244,225,189,.96)');
-    base.addColorStop(.57,'rgba(152,122,94,.9)');
-    base.addColorStop(.75,'rgba(36,28,28,.92)');
-    base.addColorStop(1,'rgba(5,4,7,.99)');
-
-    ctx.fillStyle = base;
-    ctx.fill();
-
-    /* 중앙부의 부드러운 반사 */
+    /* 2. 곡면 능선을 따라 흐르는 연속 띠 하이라이트 */
 
     ctx.save();
+    ctx.beginPath();
 
-    ctx.globalCompositeOperation = 'screen';
+    samples.forEach((p, idx) => {
+      const rx = p.x + p.width * p.ridgeOffset;
+      if(idx === 0) ctx.moveTo(rx, p.y);
+      else ctx.lineTo(rx, p.y);
+    });
 
-    const glow = ctx.createRadialGradient(
-      W * (.35 + Math.sin(scrollY*.0004)*.08),
-      H * .43,
-      0,
-      W * .4,
-      H * .5,
-      W * .65
-    );
-
-    glow.addColorStop(0,'rgba(255,238,203,.25)');
-    glow.addColorStop(.3,'rgba(211,174,119,.13)');
-    glow.addColorStop(.65,'rgba(178,147,98,.035)');
-    glow.addColorStop(1,'rgba(0,0,0,0)');
-
-    ctx.fillStyle = glow;
-    ctx.fillRect(0,0,W,H);
-
+    ctx.strokeStyle = 'rgba(168, 130, 219, 0.22)';
+    ctx.lineWidth = 2.2;
+    ctx.shadowColor = 'rgba(118, 76, 172, 0.42)';
+    ctx.shadowBlur = 18;
+    ctx.stroke();
     ctx.restore();
 
-    /* 곡면의 경계 하이라이트 */
+    /* 3. 좌측 경계선 (어두운 보라빛 림 라이트) */
 
     ctx.save();
-
     ctx.beginPath();
 
-    left.forEach((p,i)=>{
-      if(i===0) ctx.moveTo(p[0],p[1]);
-      else ctx.lineTo(p[0],p[1]);
+    samples.forEach((p, idx) => {
+      if(idx === 0) ctx.moveTo(p.leftX, p.y);
+      else ctx.lineTo(p.leftX, p.y);
     });
 
-    ctx.strokeStyle = 'rgba(241,219,183,.32)';
-    ctx.lineWidth = 1.2;
-    ctx.shadowColor = 'rgba(231,193,135,.55)';
+    ctx.strokeStyle = 'rgba(154, 114, 206, 0.28)';
+    ctx.lineWidth = 1.1;
+    ctx.shadowColor = 'rgba(110, 70, 162, 0.45)';
+    ctx.shadowBlur = 16;
+    ctx.stroke();
+    ctx.restore();
+
+    /* 4. 우측 경계선 (깊은 그림자 엣지) */
+
+    ctx.save();
+    ctx.beginPath();
+
+    samples.forEach((p, idx) => {
+      if(idx === 0) ctx.moveTo(p.rightX, p.y);
+      else ctx.lineTo(p.rightX, p.y);
+    });
+
+    ctx.strokeStyle = 'rgba(0, 0, 0, 0.55)';
+    ctx.lineWidth = 2;
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
     ctx.shadowBlur = 24;
     ctx.stroke();
-
-    ctx.restore();
-
-    /* 반대편 경계의 부드러운 그림자 */
-
-    ctx.save();
-
-    ctx.beginPath();
-
-    right.forEach((p,i)=>{
-      if(i===0) ctx.moveTo(p[0],p[1]);
-      else ctx.lineTo(p[0],p[1]);
-    });
-
-    ctx.strokeStyle = 'rgba(0,0,0,.48)';
-    ctx.lineWidth = 2;
-    ctx.shadowColor = 'rgba(0,0,0,.8)';
-    ctx.shadowBlur = 30;
-    ctx.stroke();
-
-    ctx.restore();
-
-    /* 곡면 내부의 넓은 빛 반사 */
-
-    ctx.save();
-
-    ctx.globalCompositeOperation = 'screen';
-
-    for(let i=0;i<3;i++){
-
-      const y = H * (.18 + i*.31);
-
-      const x = curveX(y);
-
-      const reflection = ctx.createRadialGradient(
-        x - W*.08,
-        y,
-        0,
-        x,
-        y,
-        W*.43
-      );
-
-      reflection.addColorStop(0,'rgba(255,236,198,.12)');
-      reflection.addColorStop(.4,'rgba(216,181,133,.045)');
-      reflection.addColorStop(1,'rgba(0,0,0,0)');
-
-      ctx.fillStyle = reflection;
-      ctx.fillRect(0,0,W,H);
-
-    }
-
     ctx.restore();
 
   }
 
   /* -----------------------------------------------
-     AMBIENT BACKGROUND
-
-     스크롤 위치에 따라 보라색과 골드의
-     반사광이 천천히 이동.
+     AMBIENT PURPLE DRIFT (중간 집중 광원 없음)
   ------------------------------------------------ */
 
   function drawAmbient(){
 
-    const shift = Math.sin(scrollY*.00035);
+    const drift = Math.sin(scrollY * 0.00055);
+    const yFocus = H * (0.5 + Math.cos(scrollY * 0.0004) * 0.22);
+    const xFocus = curveX(yFocus);
 
     const ambient = ctx.createRadialGradient(
-      W*(.5 + shift*.2),
-      H*(.35 + shift*.1),
-      0,
-      W*.5,
-      H*.5,
-      W*.85
+      xFocus,
+      yFocus,
+      20,
+      xFocus + drift * W * 0.12,
+      yFocus,
+      W * 0.55
     );
 
-    ambient.addColorStop(0,'rgba(33,21,47,.19)');
-    ambient.addColorStop(.5,'rgba(90,66,60,.035)');
-    ambient.addColorStop(1,'rgba(0,0,0,0)');
+    ambient.addColorStop(0, 'rgba(68, 40, 106, 0.14)');
+    ambient.addColorStop(0.55, 'rgba(33, 21, 47, 0.08)');
+    ambient.addColorStop(1, 'rgba(0, 0, 0, 0)');
 
     ctx.fillStyle = ambient;
-    ctx.fillRect(0,0,W,H);
+    ctx.fillRect(0, 0, W, H);
 
   }
 
   /* -----------------------------------------------
-     RENDER
+     RENDER & SMOOTH SCROLL
   ------------------------------------------------ */
 
   function render(){
 
-    ctx.clearRect(0,0,W,H);
-
+    ctx.clearRect(0, 0, W, H);
     drawAmbient();
     drawSurface();
 
   }
 
-  /* 스크롤을 부드럽게 보간 */
-
   function animate(){
 
     if(!reduce){
 
-      scrollY += (targetScroll-scrollY)*.065;
+      scrollY += (targetScroll - scrollY) * 0.065;
 
-      if(Math.abs(targetScroll-scrollY)<.05){
+      if(Math.abs(targetScroll - scrollY) < 0.05){
         scrollY = targetScroll;
       }
-
-      time += .004;
 
     } else {
 
@@ -1625,11 +1564,9 @@ footer .small {
 
   }
 
-  window.addEventListener('scroll',()=>{
-
+  window.addEventListener('scroll', () => {
     targetScroll = window.scrollY;
-
-  },{passive:true});
+  }, { passive: true });
 
   targetScroll = window.scrollY;
 
@@ -1643,7 +1580,7 @@ footer .small {
 
 
 /* =====================================================
-   16. SCROLL INTERACTIONS
+16. SCROLL INTERACTIONS
 ===================================================== */
 
 (function(){
@@ -1651,8 +1588,6 @@ footer .small {
   const reduce = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
   ).matches;
-
-  /* 등장 애니메이션 */
 
   const targets = document.querySelectorAll(
     '.reveal,.draw'
@@ -1662,14 +1597,13 @@ footer .small {
 
     const observer = new IntersectionObserver(
 
-      entries=>{
+      entries => {
 
-        entries.forEach(entry=>{
+        entries.forEach(entry => {
 
           if(entry.isIntersecting){
 
             entry.target.classList.add('in');
-
             observer.unobserve(entry.target);
 
           }
@@ -1679,29 +1613,25 @@ footer .small {
       },
 
       {
-        threshold:.15,
-        rootMargin:'0px 0px -5% 0px'
+        threshold: .15,
+        rootMargin: '0px 0px -5% 0px'
       }
 
     );
 
-    targets.forEach(target=>{
+    targets.forEach(target => {
       observer.observe(target);
     });
 
   } else {
 
-    targets.forEach(target=>{
+    targets.forEach(target => {
       target.classList.add('in');
     });
 
   }
 
-
-  /* 스크롤 진행 표시 */
-
   const bar = document.getElementById('progress');
-
   const hero = document.getElementById('heroContent');
 
   let ticking = false;
@@ -1712,22 +1642,20 @@ footer .small {
     const vh = window.innerHeight;
 
     const total =
-      document.documentElement.scrollHeight-vh;
+      document.documentElement.scrollHeight - vh;
 
-    const p = total>0 ? y/total : 0;
+    const p = total > 0 ? y / total : 0;
 
     bar.style.transform =
-      'scaleX('+p+')';
+      'scaleX(' + p + ')';
 
-    /* 히어로는 자연스럽게 퇴장 */
-
-    if(!reduce && y<vh){
+    if(!reduce && y < vh){
 
       hero.style.transform =
-        'translateY('+(y*.18)+'px)';
+        'translateY(' + (y * .18) + 'px)';
 
       hero.style.opacity =
-        Math.max(0,1-y/vh*1.35);
+        Math.max(0, 1 - y / vh * 1.35);
 
     }
 
@@ -1735,17 +1663,16 @@ footer .small {
 
   }
 
-  window.addEventListener('scroll',()=>{
+  window.addEventListener('scroll', () => {
 
     if(!ticking){
 
       requestAnimationFrame(onScroll);
-
       ticking = true;
 
     }
 
-  },{passive:true});
+  }, { passive: true });
 
   onScroll();
 
