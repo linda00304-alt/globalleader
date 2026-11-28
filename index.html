@@ -55,7 +55,7 @@ body{
 
 /* ---------- 배경: 단색 + 실크 리본 ---------- */
 .stage{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--black)}
-#ribbon{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(38px)}
+#ribbon{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(32px)}
 .grain{
   position:absolute;inset:-50%;width:200%;height:200%;opacity:.08;mix-blend-mode:soft-light;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
@@ -477,21 +477,21 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   addEventListener('resize', resize); resize();
 
   var bands = [
-    {ph:0,   w:.34, a:[60,32,76,.26],  off:0},
-    {ph:1.3, w:.26, a:[38,20,52,.28],   off:.06},
-    {ph:2.4, w:.14, a:[110,66,128,.09], off:-.04}
+    {ph:0,   w:.34, a:[60,32,76,.34],  off:0},
+    {ph:1.3, w:.26, a:[38,20,52,.36],   off:.06},
+    {ph:2.4, w:.14, a:[110,66,128,.14], off:-.04}
   ];
 
   function center(y, b){
-    var wy = y + sy * .22;
+    var wy = y + sy * .3;
     return W * (.5 + b.off
-      + Math.sin(wy*.00115 + b.ph + t*.05) * .2
+      + Math.sin(wy*.00115 + b.ph + t*.09) * .22
       + Math.sin(wy*.00046 + 1.4 + b.ph) * .1);
   }
   function half(y, b){
-    var wy = y + sy * .22;
-    var tw = .5 + .5*Math.sin(wy*.0017 + b.ph*2 + t*.03);   // 꼬임: 폭이 좁아졌다 넓어짐
-    return (W * b.w * (.62 + .38*tw)) * .5 + 14;
+    var wy = y + sy * .3;
+    var tw = .5 + .5*Math.sin(wy*.0017 + b.ph*2 + t*.05);   // 꼬임: 폭이 좁아졌다 넓어짐
+    return (W * b.w * (.55 + .45*tw)) * .5 + 14;
   }
 
   function draw(){
@@ -518,7 +518,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 
   function loop(){
     var d = ty - sy;
-    sy += d * .02; t += .001;
+    sy += d * .025; t += .0018;
     draw();
     if(!reduce) requestAnimationFrame(loop);
   }
