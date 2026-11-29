@@ -188,6 +188,7 @@ p{color:var(--text-dim);font-size:15px;max-width:440px}
 .stop.on .ring{animation:ring 7s ease-out 1.2s infinite}
 .stop.on .ring.r2{animation-delay:4.7s}
 @keyframes bodyRing{0%{opacity:0;transform:scale(.4)}18%{opacity:.55}100%{opacity:0;transform:scale(1.7)}}
+@keyframes pinFlare{0%{width:0;opacity:0}22%{opacity:.9}100%{width:84vw;opacity:0}}
 @keyframes ring{0%{opacity:0;transform:scale(.45)}12%{opacity:.5}100%{opacity:0;transform:scale(1.9)}}
 .ending .note{margin:30px auto 0;font-size:12px}
 
@@ -253,6 +254,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
    [수정 1] 섹션 간격 + 섹션 제목 왼쪽 시작 (PC 전용, 701px 이상)
 ===================================================== */
 #routeParticles,#routeThread,#routeDots{display:none}
+#beam{display:none}
 
 @media(min-width:701px){
   /* 섹션 사이 간격을 Invitation→Program 수준으로 통일 */
@@ -323,6 +325,18 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 
   #routeDot{transition:opacity .5s}
 
+  /* 모바일 동선: 선 대신 화면 중앙의 빛줄기 (JS drawBeam) */
+  #routeLine{display:none}
+  #beam{display:block;position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1}
+
+  /* 핀이 켜질 때 핀 높이에서 가는 빛이 양옆으로 한 번 퍼졌다 사라진다 */
+  #beginning::after,#chapters::after,#dresscode::after,#plan::after,#join::after{
+    content:"";position:absolute;left:var(--px,50%);top:calc(var(--pt) + 14px);height:1px;width:0;
+    transform:translateX(-50%);opacity:0;pointer-events:none;z-index:2;
+    background:linear-gradient(90deg,rgba(233,209,160,0),rgba(233,209,160,.75),rgba(233,209,160,0))}
+  #beginning.on::after,#chapters.on::after,#dresscode.on::after,#plan.on::after,#join.on::after{
+    animation:pinFlare 1.9s ease-out .1s 1 both}
+
   /* 섹션 번호표: 핀 바로 아래에 작게, 도착하면 켜진다 */
   #beginning::before,#chapters::before,#dresscode::before,#plan::before,#join::before{
     position:absolute;left:var(--px,50%);top:calc(var(--pt) + 28px);transform:translateX(-50%);
@@ -391,6 +405,8 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 </header>
 
 <main id="route">
+
+<canvas id="beam" aria-hidden="true"></canvas>
 
 <svg id="routeSvg" aria-hidden="true">
   <defs>
@@ -594,9 +610,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 (function(){
   var cv = document.getElementById('ribbon'), ctx = cv.getContext('2d');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W = 0, H = 0, DPR = 1, sy = scrollY, ty = scrollY, vel = 0, t = 0, pulse = 0;
-  var GOLD_BASE = .1, GOLD_PULSE = .38, knotT = 0;   // 모바일 리본 금빛: 평소 세기 / 섹션 도착 시 추가 세기
-  addEventListener('gld-stop', function(){ pulse = 1; if(innerWidth <= 700 && !reduce) knotT = .0001; });
+  var W = 0, H = 0, DPR = 1, sy = scrollY, ty = scrollY, vel = 0, t = 0;
 
   function resize(){
     DPR = innerWidth <= 700 ? 1 : Math.min(devicePixelRatio || 1, 1.5);
@@ -626,20 +640,10 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 
   function draw(){
     ctx.clearRect(0,0,W,H);
-    // 모바일: 섹션 핀이 켜지는 순간 리본이 화면 중앙으로 모였다가(매듭) 풀린다
-    var pinch = 0;
-    if(knotT > 0 && innerWidth <= 700){
-      knotT += 1 / 140;
-      if(knotT >= 1) knotT = 0; else pinch = Math.sin(Math.PI * knotT);
-    }
     bands.forEach(function(b){
       var L = [], R = [];
       for(var y=-60; y<=H+60; y+=10){
         var c = center(y,b), h = half(y,b);
-        if(pinch > 0){
-          var kw = pinch * Math.exp(-Math.pow((y - H * .62) / (H * .28), 2));
-          c += (W * .5 - c) * kw * .8; h *= 1 - .6 * kw;
-        }
         L.push([c-h,y]); R.push([c+h,y]);
       }
       ctx.beginPath();
@@ -654,19 +658,6 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
       g.addColorStop(1,'rgba('+c[0]+','+c[1]+','+c[2]+',0)');
       ctx.fillStyle = g; ctx.fill();
     });
-    // 모바일: 리본이 현재 스크롤 위치(화면 62% 부근)에서 금빛으로 빛나 동선 역할을 한다.
-    // 섹션에 도착하면 더 강하게 반응했다가 서서히 가라앉는다. (PC는 영향 없음)
-    if(innerWidth <= 700){
-      pulse *= .985;
-      var ga = GOLD_BASE + pulse * GOLD_PULSE, gy = H * .62, gh = H * .34;
-      var gg = ctx.createLinearGradient(0, gy - gh, 0, gy + gh);
-      gg.addColorStop(0, 'rgba(205,165,92,0)');
-      gg.addColorStop(.5, 'rgba(205,165,92,' + ga.toFixed(3) + ')');
-      gg.addColorStop(1, 'rgba(205,165,92,0)');
-      ctx.globalCompositeOperation = 'source-atop';
-      ctx.fillStyle = gg; ctx.fillRect(0, 0, W, H);
-      ctx.globalCompositeOperation = 'source-over';
-    }
   }
 
   function loop(){
@@ -690,7 +681,9 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   var base = document.getElementById('routeBase');
   var gold = document.getElementById('routeGold');
   var dot = document.getElementById('routeDot');
-  var ROUTE_MODE = 'scurve';   // 'scurve'(섹션 사이 S자 곡선) | 'line'(PC형, 본문 구간 마스크) | 'none' | 'dots' | 'thread' | 'particles' — 모바일 동선 표현 방식
+  var ROUTE_MODE = 'beam';   // 'beam'(중앙 빛줄기) | 'edge' | 'scurve' | 'line' | 'none' | 'dots' | 'thread' | 'particles' — 모바일 동선 표현 방식
+  var bc = document.getElementById('beam'), bx = bc ? bc.getContext('2d') : null;
+  var beamPulse = 0, beamRaf = 0, lastA = 0, lastTop = 0, dcY = 0, plY = 0;
   var dt = [], db = [], dgEl = document.getElementById('routeDots'), DLV = 12, DS = 9;
   var tg = [], tb = [], tgEl = document.getElementById('routeThread'), TLV = 20;
   var parts = [], pg = document.getElementById('routeParticles'), pb = [], PS = 5, LV = 12;
@@ -710,7 +703,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
     var mobile = innerWidth <= 700;
     // 모바일: 화면 중앙 기준, 진폭 작고 주기 긴 아주 완만한 곡선
     var cx = mobile ? W / 2 : W / 2;
-    var amp = mobile ? (ROUTE_MODE === 'scurve' ? 0 : 14) : 24;
+    var amp = mobile ? ((ROUTE_MODE === 'scurve' || ROUTE_MODE === 'edge' || ROUTE_MODE === 'beam') ? 0 : 14) : 24;
     var fq = mobile ? .0042 : .006;
     var mTop = main.getBoundingClientRect().top + scrollY;
 
@@ -718,6 +711,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
       return s.getBoundingClientRect().top + scrollY - mTop + s.querySelector('.pin').offsetTop;
     });
     endY = pinY[pinY.length - 1];
+    stops.forEach(function(sv, kv){ if(sv.id === 'dresscode') dcY = pinY[kv]; if(sv.id === 'plan') plY = pinY[kv]; });
 
     samples = []; total = 0;
     var d = '', px = 0, py = 0;
@@ -738,6 +732,36 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
           samples.push({x:xv, y:yc, len:total, st:first});
           px = xv; py = yc;
           if(yc >= yb) break;
+        }
+      });
+      if(!samples.length) samples.push({x:cx, y:0, len:0, st:true});
+    } else if(mobile && ROUTE_MODE === 'edge'){
+      // 모바일: 핀에서 나온 선이 왼쪽 가장자리로 휘어 빠지고, 본문 구간은 가장자리를 따라 내려오다가
+      // 섹션이 끝나면 S자로 가로질러 다음 핀(중앙)으로 들어간다 → 핀과 핀이 한 줄로 이어진다
+      var EDGE = 12, msi = [];
+      stops.forEach(function(sv, kv){ if(sv.id) msi.push(kv); });
+      var pushP = function(x, y, st){
+        if(samples.length && !st) total += Math.hypot(x - px, y - py);
+        samples.push({x:x, y:y, len:total, st:!!st}); px = x; py = y;
+      };
+      msi.forEach(function(kv, m){
+        if(m === msi.length - 1) return;
+        var y0 = pinY[kv], x0 = xAt(y0, cx, amp, fq), nk = msi[m + 1];
+        for(var q = 0; q <= 20; q++){                       // 핀 → 왼쪽 가장자리로 휘는 갈고리
+          var u = q / 20, v = 1 - u;
+          pushP(v*v*v*x0 + 3*v*v*u*(x0 - 130) + 3*v*u*u*EDGE + u*u*u*EDGE,
+                v*v*v*y0 + 3*v*v*u*y0 + 3*v*u*u*(y0 + 8) + u*u*u*(y0 + 60), m === 0 && q === 0);
+        }
+        var pc = stops[nk - 1].querySelector('.cap');
+        var pst = stops[nk - 1].getBoundingClientRect().top + scrollY - mTop;
+        var yA = y0 + 60, yb = Math.max(yA + 10, pst + pc.offsetTop + pc.offsetHeight + 14), yn = pinY[nk];
+        for(var yv = yA + STEP; yv < yb; yv += STEP) pushP(EDGE, yv);   // 본문 옆 가장자리 구간
+        pushP(EDGE, yb);
+        var xn = xAt(yn, cx, amp, fq);
+        for(var yw = yb + STEP; ; yw += STEP){                          // 가장자리 → 다음 핀 S자
+          var yc = Math.min(yw, yn), tt = (yc - yb) / Math.max(1, yn - yb), ee = tt * tt * (3 - 2 * tt);
+          pushP(EDGE + (xn - EDGE) * ee, yc);
+          if(yc >= yn) break;
         }
       });
       if(!samples.length) samples.push({x:cx, y:0, len:0, st:true});
@@ -844,6 +868,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
       }
     }
 
+    if(bc){ bc.width = mobile ? innerWidth : 1; bc.height = mobile ? innerHeight : 1; }
     buildMask(mobile);
 
     // 모바일 RSVP 그라데이션이 푸터 끝까지 이어지도록 높이를 계산
@@ -855,6 +880,44 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
     }
     update();
   }
+
+  // 모바일 '중앙 빛줄기':
+  //  1) 현재 스크롤 위치 주변이 가장 밝고, 핀에 도착하면 한 번 더 밝아졌다 가라앉는다
+  //  2) 섹션에 따라 색조가 변한다 (금빛 → Dress Code에서 딥 퍼플 → Details에서 다시 금빛)
+  //  3) 처음엔 가늘다가 섹션이 지날수록 넓어져 RSVP에서 활짝 퍼지고, 푸터 쪽으로 이어져 사라진다
+  function bsm(t){ return t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t); }
+  function renderBeam(){
+    if(!bx) return;
+    var Wv = bc.width, Hv = bc.height;
+    bx.clearRect(0, 0, Wv, Hv);
+    if(!(innerWidth <= 700 && ROUTE_MODE === 'beam') || !pinY.length) return;
+    var cxv = Wv / 2, p0 = pinY[0], pe = endY;
+    for(var vy = 0; vy < Hv; vy += 6){
+      var y = vy - lastTop;
+      var f = bsm((y - p0) / 160) * (y > pe ? 1 - bsm((y - pe) / 240) : 1);
+      if(f <= .002) continue;
+      var u = Math.max(0, Math.min(1, (y - p0) / (pe - p0)));
+      var hw = 6 + 34 * Math.pow(u, 1.5) + 70 * bsm((u - .82) / .18) + (y > pe ? 40 * bsm((y - pe) / 240) : 0);
+      var near = Math.exp(-Math.pow((y - lastA) / 260, 2));
+      var a = (.035 * (y <= lastA ? 1 : .35) + (.13 + .14 * beamPulse) * near) * f;
+      var pw = bsm((y - (dcY - 300)) / 400) * (1 - bsm((y - (plY - 300)) / 400));
+      var r = Math.round(210 + (140 - 210) * pw), g = Math.round(174 + (96 - 174) * pw), b = Math.round(98 + (190 - 98) * pw);
+      var gr = bx.createLinearGradient(cxv - hw, 0, cxv + hw, 0), c = 'rgba(' + r + ',' + g + ',' + b + ',';
+      gr.addColorStop(0, c + '0)');
+      gr.addColorStop(.3, c + (a * .45).toFixed(4) + ')');
+      gr.addColorStop(.5, c + a.toFixed(4) + ')');
+      gr.addColorStop(.7, c + (a * .45).toFixed(4) + ')');
+      gr.addColorStop(1, c + '0)');
+      bx.fillStyle = gr; bx.fillRect(cxv - hw, vy, hw * 2, 6);
+    }
+  }
+  function drawBeam(anchor, top){ lastA = anchor; lastTop = top; renderBeam(); }
+  function beamTick(){
+    beamPulse *= .965; renderBeam();
+    if(beamPulse > .02) beamRaf = requestAnimationFrame(beamTick);
+    else { beamPulse = 0; beamRaf = 0; renderBeam(); }
+  }
+  function kickBeam(){ if(!beamRaf && !reduce) beamRaf = requestAnimationFrame(beamTick); }
 
   // 모바일 'line': PC와 같은 동선(점선+금선+마커)을 쓰되, 본문 블록 구간은 마스크로 부드럽게 가린다.
   // 본문 위·아래 약 32px에 걸쳐 서서히 사라지므로 가로로 끊기는 경계가 생기지 않는다.
@@ -979,7 +1042,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
     var anchor = innerHeight * .62 - top;
     anchor = Math.max(0, Math.min(anchor, endY));
     var i;
-    if(mobile && ROUTE_MODE === 'scurve'){
+    if(mobile && (ROUTE_MODE === 'scurve' || ROUTE_MODE === 'edge')){
       var lo = 0, hi = samples.length - 1;           // anchor 이하의 마지막 샘플 찾기
       while(lo < hi){ var mid = (lo + hi + 1) >> 1; if(samples[mid].y <= anchor) lo = mid; else hi = mid - 1; }
       i = lo;
@@ -987,8 +1050,9 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
       i = Math.min(samples.length - 1, Math.round(anchor / STEP));
     }
     var s = samples[i];
-    if(mobile && ROUTE_MODE !== 'line' && ROUTE_MODE !== 'scurve'){
-      if(ROUTE_MODE === 'dots') drawDots(anchor, top);
+    if(mobile && ROUTE_MODE !== 'line' && ROUTE_MODE !== 'scurve' && ROUTE_MODE !== 'edge'){
+      if(ROUTE_MODE === 'beam') drawBeam(anchor, top);
+      else if(ROUTE_MODE === 'dots') drawDots(anchor, top);
       else if(ROUTE_MODE === 'thread') drawThread(anchor, top);
       else drawParticles(anchor, top);
     } else {
@@ -1008,7 +1072,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
     stops.forEach(function(el, k){
       if(anchor >= pinY[k] - 4 && !el.classList.contains('on')){
         el.classList.add('on');
-        if(el.id) window.dispatchEvent(new Event('gld-stop'));   // 주요 섹션 도착 → 배경 리본이 금빛으로 반응
+        if(el.id){ beamPulse = 1; kickBeam(); }   // 주요 섹션 도착 → 빛줄기가 한 번 밝아졌다 가라앉음
       }
     });
   }
