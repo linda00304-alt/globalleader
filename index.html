@@ -592,7 +592,9 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 (function(){
   var cv = document.getElementById('ribbon'), ctx = cv.getContext('2d');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W = 0, H = 0, DPR = 1, sy = scrollY, ty = scrollY, vel = 0, t = 0;
+  var W = 0, H = 0, DPR = 1, sy = scrollY, ty = scrollY, vel = 0, t = 0, pulse = 0;
+  var GOLD_BASE = .2, GOLD_PULSE = .28;   // 모바일 리본 금빛: 평소 세기 / 섹션 도착 시 추가 세기
+  addEventListener('gld-stop', function(){ pulse = 1; });
 
   function resize(){
     DPR = innerWidth <= 700 ? 1 : Math.min(devicePixelRatio || 1, 1.5);
@@ -640,6 +642,19 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
       g.addColorStop(1,'rgba('+c[0]+','+c[1]+','+c[2]+',0)');
       ctx.fillStyle = g; ctx.fill();
     });
+    // 모바일: 리본이 현재 스크롤 위치(화면 62% 부근)에서 금빛으로 빛나 동선 역할을 한다.
+    // 섹션에 도착하면 더 강하게 반응했다가 서서히 가라앉는다. (PC는 영향 없음)
+    if(innerWidth <= 700){
+      pulse *= .985;
+      var ga = GOLD_BASE + pulse * GOLD_PULSE, gy = H * .62, gh = H * .34;
+      var gg = ctx.createLinearGradient(0, gy - gh, 0, gy + gh);
+      gg.addColorStop(0, 'rgba(205,165,92,0)');
+      gg.addColorStop(.5, 'rgba(205,165,92,' + ga.toFixed(3) + ')');
+      gg.addColorStop(1, 'rgba(205,165,92,0)');
+      ctx.globalCompositeOperation = 'source-atop';
+      ctx.fillStyle = gg; ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'source-over';
+    }
   }
 
   function loop(){
@@ -663,7 +678,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   var base = document.getElementById('routeBase');
   var gold = document.getElementById('routeGold');
   var dot = document.getElementById('routeDot');
-  var ROUTE_MODE = 'line';   // 'line'(PC와 같은 동선, 본문 구간만 가림) | 'dots' | 'thread' | 'particles' — 모바일 동선 표현 방식
+  var ROUTE_MODE = 'line';   // 'line'(PC와 같은 동선, 본문 구간만 가림) | 'none' | 'dots' | 'thread' | 'particles' — 모바일 동선 표현 방식
   var dt = [], db = [], dgEl = document.getElementById('routeDots'), DLV = 12, DS = 9;
   var tg = [], tb = [], tgEl = document.getElementById('routeThread'), TLV = 20;
   var parts = [], pg = document.getElementById('routeParticles'), pb = [], PS = 5, LV = 12;
@@ -946,7 +961,10 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
     }
     dot.setAttribute('cx', s.x); dot.setAttribute('cy', s.y);
     stops.forEach(function(el, k){
-      if(anchor >= pinY[k] - 4) el.classList.add('on');
+      if(anchor >= pinY[k] - 4 && !el.classList.contains('on')){
+        el.classList.add('on');
+        if(el.id) window.dispatchEvent(new Event('gld-stop'));   // 주요 섹션 도착 → 배경 리본이 금빛으로 반응
+      }
     });
   }
 
