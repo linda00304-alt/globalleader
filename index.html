@@ -187,6 +187,7 @@ p{color:var(--text-dim);font-size:15px;max-width:440px}
   border:1px solid rgba(210,174,98,.38);opacity:0;transform:scale(.45);pointer-events:none;z-index:1}
 .stop.on .ring{animation:ring 7s ease-out 1.2s infinite}
 .stop.on .ring.r2{animation-delay:4.7s}
+@keyframes bodyRing{0%{opacity:0;transform:scale(.4)}18%{opacity:.55}100%{opacity:0;transform:scale(1.7)}}
 @keyframes ring{0%{opacity:0;transform:scale(.45)}12%{opacity:.5}100%{opacity:0;transform:scale(1.9)}}
 .ending .note{margin:30px auto 0;font-size:12px}
 
@@ -251,7 +252,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 /* =====================================================
    [수정 1] 섹션 간격 + 섹션 제목 왼쪽 시작 (PC 전용, 701px 이상)
 ===================================================== */
-#routeParticles,#routeThread{display:none}
+#routeParticles,#routeThread,#routeDots{display:none}
 
 @media(min-width:701px){
   /* 섹션 사이 간격을 Invitation→Program 수준으로 통일 */
@@ -305,17 +306,26 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   #beginning .cap,#chapters .cap,#dresscode .cap,#plan .cap{padding-top:34px}
 
   /* 섹션 간격 확대 */
-  #beginning{--pb:90px}
-  #chapters{--pt:70px}
-  #dresscode{--pt:70px;--pb:90px}
-  #plan{--pt:70px}
-  #join{--pt:70px}
-  .stop.ge{--pb:90px}
+  #beginning{--pb:120px}
+  #chapters{--pt:100px}
+  #dresscode{--pt:100px;--pb:120px}
+  #plan{--pt:100px}
+  #join{--pt:100px}
+  .stop.ge{--pb:120px}
+
+  /* 섹션 도착 시 본문(제목) 뒤로 아주 옅은 링이 한 번 퍼진다 (RSVP는 기존 버튼 링 유지) */
+  #beginning .cap::before,#chapters .cap::before,#dresscode .cap::before,#plan .cap::before{
+    content:"";position:absolute;left:calc(50vw - 24px - 95px);top:52px;
+    width:190px;height:190px;margin-top:-95px;border-radius:50%;
+    border:1px solid rgba(210,174,98,.3);opacity:0;pointer-events:none;z-index:-1}
+  #beginning.on .cap::before,#chapters.on .cap::before,#dresscode.on .cap::before,#plan.on .cap::before{
+    animation:bodyRing 2.8s ease-out .25s 1 both}
 
   /* 동선: 입자들이 현재 위치 주변에서만 또렷하고(앞은 번지듯 나타나고 뒤는 서서히 사라짐),
      글자 블록 사이 여백에서는 옅게 남는다. 점선·안개 없음 */
   #routeBase,#routeGold,#routeDot{display:none}
-  #routeParticles,#routeThread{display:block}
+  #routeParticles,#routeThread,#routeDots{display:block}
+  #routeDots path{fill:#D2AE62;stroke:none}
   #routeThread path{fill:none;stroke:#D2AE62;stroke-width:1.1;stroke-linecap:butt}
   #routeParticles path{fill:none;stroke:#D2AE62;stroke-linecap:round}
 
@@ -370,6 +380,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 <svg id="routeSvg" aria-hidden="true">
   <g id="routeParticles"></g>
   <g id="routeThread"></g>
+  <g id="routeDots"></g>
   <path id="routeBase"/>
   <path id="routeGold"/>
   <circle id="routeDot" r="4.5"/>
@@ -633,7 +644,8 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   var base = document.getElementById('routeBase');
   var gold = document.getElementById('routeGold');
   var dot = document.getElementById('routeDot');
-  var ROUTE_MODE = 'thread';   // 'thread'(가는 실) | 'particles'(입자) — 모바일 동선 표현 방식
+  var ROUTE_MODE = 'dots';   // 'dots'(바닥 표식) | 'thread'(가는 실) | 'particles'(입자) — 모바일 동선 표현 방식
+  var dt = [], db = [], dgEl = document.getElementById('routeDots'), DLV = 12, DS = 34;
   var tg = [], tb = [], tgEl = document.getElementById('routeThread'), TLV = 20;
   var parts = [], pg = document.getElementById('routeParticles'), pb = [], PS = 5, LV = 12;
   var stops = [].slice.call(main.querySelectorAll('.stop'));
@@ -685,7 +697,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
     });
 
     // 모바일: 입자 동선 데이터 (글자 블록과의 거리로 '여백 정도' g를 미리 계산)
-    parts = []; tg = [];
+    parts = []; tg = []; dt = [];
     if(mobile){
       var zones = stops.map(function(s){
         var c = s.querySelector('.cap');
@@ -735,6 +747,34 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
           }
         }
       }
+      // 바닥 표식: 일정 간격(DS)의 작은 점. 주요 핀 근처는 비워 둔다
+      if(ROUTE_MODE === 'dots'){
+        var majors = [];
+        stops.forEach(function(s2, k2){ if(s2.id) majors.push(pinY[k2]); });
+        for(var m = 0; ; m++){
+          var dy = m * DS + 18;
+          if(dy > endY) break;
+          var nearPin = false;
+          for(var w = 0; w < majors.length; w++) if(Math.abs(dy - majors[w]) < 22) nearPin = true;
+          if(nearPin) continue;
+          var gd = 1;
+          for(var z3 = 0; z3 < zones.length; z3++){
+            var d3 = dy < zones[z3][0] ? zones[z3][0] - dy : (dy > zones[z3][1] ? dy - zones[z3][1] : 0);
+            gd = Math.min(gd, sm(d3 / 60));
+          }
+          if(gd < .3) continue;   // 본문 구간에는 표식을 아예 두지 않는다
+          var fx0 = xAt(dy, cx, amp, fq);
+          dt.push({x: fx0, y: dy, g: gd,
+            d: footPath(fx0, dy, xAt(dy + 4, cx, amp, fq) - xAt(dy - 4, cx, amp, fq), 8, (m % 2 ? 1 : -1))});
+        }
+        if(!db.length){
+          for(var t3 = 0; t3 < DLV; t3++){
+            var el3 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            el3.setAttribute('fill-opacity', (((t3 + .5) / DLV) * .85).toFixed(3));
+            dgEl.appendChild(el3); db.push(el3);
+          }
+        }
+      }
     }
 
     // 모바일 RSVP 그라데이션이 푸터 끝까지 이어지도록 높이를 계산
@@ -745,6 +785,51 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
       main.style.setProperty('--glow-h', Math.max(600, Math.round(fb - et + 300)) + 'px');
     }
     update();
+  }
+
+  // 발자국 한 개의 path 데이터: 중심선(x,y)에서 좌우(side)로 살짝 벗어나 진행 방향(tx,ty)을 향한다.
+  function footPath(x, y, tx, ty, side){
+    var L = Math.hypot(tx, ty) || 1, fx = tx / L, fy = ty / L, nx = -fy, ny = fx;
+    var F = 1.3, OFF = 5.5, inner = -side;
+    function P(u, v){
+      var U = u * F + side * OFF, V = v * F;
+      return [x + nx * U + fx * V, y + ny * U + fy * V];
+    }
+    var d = '', k, a, pt;
+    for(k = 0; k < 12; k++){          // 발바닥(타원)
+      a = k / 12 * Math.PI * 2;
+      pt = P(3 * Math.cos(a), -2 + 5 * Math.sin(a));
+      d += (k ? 'L' : 'M') + pt[0].toFixed(1) + ' ' + pt[1].toFixed(1);
+    }
+    d += 'Z';
+    [[inner * 1.9, 6.4, 1.5], [inner * .3, 7.3, 1.1], [-inner * .9, 7, 1], [-inner * 2, 6, .9]].forEach(function(t){
+      var c = P(t[0], t[1]), r = t[2] * F;   // 발가락(작은 원)
+      d += 'M' + (c[0] - r).toFixed(1) + ' ' + c[1].toFixed(1) +
+           'a' + r.toFixed(1) + ' ' + r.toFixed(1) + ' 0 1 0 ' + (2 * r).toFixed(1) + ' 0' +
+           'a' + r.toFixed(1) + ' ' + r.toFixed(1) + ' 0 1 0 ' + (-2 * r).toFixed(1) + ' 0';
+    });
+    return d;
+  }
+
+  // 모바일 '바닥 표식': 스크롤이 가까워지면 점이 하나씩 켜지고, 지나가면 서서히 꺼진다.
+  // 글자 구간(g가 작은 곳)에서는 더 흐리고, 여백에서는 아주 옅은 잔상(REST)이 남는다.
+  function drawDots(anchor, top){
+    if(!dt.length || !db.length) return;
+    var AHEAD = 90, TAIL = 500, REST = .4;
+    var out = [];
+    for(var q = 0; q < db.length; q++) out.push('');
+    for(var k = 0; k < dt.length; k++){
+      var p = dt[k], d = anchor - p.y, x, ht;
+      var vy = p.y + top;
+      if(vy < -40 || vy > innerHeight + 40) continue;
+      if(d < 0){ x = 1 + d / AHEAD; } else { x = 1 - d / TAIL; }
+      ht = x > 0 ? x * x * (3 - 2 * x) : 0;
+      var al = Math.max(ht * p.g, REST * p.g);
+      if(al < .03) continue;
+      var lv = Math.min(DLV - 1, Math.floor(al * DLV));
+      out[lv] += p.d;
+    }
+    for(var j = 0; j < db.length; j++) db[j].setAttribute('d', out[j]);
   }
 
   // 모바일 '가는 실': 현재 위치 앞은 서서히 나타나고 뒤는 서서히 사라진다.
@@ -809,7 +894,9 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
     var i = Math.min(samples.length - 1, Math.round(anchor / STEP));
     var s = samples[i];
     if(mobile){
-      if(ROUTE_MODE === 'thread') drawThread(anchor, top); else drawParticles(anchor, top);
+      if(ROUTE_MODE === 'dots') drawDots(anchor, top);
+      else if(ROUTE_MODE === 'thread') drawThread(anchor, top);
+      else drawParticles(anchor, top);
     } else {
       if(i !== lastI){
         // 지나간 구간 = 실선, 아직 안 간 구간 = 점선 (서로 겹치지 않게 경로를 나눠서 그린다)
