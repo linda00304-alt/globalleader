@@ -701,6 +701,23 @@ body.finale #join h2{
   }
 
   function layout(){
+    /* PC: VENUE의 지도 높이를 건너뛰고, PARKING을 지도 왼쪽 빈 자리에 위 간격 그대로 배치.
+       다음(DRESS CODE)은 지도가 끝난 뒤에 시작하도록 겹침 방지 */
+    var mb = main.querySelector('.mapbox');
+    if(mb){
+      var vs = mb.closest('.stop'), ps = vs && vs.nextElementSibling, ds = ps && ps.nextElementSibling;
+      if(ps && ds){
+        ps.style.marginTop = ''; ds.style.marginTop = '';
+        if(innerWidth > 700){
+          ps.style.marginTop = -(mb.offsetHeight + 16) + 'px';
+          var vcap = vs.querySelector('.cap');
+          var mbBottom = vs.getBoundingClientRect().top + vcap.offsetTop + mb.offsetTop + mb.offsetHeight;
+          var dTop = ds.getBoundingClientRect().top + parseFloat(getComputedStyle(ds).paddingTop);
+          var need = mbBottom + 48 - dTop;
+          if(need > 0) ds.style.marginTop = Math.ceil(need) + 'px';
+        }
+      }
+    }
     /* 맨 아래까지 스크롤했을 때 RSVP 그룹이 화면 세로 중앙에 오도록 여백 계산 */
     var jn = document.getElementById('join'), en = jn && jn.querySelector('.ending'), fo = document.querySelector('footer');
     if(jn && en && fo){
