@@ -369,6 +369,19 @@ body.finale #join h2{
   animation:titleSweep 2.6s ease-in-out .5s 1 both}
 @keyframes titleSweep{0%{background-position:100% 0}100%{background-position:0 0}}
 
+/* =====================================================
+   [수정 4] 첫 화면 등장: 제목이 먼저 나타나고, 나머지는 차례로 떠오른다
+===================================================== */
+.hero-title{animation:heroTitleIn 1.6s var(--ease) .2s both}
+@keyframes heroTitleIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.hero-sub,.hero-cta,.hero-top{animation:heroRise 1.4s var(--ease) both}
+.hero-sub{animation-delay:2.0s}
+.hero-cta{animation-delay:2.5s}
+.hero-top{animation-delay:3.0s}
+@keyframes heroRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.scroll-hint{animation:heroFade 1.4s ease 3.4s both}
+@keyframes heroFade{from{opacity:0}to{opacity:1}}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
