@@ -378,7 +378,7 @@ body.finale #join h2{
   /* 핀 점: 글 시작선(왼쪽)에 고정 (JS가 넣는 위치값보다 우선) */
   .pin{left:29px!important}
 
- /* 번호: 점 바로 오른쪽 */
+ /* 번호: 점 바로 오른쪽 (#join 제외) */
   #beginning::before,#chapters::before,#dresscode::before,#plan::before{
     position:absolute;left:46px;top:calc(var(--pt) + 8px);transform:none;text-indent:0;
     font-family:var(--title);font-weight:600;font-size:11px;line-height:12px;letter-spacing:.3em;
@@ -391,7 +391,7 @@ body.finale #join h2{
   #beginning.on::before,#chapters.on::before,#dresscode.on::before,#plan.on::before{
     opacity:1;color:var(--gold-bright)}
 
-  /* 번호 오른쪽으로 뻗는 가로선 (왼쪽 -> 오른쪽으로 그려지고 끝에서 흐려짐) */
+  /* 번호 오른쪽으로 뻗는 가로선 (#join 제외) */
   #beginning::after,#chapters::after,#dresscode::after,#plan::after{
     content:"";position:absolute;left:84px;right:24px;top:calc(var(--pt) + 14px);height:1px;
     background:linear-gradient(90deg,rgba(210,174,98,.8),rgba(210,174,98,0));
@@ -399,6 +399,57 @@ body.finale #join h2{
     transition:transform 1.6s var(--ease) .15s}
   #beginning.on::after,#chapters.on::after,#dresscode.on::after,#plan.on::after{
     transform:scaleX(1)}
+
+  /* 마지막 섹션(#join)의 '05', 가로선, 핀 점 제거 + RSVP ~ 푸터 한 화면 균형 */
+  #join::before,
+  #join::after,
+  #join > .pin{
+    display:none!important;
+    content:none!important;
+  }
+  #join{
+    --pt:56px!important;
+    --pb:32px!important;
+    min-height:auto;
+  }
+  #join .cap{
+    margin:0 auto!important;
+    width:calc(100% - 48px)!important;
+    padding:0!important;
+    text-align:center!important;
+  }
+  #join .ending{
+    padding:0!important;
+  }
+  #join .label{
+    margin-bottom:10px;
+  }
+  #join h2{
+    font-size:26px;
+    margin-bottom:10px;
+  }
+  #join .ending > p:not(.note){
+    margin-bottom:20px;
+    line-height:1.65;
+  }
+  #join .ring{
+    width:156px;
+    height:156px;
+    margin:-78px 0 0 -78px;
+  }
+  #join .ending .note{
+    margin-top:18px;
+  }
+  footer{
+    padding:12px 24px calc(36px + env(safe-area-inset-bottom,0px))!important;
+  }
+  footer .footer-logo{
+    height:34px;
+    margin-bottom:10px;
+  }
+  footer .insta-link{
+    margin-top:14px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -737,7 +788,9 @@ body.finale #join h2{
     }
     var jn = document.getElementById('join'), en = jn && jn.querySelector('.ending'), fo = document.querySelector('footer');
     if(jn && en && fo){
-      var gap = Math.max(24, Math.round((innerHeight - en.offsetHeight) / 2 - fo.offsetHeight));
+      var gap = innerWidth <= 700
+        ? 36
+        : Math.max(24, Math.round((innerHeight - en.offsetHeight) / 2 - fo.offsetHeight));
       jn.style.setProperty('--pb', gap + 'px');
     }
     var W = main.clientWidth, Hm = main.offsetHeight;
