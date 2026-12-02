@@ -72,7 +72,16 @@ body{
 .hero h1{margin:0;line-height:0}
 .hero-title{display:block;margin:0 auto;width:min(74vw,600px);height:auto;max-height:40vh;object-fit:contain;filter:drop-shadow(0 0 22px rgba(235,230,255,.12))}
 .hero-sub{margin-top:34px;font-size:17px;font-weight:500;letter-spacing:.06em;color:var(--text)}
-.hero-cta{margin-top:32px}
+.hero-cta{margin-top:32px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.hero-cta .btn{width:164px}
+.hero-cta .btn-instagram{
+  border-color:rgba(210,174,98,.34);
+  background:rgba(255,255,255,.025);
+  color:var(--text-dim);
+}
+.hero-cta .btn-instagram::before{background:linear-gradient(180deg,rgba(210,174,98,.22),rgba(48,25,52,.35))}
+.hero-cta .btn-instagram:hover,.hero-cta .btn-instagram:focus-visible{color:var(--gold-bright)}
+.hero-instagram-guide{max-width:420px;margin:12px auto 0;font-size:11px;line-height:1.65;color:rgba(189,181,194,.72);letter-spacing:0}
 .scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.2em;text-indent:.2em;white-space:nowrap;color:var(--text-dim)}
 .scroll-hint::after{
   content:"";display:block;width:10px;height:10px;margin:14px auto 0;
@@ -201,9 +210,6 @@ p{color:var(--text-dim);font-size:15px;max-width:440px}
 footer{text-align:center;padding:75px 24px 65px}
 .footer-logo{display:block;height:48px;width:auto;margin:0 auto 14px;opacity:.9}
 footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0 auto}
-.insta-link{display:inline-block;margin-top:22px;padding-bottom:2px;font-weight:600;font-size:14px;color:var(--gold-light);text-decoration:none;border-bottom:1px solid rgba(210,174,98,.45);transition:all .4s var(--ease)}
-.insta-link:hover,.insta-link:focus-visible{color:var(--gold-bright);border-bottom-color:var(--gold-bright);outline:none}
-.instagram-guide{max-width:440px;margin:12px auto 0;font-size:11px;line-height:1.7;color:rgba(189,181,194,.78);letter-spacing:0}
 
 /* ---------- 반응형 ---------- */
 @media(max-width:700px){
@@ -249,6 +255,9 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   .hero-title{width:min(66vw,400px)}
   .hero-sub{font-size:13.5px;margin-top:26px}
   .btn{width:150px;height:40px;line-height:38px;font-size:13.5px}
+  .hero-cta{gap:9px;margin-top:26px;flex-wrap:nowrap}
+  .hero-cta .btn{width:clamp(128px,39vw,150px)}
+  .hero-instagram-guide{max-width:310px;margin-top:10px;font-size:10px;line-height:1.6}
   .sample{width:84px}.cloth{height:112px}.sample figcaption{font-size:9px;margin-top:12px}
   .ending h2{font-size:28px}.ending p{margin-bottom:26px}.ending .note{font-size:11.5px}
   .ring{width:190px;height:190px;margin:-95px 0 0 -95px}
@@ -258,9 +267,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   .stop.c .pin::after{display:none}
   .pin::before{width:10px;height:10px;left:-5px;top:-5px}
   .stop.c .pin::before{width:13px;height:13px;left:-6.5px;top:-6.5px}
-  .insta-link{font-size:13px}
   footer .small{font-size:11px}
-  .instagram-guide{max-width:320px;margin:10px auto 0;font-size:10.5px;line-height:1.7;color:rgba(189,181,194,.78);letter-spacing:0}
   .footer-logo{height:40px}
 }
 
@@ -450,9 +457,6 @@ body.finale #join h2{
     height:34px;
     margin-bottom:10px;
   }
-  footer .insta-link{
-    margin-top:14px;
-  }
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -480,7 +484,11 @@ body.finale #join h2{
   <div class="hero-parallax" id="heroContent">
     <h1><img class="hero-title" src="gld-title.png" alt="GLD Annual Night"></h1>
     <div class="hero-sub">출범 15주년 글로벌리더학부의 밤 안내</div>
-    <div class="hero-cta"><a class="btn" href="#join">참석하기</a></div>
+    <div class="hero-cta">
+      <a class="btn" href="#join">참석하기</a>
+      <a class="btn btn-instagram" href="https://www.instagram.com/globalleader_skku?obrf=MXcybmk4ZDhyczRlZQ%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </div>
+    <p class="hero-instagram-guide">더 자세한 행사 안내 사항은 글로벌리더학부 인스타그램 (@globalleader_skku)에서 확인 가능합니다.</p>
   </div>
   <div class="scroll-hint">행사 세부사항</div>
 </header>
@@ -683,8 +691,6 @@ body.finale #join h2{
 <footer>
   <img class="footer-logo" src="gld-logo.png" alt="School of Global Leader 로고" onerror="this.style.display='none'">
   <div class="small">SUNGKYUNKWAN UNIVERSITY · GLOBALLEADER</div>
-  <a class="insta-link" href="https://www.instagram.com/globalleader_skku?obrf=MXcybmk4ZDhyczRlZQ%3D%3D&utm_source=qr">Visit our Instagram</a>
-  <p class="instagram-guide">더 자세한 행사 안내 사항은 글로벌리더학부 인스타그램 (@globalleader.skku)에서 확인 가능합니다.</p>
 </footer>
 
 <script>
