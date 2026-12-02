@@ -854,8 +854,8 @@ body.finale #join h2{
       if(ROUTE_MODE === 'particles' && !pb.length){
         for(var q = 0; q < 24; q++){
           var el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-          el.setAttribute('stroke-width', q < 12 ? 1.2 : 2);
-          el.setAttribute('stroke-opacity', (((q % 12) + .5) / 12 * .4).toFixed(3));
+          el.setAttribute('stroke-width', q < 12 ? 2 : 3.2);
+          el.setAttribute('stroke-opacity', (((q % 12) + .5) / 12 * .9).toFixed(3));
           pg.appendChild(el); pb.push(el);
         }
       }
