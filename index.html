@@ -317,8 +317,6 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 
   #routeDot{transition:opacity .5s}
 
-  #routeLine{display:none}
-
   /* 섹션 번호표 */
   #beginning::before,#chapters::before,#dresscode::before,#plan::before,#join::before{
     position:absolute;left:var(--px,50%);top:calc(var(--pt) + 28px);transform:translateX(-50%);
@@ -332,11 +330,6 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   #join::before{content:"05"}
   #beginning.on::before,#chapters.on::before,#dresscode.on::before,#plan.on::before,#join.on::before{
     opacity:1;color:var(--gold-bright)}
-
-  #routeParticles,#routeThread,#routeDots{display:block}
-  #routeDots path{fill:none;stroke:#D2AE62;stroke-width:2;stroke-linecap:round}
-  #routeThread path{fill:none;stroke:#D2AE62;stroke-width:1.1;stroke-linecap:butt}
-  #routeParticles path{fill:none;stroke:#D2AE62;stroke-linecap:round}
 
   .cap{text-shadow:0 0 10px rgba(10,7,30,.95),0 0 4px rgba(10,7,30,.8)}
 
@@ -384,7 +377,6 @@ body.finale #join h2{
   0%{background-position:100% 0}
   100%{background-position:0% 0}}
 
-/* 모바일 .cap의 text-shadow가 빛 효과를 덮지 않도록 */
 @media(max-width:700px){
   body.finale #join .cap,
   body.finale #join .ending{text-shadow:none!important}
@@ -479,7 +471,7 @@ body.finale #join h2{
   <div class="cap">
     <div class="ch-head"><span class="ch-label">CHAPTER 01</span><span class="ch-time">19:00 – 19:40</span></div>
     <h3>공식 행사</h3>
-    <p>개회사 및 교수님 축사를 시작으로, 올해 학생회 주요 사업 보고 및 동문 사업 보고, 학부의 발자취를 담은 아카이브 영상 상영. 첫 번쨰 럭키드로우(경품 추첨) 진행</p>
+    <p>개회사 및 교수님 축사를 시작으로, 올해 학생회 주요 사업 보고 및 동문 사업 보고, 학부의 발자취를 담은 아카이브 영상 상영. 1부 행사의 마지막 순서로 첫 번째 럭키드로우(경품 추첨) 진행</p>
   </div>
 </div>
 
@@ -707,7 +699,7 @@ body.finale #join h2{
   var base = document.getElementById('routeBase');
   var gold = document.getElementById('routeGold');
   var dot = document.getElementById('routeDot');
-  var ROUTE_MODE = 'particles';
+  var ROUTE_MODE = 'line';
   var dt = [], db = [], dgEl = document.getElementById('routeDots'), DLV = 12, DS = 9;
   var tg = [], tb = [], tgEl = document.getElementById('routeThread'), TLV = 20;
   var parts = [], pg = document.getElementById('routeParticles'), pb = [], PS = 5;
@@ -854,8 +846,8 @@ body.finale #join h2{
       if(ROUTE_MODE === 'particles' && !pb.length){
         for(var q = 0; q < 24; q++){
           var el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-          el.setAttribute('stroke-width', q < 12 ? 2 : 3.2);
-          el.setAttribute('stroke-opacity', (((q % 12) + .5) / 12 * .9).toFixed(3));
+          el.setAttribute('stroke-width', q < 12 ? 1.2 : 2);
+          el.setAttribute('stroke-opacity', (((q % 12) + .5) / 12 * .4).toFixed(3));
           pg.appendChild(el); pb.push(el);
         }
       }
@@ -914,6 +906,7 @@ body.finale #join h2{
     update();
   }
 
+  /* 모바일: 글 영역 뒤에서는 선을 완전히 숨기는 마스크 */
   function buildMask(mobile){
     var line = document.getElementById('routeLine');
     var grad = document.getElementById('routeMaskGrad');
@@ -927,7 +920,7 @@ body.finale #join h2{
     stops.forEach(function(st){
       var c = st.querySelector('.cap'); if(!c) return;
       var t0 = st.getBoundingClientRect().top + scrollY - mTop + c.offsetTop;
-      zs.push([t0 + (st.id ? 26 : 0), t0 + c.offsetHeight]);
+      zs.push([t0 + (st.id ? 34 : 0), t0 + c.offsetHeight]);
     });
     zs.sort(function(a, b){ return a[0] - b[0]; });
     var mz = [];
