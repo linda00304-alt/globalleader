@@ -374,9 +374,8 @@ body.finale #routeDot{animation:dotFlash 2.4s ease-in-out 1}
 body.finale #join h2{
   background:linear-gradient(100deg,var(--ivory) 40%,#ffe3a6 47%,#fffaf0 50%,#ffe3a6 53%,var(--ivory) 60%);
   background-size:300% 100%;-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;color:transparent;text-shadow:none;
-  animation:titleSweep 2.6s ease-in-out .5s 1 both}
-@keyframes titleSweep{0%{background-position:100% 0}100%{background-position:0 0}}
+  -webkit-text-fill-color:transparent;color:transparent;text-shadow:none!important;
+  animation:titleSweep 5.5s cubic-bezier(.45,.05,.4,.95) .8s 1 both}
 
 /* =====================================================
    [수정 4] 첫 화면 등장: 제목이 먼저 나타나고, 나머지는 차례로 떠오른다
@@ -391,6 +390,18 @@ body.finale #join h2{
 .scroll-hint{animation:heroFade .8s ease 1.6s both}
 @keyframes heroFade{from{opacity:0}to{opacity:1}}
 
+  @media(max-width:700px){
+  /* 모바일 .cap의 text-shadow가 빛 효과를 덮지 않도록 */
+  body.finale #join .cap,
+  body.finale #join .ending,
+  body.finale #join h2{text-shadow:none!important}
+  body.finale #join h2{
+    display:inline-block;
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+  }
+}
+  
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
