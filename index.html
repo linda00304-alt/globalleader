@@ -73,8 +73,17 @@ body{
 .hero-title{display:block;margin:0 auto;width:min(74vw,600px);height:auto;max-height:40vh;object-fit:contain;filter:drop-shadow(0 0 22px rgba(235,230,255,.12))}
 .hero-sub{margin-top:34px;font-size:17px;font-weight:500;letter-spacing:.06em;color:var(--text)}
 .hero-cta{margin-top:32px}
-.scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-family:var(--serif);font-weight:600;font-size:12px;letter-spacing:.4em;color:var(--text-dim)}
-.scroll-hint::after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(180deg,var(--gold-light),transparent)}
+.scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.2em;text-indent:.2em;white-space:nowrap;color:var(--text-dim)}
+.scroll-hint::after{
+  content:"";display:block;width:10px;height:10px;margin:14px auto 0;
+  border-right:1.5px solid var(--gold-light);border-bottom:1.5px solid var(--gold-light);
+  transform:rotate(45deg);
+  animation:hintArrow 1.8s ease-in-out infinite;
+}
+@keyframes hintArrow{
+  0%,100%{transform:translateY(0) rotate(45deg);opacity:.45}
+  50%{transform:translateY(6px) rotate(45deg);opacity:1}
+}
 
 /* ---------- 버튼 (기존 톤 유지) ---------- */
 .btn{
@@ -409,8 +418,7 @@ body.finale #join h2{
     <div class="hero-sub">출범 15주년 글로벌리더학부의 밤 안내</div>
     <div class="hero-cta"><a class="btn" href="#join">참석하기</a></div>
   </div>
-  <div class="scroll-hint">SCROLL</div>
-</header>
+  <div class="scroll-hint">행사 세부사항</div></header>
 
 <main id="route">
 
