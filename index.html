@@ -308,41 +308,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   #join{--pt:100px}
   .stop.ge{--pb:120px}
 
-  #beginning .cap::before,#chapters .cap::before,#dresscode .cap::before,#plan .cap::before{
-    content:"";position:absolute;left:calc(50vw - 24px - 95px);top:76px;
-    width:190px;height:190px;margin-top:-95px;border-radius:50%;
-    border:1px solid rgba(210,174,98,.3);opacity:0;pointer-events:none;z-index:-1}
-  #beginning.on .cap::before,#chapters.on .cap::before,#dresscode.on .cap::before,#plan.on .cap::before{
-    animation:bodyRing 2.8s ease-out .25s 1 both}
-
-  #routeDot{transition:opacity .5s}
-
-  /* 섹션 번호표 */
-  #beginning::before,#chapters::before,#dresscode::before,#plan::before,#join::before{
-    position:absolute;left:var(--px,50%);top:calc(var(--pt) + 28px);transform:translateX(-50%);
-    font-family:var(--title);font-weight:600;font-size:10px;letter-spacing:.32em;text-indent:.32em;
-    color:var(--gold-light);opacity:.35;white-space:nowrap;pointer-events:none;z-index:3;
-    transition:opacity 1.2s var(--ease),color 1.2s var(--ease)}
-  #beginning::before{content:"01"}
-  #chapters::before{content:"02"}
-  #dresscode::before{content:"03"}
-  #plan::before{content:"04"}
-  #join::before{content:"05"}
-  #beginning.on::before,#chapters.on::before,#dresscode.on::before,#plan.on::before,#join.on::before{
-    opacity:1;color:var(--gold-bright)}
-
-  .cap{text-shadow:0 0 10px rgba(10,7,30,.95),0 0 4px rgba(10,7,30,.8)}
-
   main,footer{overflow:visible}
-  .ending::before{
-    left:50%;margin-left:0;transform:translateX(-50%);
-    width:100vw;top:-300px;height:var(--glow-h,900px);
-    background:radial-gradient(ellipse 100% 50% at 50% 50%,
-      rgba(210,174,98,.13) 0%,
-      rgba(210,174,98,.07) 38%,
-      rgba(210,174,98,.025) 70%,
-      rgba(210,174,98,0) 100%);
-  }
 }
 
 /* =====================================================
@@ -377,11 +343,6 @@ body.finale #join h2{
   0%{background-position:100% 0}
   100%{background-position:0% 0}}
 
-@media(max-width:700px){
-  body.finale #join .cap,
-  body.finale #join .ending{text-shadow:none!important}
-}
-
 /* =====================================================
    [수정 4] 첫 화면 등장
 ===================================================== */
@@ -394,6 +355,45 @@ body.finale #join h2{
 @keyframes heroRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .scroll-hint{animation:heroFade .8s ease 1.6s both}
 @keyframes heroFade{from{opacity:0}to{opacity:1}}
+
+/* =====================================================
+   [모바일 전용] 선 전부 제거 + 섹션 머리말(번호 + 헤어라인)
+   도착하면 번호가 켜지고, 선이 왼쪽에서 오른쪽으로 그려진다
+===================================================== */
+@media(max-width:700px){
+  /* 세로선 / 입자 / 이동 점 전부 숨김 */
+  #routeSvg{display:none!important}
+
+  /* 핀 점은 숨기되 위치 계산은 유지 (display:none 쓰면 JS 계산이 깨짐) */
+  .pin{visibility:hidden}
+
+  /* 글 뒤에 아무것도 없도록: 링 효과, 글 그림자 제거 */
+  .cap{text-shadow:none}
+  #beginning .cap::before,#chapters .cap::before,#dresscode .cap::before,#plan .cap::before{display:none!important}
+
+  /* 섹션 번호: 글 시작선(왼쪽)에 맞춤 */
+  #beginning::before,#chapters::before,#dresscode::before,#plan::before,#join::before{
+    position:absolute;left:24px;top:calc(var(--pt) + 10px);transform:none;text-indent:0;
+    font-family:var(--title);font-weight:600;font-size:11px;letter-spacing:.3em;
+    color:var(--gold-light);opacity:.35;white-space:nowrap;pointer-events:none;z-index:3;
+    transition:opacity 1.2s var(--ease),color 1.2s var(--ease)}
+  #beginning::before{content:"01"}
+  #chapters::before{content:"02"}
+  #dresscode::before{content:"03"}
+  #plan::before{content:"04"}
+  #join::before{content:"05"}
+  #beginning.on::before,#chapters.on::before,#dresscode.on::before,#plan.on::before,#join.on::before{
+    opacity:1;color:var(--gold-bright)}
+
+  /* 번호 오른쪽으로 이어지는 가는 금색 선 (왼쪽 -> 오른쪽으로 그려짐) */
+  #beginning::after,#chapters::after,#dresscode::after,#plan::after,#join::after{
+    content:"";position:absolute;left:68px;right:24px;top:calc(var(--pt) + 19px);height:1px;
+    background:linear-gradient(90deg,rgba(210,174,98,.8),rgba(210,174,98,0));
+    transform:scaleX(0);transform-origin:left;pointer-events:none;z-index:3;
+    transition:transform 1.6s var(--ease) .1s}
+  #beginning.on::after,#chapters.on::after,#dresscode.on::after,#plan.on::after,#join.on::after{
+    transform:scaleX(1)}
+}
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
