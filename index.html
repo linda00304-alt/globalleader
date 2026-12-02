@@ -65,7 +65,7 @@ body{
 .progress{position:fixed;top:0;left:0;height:1px;width:100%;z-index:100;background:linear-gradient(90deg,var(--gold),var(--gold-light),var(--gold-bright));transform:scaleX(0);transform-origin:left}
 .hero,main,footer{position:relative;z-index:2}
 
-/* ---------- HERO (기존 유지) ---------- */
+/* ---------- HERO ---------- */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 24px;isolation:isolate}
 .hero-top{position:absolute;top:42px;left:0;right:0;font-family:var(--serif);font-weight:600;font-size:14px;letter-spacing:.4em;color:var(--text-dim)}
 .hero-parallax{position:relative;z-index:2;will-change:transform,opacity}
@@ -85,7 +85,7 @@ body{
   50%{transform:translateY(6px) rotate(45deg);opacity:1}
 }
 
-/* ---------- 버튼 (기존 톤 유지) ---------- */
+/* ---------- 버튼 ---------- */
 .btn{
   position:relative;z-index:0;display:inline-block;overflow:hidden;cursor:pointer;
   width:180px;height:46px;line-height:44px;text-align:center;
@@ -177,7 +177,7 @@ p{color:var(--text-dim);font-size:15px;max-width:440px}
 .cloth.purple{--r:1.6deg;background:radial-gradient(ellipse at 30% 10%,#9a6fd0,#5a2f8c 48%,#2a1248)}
 .sample figcaption{margin-top:16px;font-family:var(--title);font-size:10px;letter-spacing:.2em;color:var(--text);line-height:1.5}
 
-/* ---------- RSVP: 박스 없는 엔딩 ---------- */
+/* ---------- RSVP ---------- */
 .label{display:block;font-family:var(--title);font-weight:700;font-size:13px;letter-spacing:.26em;color:var(--gold-light);margin-bottom:16px}
 .ending{position:relative;text-align:center;padding:30px 0 20px}
 .ending::before{content:"";position:absolute;left:50%;top:-340px;width:min(980px,130vw);height:1100px;transform:translateX(-50%);z-index:-1;pointer-events:none;
@@ -204,7 +204,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 .insta-link{display:inline-block;margin-top:22px;padding-bottom:2px;font-weight:600;font-size:14px;color:var(--gold-light);text-decoration:none;border-bottom:1px solid rgba(210,174,98,.45);transition:all .4s var(--ease)}
 .insta-link:hover,.insta-link:focus-visible{color:var(--gold-bright);border-bottom-color:var(--gold-bright);outline:none}
 
-/* ---------- 반응형: 선은 왼쪽, 설명은 오른쪽 ---------- */
+/* ---------- 반응형 ---------- */
 @media(max-width:700px){
   main{padding-top:30px}
   .hero-top{font-size:min(10px,2.7vw);letter-spacing:.16em}
@@ -319,7 +319,7 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 
   #routeLine{display:none}
 
-  /* 섹션 번호표: 핀 바로 아래에 작게, 도착하면 켜진다 */
+  /* 섹션 번호표 */
   #beginning::before,#chapters::before,#dresscode::before,#plan::before,#join::before{
     position:absolute;left:var(--px,50%);top:calc(var(--pt) + 28px);transform:translateX(-50%);
     font-family:var(--title);font-weight:600;font-size:10px;letter-spacing:.32em;text-indent:.32em;
@@ -353,11 +353,10 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
 }
 
 /* =====================================================
-   [수정 3] FINALE: 마지막 핀 도달 시 핀이 환하게 밝아졌다가 돌아온다 + 제목 빛줄기 스윕
+   [수정 3] FINALE: 핀 밝아짐 + 제목 빛줄기 스윕
 ===================================================== */
 .ending::before{display:none!important}
 
-/* 푸터를 위로 올리고, 맨 아래에서 RSVP 그룹이 중앙에 오도록 main 하단 여백 제거 */
 main{padding-bottom:0}
 footer{padding:0 24px calc(90px + env(safe-area-inset-bottom,0px))}
 
@@ -371,14 +370,28 @@ body.finale #routeDot{animation:dotFlash 2.4s ease-in-out 1}
   0%,100%{filter:drop-shadow(0 0 8px rgba(233,209,160,.95)) drop-shadow(0 0 18px rgba(210,174,98,.6))}
   40%{filter:drop-shadow(0 0 16px rgba(255,244,214,1)) drop-shadow(0 0 44px rgba(233,209,160,.95)) drop-shadow(0 0 80px rgba(210,174,98,.7))}}
 
+/* 제목 빛 스윕 (PC + 모바일 공통) */
 body.finale #join h2{
+  display:inline-block;
   background:linear-gradient(100deg,var(--ivory) 40%,#ffe3a6 47%,#fffaf0 50%,#ffe3a6 53%,var(--ivory) 60%);
-  background-size:300% 100%;-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;color:transparent;text-shadow:none!important;
-  animation:titleSweep 5.5s cubic-bezier(.45,.05,.4,.95) .8s 1 both}
+  background-size:300% 100%;
+  background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  text-shadow:none!important;
+  animation:titleSweep 6s cubic-bezier(.45,.05,.4,.95) .8s 1 both}
+@keyframes titleSweep{
+  0%{background-position:100% 0}
+  100%{background-position:0% 0}}
+
+/* 모바일 .cap의 text-shadow가 빛 효과를 덮지 않도록 */
+@media(max-width:700px){
+  body.finale #join .cap,
+  body.finale #join .ending{text-shadow:none!important}
+}
 
 /* =====================================================
-   [수정 4] 첫 화면 등장: 제목이 먼저 나타나고, 나머지는 차례로 떠오른다
+   [수정 4] 첫 화면 등장
 ===================================================== */
 .hero-title{animation:heroTitleIn .9s var(--ease) .1s both}
 @keyframes heroTitleIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
@@ -390,18 +403,6 @@ body.finale #join h2{
 .scroll-hint{animation:heroFade .8s ease 1.6s both}
 @keyframes heroFade{from{opacity:0}to{opacity:1}}
 
-  @media(max-width:700px){
-  /* 모바일 .cap의 text-shadow가 빛 효과를 덮지 않도록 */
-  body.finale #join .cap,
-  body.finale #join .ending,
-  body.finale #join h2{text-shadow:none!important}
-  body.finale #join h2{
-    display:inline-block;
-    -webkit-background-clip:text;background-clip:text;
-    -webkit-text-fill-color:transparent;color:transparent;
-  }
-}
-  
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -429,7 +430,8 @@ body.finale #join h2{
     <div class="hero-sub">출범 15주년 글로벌리더학부의 밤 안내</div>
     <div class="hero-cta"><a class="btn" href="#join">참석하기</a></div>
   </div>
-  <div class="scroll-hint">행사 세부사항</div></header>
+  <div class="scroll-hint">행사 세부사항</div>
+</header>
 
 <main id="route">
 
@@ -630,7 +632,7 @@ body.finale #join h2{
 
 <script>
 /* =====================================================
-1. 실크 리본 배경 (스크롤 속도에 따라 살짝 펄럭임)
+1. 실크 리본 배경
 ===================================================== */
 (function(){
   var cv = document.getElementById('ribbon'), ctx = cv.getContext('2d');
@@ -696,7 +698,7 @@ body.finale #join h2{
 })();
 
 /* =====================================================
-2. 관람 동선: 스크롤로 그려지는 금선 + 현재 위치 마커
+2. 관람 동선
 ===================================================== */
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -720,8 +722,6 @@ body.finale #join h2{
   }
 
   function layout(){
-    /* PC: VENUE의 지도 높이를 건너뛰고, PARKING을 지도 왼쪽 빈 자리에 위 간격 그대로 배치.
-       다음(DRESS CODE)은 지도가 끝난 뒤에 시작하도록 겹침 방지 */
     var mb = main.querySelector('.mapbox');
     if(mb){
       var vs = mb.closest('.stop'), ps = vs && vs.nextElementSibling, ds = ps && ps.nextElementSibling;
@@ -737,7 +737,6 @@ body.finale #join h2{
         }
       }
     }
-    /* 맨 아래까지 스크롤했을 때 RSVP 그룹이 화면 세로 중앙에 오도록 여백 계산 */
     var jn = document.getElementById('join'), en = jn && jn.querySelector('.ending'), fo = document.querySelector('footer');
     if(jn && en && fo){
       var gap = Math.max(24, Math.round((innerHeight - en.offsetHeight) / 2 - fo.offsetHeight));
