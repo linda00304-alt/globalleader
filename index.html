@@ -222,6 +222,13 @@ footer .small{font-size:12px;color:var(--text-dim);letter-spacing:.08em;margin:0
   .ch-head{flex-wrap:wrap;gap:4px 14px}
   .case{gap:18px}
   .sample{width:96px}.cloth{height:126px}
+  /* 마지막 섹션(#join)의 '05', 가로선, 핀 점 제거 */
+  #join::before,
+  #join::after,
+  #join > .pin{
+    display:none!important;
+    content:none!important;
+  }
 }
 
 @media(max-width:700px){
